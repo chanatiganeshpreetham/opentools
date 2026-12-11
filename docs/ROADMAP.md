@@ -7,7 +7,7 @@ Phases are sequential. A phase is complete only when its acceptance criteria pas
 - [x] **Phase 1** — Foundation (verified locally and by a green CI run incl. Docker Compose)
 - [~] **Phase 2** — PDF utilities (implemented and tested; awaiting review, limitations in docs/TOOLS_PDF.md)
 - [~] **Phase 3** — Image utilities (implemented and tested; awaiting review, limitations in docs/TOOLS_IMAGES.md)
-- [ ] **Phase 4** — Developer utilities
+- [~] **Phase 4** — Developer utilities (implemented and tested; awaiting review, limits in docs/TOOLS_DEVELOPER.md)
 - [ ] **Phase 5** — Spreadsheet and document utilities (OCR evaluated separately)
 - [ ] **Phase 6** — Production hardening and release
 

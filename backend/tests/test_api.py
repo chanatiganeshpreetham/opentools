@@ -34,8 +34,8 @@ def test_tools_list_exposes_metadata(client: TestClient) -> None:
     assert r.status_code == 200
     tool = next(t for t in r.json() if t["id"] == "json-formatter")
     assert tool["processing_mode"] == "browser"
-    assert tool["availability"] == "planned"
-    assert "Nothing is uploaded" in tool["privacy"]
+    assert tool["availability"] == "available"
+    assert "not uploaded" in tool["privacy"]
 
 
 def test_tool_detail(client: TestClient) -> None:

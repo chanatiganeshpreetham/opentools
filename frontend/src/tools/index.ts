@@ -17,4 +17,12 @@ export const toolComponents: Record<string, LazyExoticComponent<ComponentType>> 
   'crop-image': lazy(() => import('./image/CropImage')),
   'convert-image': lazy(() => import('./image/ConvertImage')),
   'remove-image-metadata': lazy(() => import('./image/RemoveMetadata')),
+  'json-formatter': lazy(() => import('./dev/JsonFormatter')),
+  'json-to-csv': lazy(() => import('./dev/JsonToCsv')),
+  'csv-to-json': lazy(() => import('./dev/CsvToJson')),
+  base64: lazy(() => import('./dev/Base64Tool')),
+  'url-encode': lazy(() => import('./dev/UrlTool')),
+  'uuid-generator': lazy(() => import('./dev/UuidGenerator')),
+  'hash-generator': lazy(() => import('./dev/HashGenerator')),
+  'text-diff': lazy(() => import('./dev/TextDiff')),
 }

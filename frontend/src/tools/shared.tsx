@@ -1,5 +1,6 @@
 import { useCallback, useState, type DragEvent, type ReactNode } from 'react'
 import { downloadBytes } from '../lib/download'
+import { DevError } from '../lib/dev/errors'
 import { ImageError } from '../lib/image/errors'
 import { PdfError } from '../lib/pdf/errors'
 import { formatBytes, LIMITS } from '../lib/pdf/limits'
@@ -12,7 +13,7 @@ export const btnSecondary =
 export const inputCls = 'rounded border border-slate-500 bg-white px-3 py-2'
 
 export function messageOf(e: unknown): string {
-  if (e instanceof PdfError || e instanceof ImageError) return e.message
+  if (e instanceof PdfError || e instanceof ImageError || e instanceof DevError) return e.message
   if (e instanceof DOMException && e.name === 'AbortError') return 'Cancelled.'
   return 'Something went wrong. Please try another file.'
 }

@@ -1,10 +1,24 @@
 # OpenTools — Project Status
 
-**Current phase:** Phase 3 — Image utilities (Phase 2 approved by maintainer)
-**Status:** Phase 3 implemented and tested locally (not yet pushed / CI not run); awaiting maintainer review. Phase 4 NOT started.
+**Current phase:** Phase 4 — Developer utilities (Phases 2 and 3 approved by maintainer)
+**Status:** Phase 4 implemented and tested locally; awaiting maintainer review. Phase 5 NOT started.
 **Last updated:** 2026-12-11
 
-## Phase 3 (image utilities): IMPLEMENTED, awaiting your review (not marked complete)
+## Phase 4 (developer utilities): IMPLEMENTED, awaiting your review (not marked complete)
+Eight browser-only tools: JSON formatter/validator, JSON to CSV, CSV to JSON, Base64, URL encode/decode, UUID
+(v4/v7), hash generator (SHA-256/1/384/512), text diff. No new dependencies; no new backend route (registry entries
+only; `json-formatter` changed from planned to available). Conversion limits and decisions: `docs/TOOLS_DEVELOPER.md`.
+
+Results (local, 2026-12-11):
+- Backend: pytest 84 passed; ruff, ruff format, mypy --strict clean.
+- Frontend: Vitest 239 passed (116 new in `src/lib/dev`); tsc strict, ESLint, Prettier clean; build OK.
+- Playwright (desktop Chrome + Pixel 7): 82 passed (24 new developer-tool scenarios).
+- `npm audit --omit=dev`: 0 vulnerabilities; licence check: 18 prod packages, MIT/0BSD/Apache-2.0 only.
+- Test-found bug fixed: a CSV header named `__proto__` dropped its column; now kept as data.
+Not verified: Firefox/Safari (JSON error wording differs), Web Workers for multi-MB inputs, CI for this phase,
+manual accessibility audit. MD5 deliberately not offered.
+
+## Phase 3 (image utilities): approved by maintainer; IMPLEMENTED
 Five browser-only tools: compress, resize, crop, convert, remove metadata (batch + ZIP). No new dependencies,
 no new backend route (registry entries only). Design, guarantees and limitations: `docs/TOOLS_IMAGES.md`.
 

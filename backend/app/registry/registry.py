@@ -95,22 +95,39 @@ def _image_tool(
     )
 
 
+_TEXT_LIMIT = ToolLimits(
+    max_file_mb=10,
+    max_files=1,
+    notes="Text up to about 5 million characters; limited by your device memory.",
+)
+
+
+def _dev_tool(
+    tool_id: str,
+    name: str,
+    description: str,
+    *,
+    inputs: list[str],
+    outputs: list[str],
+    limits: ToolLimits | None = None,
+) -> ToolDefinition:
+    return ToolDefinition(
+        id=tool_id,
+        name=name,
+        category=Category.DEVELOPER,
+        description=description,
+        input_formats=inputs,
+        output_formats=outputs,
+        processing_mode=ProcessingMode.BROWSER,
+        limits=limits or _TEXT_LIMIT,
+        privacy=_LOCAL,
+        availability=Availability.AVAILABLE,
+        docs_ref="docs/TOOLS_DEVELOPER.md",
+    )
+
+
 def build_default_registry() -> ToolRegistry:
     registry = ToolRegistry()
-    registry.register(
-        ToolDefinition(
-            id="json-formatter",
-            name="JSON Formatter & Validator",
-            category=Category.DEVELOPER,
-            description="Format and validate JSON text.",
-            input_formats=["text/json"],
-            output_formats=["text/json"],
-            processing_mode=ProcessingMode.BROWSER,
-            privacy="Runs entirely in your browser. Nothing is uploaded.",
-            availability=Availability.PLANNED,
-            docs_ref="docs/ROADMAP.md#phase-4--developer-utilities",
-        )
-    )
     registry.register(
         _pdf_tool(
             "merge-pdf",
@@ -151,6 +168,83 @@ def build_default_registry() -> ToolRegistry:
             "Combine JPEG, PNG or WebP images into one PDF.",
             multi_file=True,
             inputs=["image/jpeg", "image/png", "image/webp"],
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "json-formatter",
+            "JSON Formatter & Validator",
+            "Validate, pretty-print, minify and sort JSON, with error locations.",
+            inputs=["application/json"],
+            outputs=["application/json"],
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "json-to-csv",
+            "JSON to CSV",
+            "Convert an array of JSON objects to CSV, flattening nested objects.",
+            inputs=["application/json"],
+            outputs=["text/csv"],
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "csv-to-json",
+            "CSV to JSON",
+            "Convert CSV or TSV to JSON with optional type detection.",
+            inputs=["text/csv", "text/tab-separated-values"],
+            outputs=["application/json"],
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "base64",
+            "Base64 encode & decode",
+            "Encode text to Base64 or decode Base64, including the URL-safe form.",
+            inputs=["text/plain"],
+            outputs=["text/plain", "application/octet-stream"],
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "url-encode",
+            "URL encode & decode",
+            "Percent-encode or decode text, URLs and form data.",
+            inputs=["text/plain"],
+            outputs=["text/plain"],
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "uuid-generator",
+            "UUID generator",
+            "Generate random (v4) or time-ordered (v7) UUIDs.",
+            inputs=[],
+            outputs=["text/plain"],
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "hash-generator",
+            "Hash generator",
+            "Calculate SHA-256 (and SHA-1, SHA-384, SHA-512) of text or a file.",
+            inputs=["text/plain", "application/octet-stream"],
+            outputs=["text/plain"],
+            limits=ToolLimits(
+                max_file_mb=100,
+                max_files=1,
+                notes="Files are read into memory; very large files may fail in the browser.",
+            ),
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "text-diff",
+            "Text diff checker",
+            "Compare two texts line by line and export a unified diff.",
+            inputs=["text/plain"],
+            outputs=["text/x-diff"],
         )
     )
     registry.register(

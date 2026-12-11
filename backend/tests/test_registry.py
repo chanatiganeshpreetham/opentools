@@ -61,6 +61,23 @@ def test_image_tools_are_local_and_available() -> None:
         assert t.availability.value == "available"
 
 
+def test_developer_tools_are_local_and_available() -> None:
+    tools = [t for t in build_default_registry().list() if t.category.value == "developer"]
+    assert {t.id for t in tools} == {
+        "json-formatter",
+        "json-to-csv",
+        "csv-to-json",
+        "base64",
+        "url-encode",
+        "uuid-generator",
+        "hash-generator",
+        "text-diff",
+    }
+    for t in tools:
+        assert t.processing_mode.value == "browser"
+        assert t.availability.value == "available"
+
+
 def test_pdf_tools_registered() -> None:
     tools = build_default_registry().list()
     assert {t.id for t in tools if t.category.value == "pdf"} == {

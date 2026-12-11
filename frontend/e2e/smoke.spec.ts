@@ -5,7 +5,7 @@ test('home lists tools from the backend and tool page opens', async ({ page }) =
   const link = page.getByRole('link', { name: 'JSON Formatter & Validator' })
   await expect(link).toBeVisible()
   await link.click()
-  await expect(page.getByText('Nothing is uploaded')).toBeVisible()
+  await expect(page.getByLabel('JSON', { exact: true })).toBeVisible()
 })
 
 test('health endpoint reachable through the frontend origin', async ({ request }) => {
