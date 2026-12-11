@@ -1,0 +1,22 @@
+venv/
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+dist/
+build/
+coverage/
+.coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+playwright-report/
+test-results/
+*.log
+.claude/settings.local.json
+
+# stray file created by tooling (Windows path mangled into a filename)
+*claude-notify-signals*

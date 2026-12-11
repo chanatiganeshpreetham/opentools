@@ -1,0 +1,71 @@
+# OpenTools — Architecture
+
+Status: **design (Phase 0)**. Nothing described here is implemented yet.
+
+## Style
+Modular monolith. One FastAPI process, one static frontend, one Nginx reverse proxy. No database, Redis or
+Celery. Server-side jobs use short-lived per-job temp directories and in-process execution (a process pool is
+added only if measured CPU load requires it, and the reason will be documented).
+
+## Components
+```
+Browser (React + TS, Web Workers for local processing)
+   │  static assets + /api/*
+   ▼
+Nginx  ── security headers, body-size limit, gzip, (rate limit in Phase 6)
+   │  /api → backend
+   ▼
+FastAPI (Python)
+   ├─ api/        thin route handlers (no business logic)
+   ├─ core/       settings, error types, request IDs, logging
+   ├─ registry/   ToolDefinition schema + registry (single source of tool metadata)
+   ├─ storage/    per-job temp dirs, random IDs, size caps, TTL sweeper
+   ├─ validation/ size, extension, MIME, magic-byte checks
+   └─ tools/<category>/  service classes: validate → process → cleanup
+```
+
+## Tool contract
+Every tool is a `ToolDefinition` (Pydantic): `id`, `name`, `category`, `description`, `input_formats`,
+`output_formats`, `processing_mode` (`browser` | `backend` | `hybrid`), `limits` (max bytes, max files, max
+pages/pixels, timeout), `multi_file`, `privacy` (retention text), `availability` (`available` | `planned`),
+`docs_ref`. The backend registry is authoritative; the frontend reads `GET /api/v1/tools` and TypeScript types
+are generated from the OpenAPI schema. Browser-only tools are still registered so the UI and docs stay
+consistent, and their implementation lives in the frontend.
+
+Backend tools implement a service interface with explicit `validate`, `process`, `cleanup` steps and raise typed
+errors (`ValidationError`, `UnsupportedFormatError`, `LimitExceededError`, `ProcessingError`). Tools are
+registered statically in code; no dynamic import of user-supplied names, no execution of user content.
+
+## API conventions
+- Prefix `/api/v1`. JSON. Errors: `{"error": {"code": "...", "message": "...", "request_id": "..."}}`; no stack
+  traces or filesystem paths. `X-Request-ID` on every response.
+- `/health` = liveness; `/ready` = dependencies (temp dir writable).
+- No upload route exists until a tool needs one (Phase 2+).
+
+## Data flows
+**Browser mode:** file → read in browser → Web Worker → result Blob → download. No network request carries file
+bytes. Limits: browser memory, tab lifetime, library capabilities (stated per tool).
+
+**Backend mode (Phase 2+):** upload → size check (streamed) → extension + declared MIME + magic bytes →
+write to `jobs/<random>/in/<random-name>` → process under timeout/resource limits → output to `jobs/<id>/out`
+→ download via unguessable token (`secrets.token_urlsafe`) → deletion on completion, on failure, and by TTL
+sweeper (default 30 minutes; also runs at startup to clear crashed jobs). Original filenames are never used as
+paths.
+
+## Frontend
+React + TypeScript (strict) + Vite + Tailwind. Routes: home/search, category, tool page, privacy. A processing
+mode badge (Local / Server / Hybrid) and retention note are shown on every tool and before any upload.
+Accessibility baseline: landmarks, skip link, visible focus, keyboard-operable file picker, contrast checked.
+
+## Deployment
+Docker Compose: `nginx` (public) → `backend` (internal network only) with the frontend built into the Nginx
+image. Backend runs non-root, read-only root filesystem with a tmpfs/volume for jobs, healthcheck, and
+configurable limits. Workers get no outbound network by default. Docker is **not** a full sandbox: kernel
+sharing, native-parser bugs (PDF/image libraries) and resource exhaustion remain risks, documented in
+`SECURITY.md` and addressed further in Phase 6.
+
+## Key trade-offs
+- Browser-first reduces data exposure but is limited by device memory and library maturity; it is not assumed
+  more accurate. Each tool documents its limits.
+- No database means no accounts, history or resumable jobs; that is intentional for the MVP.
+- In-process jobs are simple; a crash loses in-flight jobs (acceptable; temp data is swept on restart).

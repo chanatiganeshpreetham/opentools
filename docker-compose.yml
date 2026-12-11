@@ -1,0 +1,30 @@
+# Local/self-hosted setup. No API keys or external services required.
+# Usage: docker compose up --build   → http://localhost:8080
+services:
+  backend:
+    build: ./backend
+    environment:
+      OPENTOOLS_ENV: production
+      OPENTOOLS_TEMP_DIR: /jobs
+      OPENTOOLS_RETENTION_MINUTES: ${OPENTOOLS_RETENTION_MINUTES:-30}
+      OPENTOOLS_MAX_UPLOAD_MB: ${OPENTOOLS_MAX_UPLOAD_MB:-50}
+    read_only: true
+    tmpfs:
+      - /jobs:size=512m,mode=0700,uid=10001
+      - /tmp:size=64m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    # no ports published: reachable only from the web service
+  web:
+    build: ./frontend
+    ports:
+      - "8080:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
