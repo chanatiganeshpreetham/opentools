@@ -31,8 +31,10 @@ list are in `docs/TOOLS_PDF.md`.
 | Independent pypdf (strict) re-read of tool outputs | page counts, order, sizes, `/Rotate` all matched |
 
 ### Phase 2 NOT verified / open
-- CI run for these changes (see below once pushed). Compose image with the new CSP (`script-src 'wasm-unsafe-eval'`,
-  `worker-src blob:`) has not been exercised with a real pdf.js render behind Nginx.
+- GitHub Actions run #3 on commit af7791f completed successfully (backend, frontend, e2e, compose; 2m 14s), so the
+  Phase 2 code builds and passes on Linux x64 CI. The Nginx CSP (`script-src 'wasm-unsafe-eval'`, `worker-src blob:`)
+  has still not been exercised with a real pdf.js render behind Nginx (CI e2e runs against `vite preview`, which
+  sends no CSP header; compose only curls the API).
 - Firefox and Safari; real-world PDF corpus; large-file performance; memory limits on Linux (`RLIMIT_AS`) were
   not exercised on Windows; no Web Workers (large files can freeze the tab); manual accessibility audit.
 - Page annotations, bookmarks, forms are not preserved by merge/split/reorder/delete (documented).
