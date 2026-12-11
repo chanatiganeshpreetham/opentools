@@ -50,12 +50,15 @@ Windows 11 ARM64, Python 3.12.10 (ARM64 venv at `venv/`, untracked), Node v24.20
 | `npx playwright test` (desktop Chrome + Pixel 7) vs live backend | **4 passed** |
 | `npm sbom` / `pip-audit -f cyclonedx-json` | both generate valid-looking CycloneDX output (not schema-validated) |
 
-## NOT verified
-- `docker compose up` / image builds / container healthchecks / Nginx config syntax: **Docker unavailable**. Files
-  were written but never executed. Acceptance criterion 8 is an open exception needing your decision.
-- GitHub Actions workflow never executed.
-- No manual accessibility audit or contrast measurement yet (Phase 6); only semantic landmarks, labels, skip link and focus styles.
-- Windows ARM64 Chromium for Playwright worked here, but CI uses Linux x64.
+## Verification update (2026-12-11, GitHub Actions run #1 on commit e4f97b5, private repo)
+- CI passed all 4 jobs: backend, frontend (11 Vitest tests), e2e (Playwright), compose (`docker compose up -d --build --wait`,
+  then curl of `/api/v1/health` and `/api/v1/tools` through Nginx on port 8080). This verifies the Dockerfiles, Compose file,
+  Nginx proxy and healthchecks on Linux x64. Both CycloneDX SBOMs were produced as artifacts.
+- Not verified: hardened-container behavior under real load, the CSP with pdfjs (Phase 2 UI not built yet), and
+  accessibility/contrast (manual audit is Phase 6). CI logs show a Node 20 deprecation warning for the v4 actions.
+
+## NOT verified (earlier note, superseded above for Docker/CI)
+- Manual accessibility audit; Windows ARM64 vs Linux x64 differences (CI uses Linux x64).
 
 ## Known issues / limitations
 - Backend transitive dependencies are not pinned/hashed (direct deps pinned in `requirements.txt`); add a lock file.
