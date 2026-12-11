@@ -12,4 +12,9 @@ export const toolComponents: Record<string, LazyExoticComponent<ComponentType>> 
   'pdf-to-images': lazy(() => import('./PdfToImages')),
   'images-to-pdf': lazy(() => import('./ImagesToPdf')),
   'optimize-pdf': lazy(() => import('./OptimizePdf')),
+  'compress-image': lazy(() => import('./image/CompressImage')),
+  'resize-image': lazy(() => import('./image/ResizeImage')),
+  'crop-image': lazy(() => import('./image/CropImage')),
+  'convert-image': lazy(() => import('./image/ConvertImage')),
+  'remove-image-metadata': lazy(() => import('./image/RemoveMetadata')),
 }

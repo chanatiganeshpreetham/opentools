@@ -1,10 +1,22 @@
 # OpenTools — Project Status
 
-**Current phase:** Phase 2 — PDF utilities (Phase 1 foundation done and CI-verified)
-**Status:** Phase 2 implemented and tested locally; awaiting maintainer review. Phase 3 NOT started.
+**Current phase:** Phase 3 — Image utilities (Phase 2 approved by maintainer)
+**Status:** Phase 3 implemented and tested locally (not yet pushed / CI not run); awaiting maintainer review. Phase 4 NOT started.
 **Last updated:** 2026-12-11
 
-## Phase 2 (PDF utilities): IMPLEMENTED, awaiting your review (not marked complete)
+## Phase 3 (image utilities): IMPLEMENTED, awaiting your review (not marked complete)
+Five browser-only tools: compress, resize, crop, convert, remove metadata (batch + ZIP). No new dependencies,
+no new backend route (registry entries only). Design, guarantees and limitations: `docs/TOOLS_IMAGES.md`.
+
+Results (local, 2026-12-11):
+- Backend: pytest 83 passed; ruff, ruff format, mypy --strict clean. OpenAPI and `schema.d.ts` regenerated.
+- Frontend: Vitest 123 passed (53 new in `src/lib/image`); tsc strict, ESLint, Prettier clean; build OK.
+- Playwright (desktop Chrome + Pixel 7): 58 passed (24 new image scenarios with decoded-pixel checks).
+- `npm audit --omit=dev`: 0 vulnerabilities; licence check: 18 prod packages, MIT/0BSD/Apache-2.0 only.
+Not verified: Firefox/Safari, real camera-file corpus, memory at ~100 MP, compression ratios, CI for this phase,
+manual accessibility audit. Pillow deliberately not added.
+
+## Phase 2 (PDF utilities): approved by maintainer; IMPLEMENTED, awaiting your review (not marked complete)
 All 8 MVP PDF tools exist and pass their tests. Details, processing-mode decisions and the full limitations
 list are in `docs/TOOLS_PDF.md`.
 - Browser: merge, split, rotate, reorder, delete pages, PDF to images (pdf.js), images to PDF.
@@ -104,5 +116,5 @@ Windows 11 ARM64, Python 3.12.10 (ARM64 venv at `venv/`, untracked), Node v24.20
 1. License holder "OpenTools contributors". 2. `git init` done, nothing committed. 3. Phase order unchanged.
 4. Docker not installed → Compose reported as unverified rather than skipped silently.
 
-## Next
+## Next (superseded by Phase 3 above; recommended next: Phase 4 developer utilities after review)
 Review Phase 1. Then either install Docker to close the Compose exception, or accept CI-only verification. Recommended next: Phase 2 (PDF utilities), starting with a license review of pdf-lib / pypdf.

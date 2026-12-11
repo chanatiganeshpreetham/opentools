@@ -6,7 +6,7 @@ Phases are sequential. A phase is complete only when its acceptance criteria pas
 - [x] **Phase 0** — Repository assessment and project plan
 - [x] **Phase 1** — Foundation (verified locally and by a green CI run incl. Docker Compose)
 - [~] **Phase 2** — PDF utilities (implemented and tested; awaiting review, limitations in docs/TOOLS_PDF.md)
-- [ ] **Phase 3** — Image utilities
+- [~] **Phase 3** — Image utilities (implemented and tested; awaiting review, limitations in docs/TOOLS_IMAGES.md)
 - [ ] **Phase 4** — Developer utilities
 - [ ] **Phase 5** — Spreadsheet and document utilities (OCR evaluated separately)
 - [ ] **Phase 6** — Production hardening and release
@@ -91,7 +91,7 @@ qpdf) where correctness or size demands it. Acceptance: page counts, order, rota
 verified on fixtures; encrypted/malformed/oversized inputs handled; no compression-ratio claims.
 
 ## Phase 3 — Image utilities
-Compress, resize, crop, convert, EXIF removal, batch. Browser-first (canvas) with Pillow backend fallback.
+Compress, resize, crop, convert, EXIF removal, batch. Browser-only (canvas + byte-level metadata stripping); the Pillow fallback was judged unnecessary and not built.
 Acceptance: dimensions, format, transparency, metadata checked on output; pixel-count limits for decompression bombs.
 
 ## Phase 4 — Developer utilities

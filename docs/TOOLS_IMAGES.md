@@ -1,0 +1,57 @@
+# Image tools (Phase 3)
+
+All five tools run **entirely in the browser**. No image is uploaded and no backend route was added.
+Code: `frontend/src/lib/image/`, UI: `frontend/src/tools/image/`.
+
+| Tool id | What it does |
+| --- | --- |
+| `compress-image` | Re-encodes to JPEG/WebP at a chosen quality; optional "longest side" cap. PNG stays lossless. Keeps the original if the result is not smaller (same format only). |
+| `resize-image` | Exact pixels (aspect ratio kept or not), percentage, or fit-inside-a-box (no upscaling unless allowed). |
+| `crop-image` | Numeric crop rectangle with live overlay preview and centred aspect-ratio presets. |
+| `convert-image` | JPEG / PNG / WebP output from JPEG, PNG, WebP or GIF (first frame). |
+| `remove-image-metadata` | Byte-level, lossless removal of metadata for JPEG, PNG, WebP. |
+
+All tools accept several files (crop: one) and offer per-file download plus a ZIP. A failing file does not stop
+the rest of the batch.
+
+## Processing-location decision
+Canvas decoding/encoding is reliable for these operations, so the Pillow backend fallback listed in the roadmap
+was **not** built. Pillow was therefore not added and needs no licence review. Revisit if a future tool needs
+formats or colour handling the browser cannot provide (CMYK output, 16-bit, TIFF, HEIC, animated output).
+
+## Behaviour and guarantees
+- **Metadata removal does not re-encode.** Segments/chunks are dropped; compressed pixel data is copied
+  byte-for-byte (tested). Removed: EXIF (camera, dates, GPS), XMP, IPTC/Photoshop, comments, PNG text/time
+  chunks, MPF/thumbnail extensions, unknown APP segments. Kept: ICC profile, JFIF/Adobe markers, PNG
+  gamma/pHYs/sRGB chunks. The EXIF **orientation** is kept as a 26-byte orientation-only tag by default (so
+  sideways phone photos still display upright); the user can drop it. The tool reports what it removed.
+- **Re-encoding tools (compress/resize/crop/convert) drop all metadata** because canvas output carries none.
+  EXIF orientation is applied to the pixels while decoding, so output is upright.
+- **Transparency:** kept for PNG/WebP; flattened onto white for JPEG.
+- **Downscaling** uses repeated halving with high-quality smoothing for better results on large reductions.
+- **Animated GIF/WebP:** only the first frame is used (documented in the UI).
+- **Colour:** canvas works in sRGB; wide-gamut/CMYK images are converted by the browser and an embedded ICC
+  profile is not carried over on re-encode.
+
+## Limits and safety
+- Input header is read **before decoding**; images over 100 megapixels are refused (decompression-bomb guard),
+  as are zero-size headers. Output over 100 MP or 32 767 px per side is refused.
+- Browser file limits are the shared ones in `src/lib/pdf/limits.ts` (100 MB per file, 300 MB total, 50 files).
+  They protect the tab; they are not a security boundary since processing is local.
+- Output names are sanitised and de-duplicated in ZIPs.
+
+## Tests (see PROJECT_STATUS.md for results)
+- Vitest: metadata stripping per format (every removed/kept item, CRCs, RIFF size, VP8X flags, idempotence,
+  truncated/malformed input), resize/crop math, header parsing, pixel-limit guard, naming.
+- Playwright (desktop + mobile): output decoded in the browser and checked for exact dimensions, pixel colours,
+  transparency vs white, WebP/JPEG signatures, crop contents, metadata absence in output bytes, batch ZIP with a
+  corrupt file, non-image rejection, 30000×30000 header refusal, and that no non-GET network request is made.
+
+## Known limitations / not verified
+- Only Chromium (Playwright) was tested. Firefox and Safari were not; WebP encoding is unsupported in some
+  browsers and the tool then shows an error asking for another format.
+- Compression ratios were not measured on a representative corpus; none are claimed.
+- No Web Worker: large images briefly block the tab. No HEIC/TIFF/AVIF/BMP/SVG support.
+- Memory use for near-100 MP images on low-RAM devices was not tested.
+- Metadata removal tested on synthetic files; not yet on a corpus of real camera/editor output.
+- Manual accessibility audit not done (Phase 6).

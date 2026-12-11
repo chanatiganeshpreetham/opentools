@@ -3,8 +3,8 @@
 A free, privacy-first, open-source collection of practical online utilities for PDFs, images, developer tasks,
 data and everyday business workflows.
 
-> **Status: Phase 2 (PDF tools).** The 8 PDF tools work (see [`docs/TOOLS_PDF.md`](docs/TOOLS_PDF.md) for limits);
-> image, developer and spreadsheet tools are not built yet. This README describes the target product; see
+> **Status: Phase 3 (image tools).** The 8 PDF tools ([`docs/TOOLS_PDF.md`](docs/TOOLS_PDF.md)) and 5 image tools
+> ([`docs/TOOLS_IMAGES.md`](docs/TOOLS_IMAGES.md)) work; developer and spreadsheet tools are not built yet. This README describes the target product; see
 > [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) for what actually exists.
 
 ## Principles
@@ -18,9 +18,9 @@ data and everyday business workflows.
 
 ## Tools
 Available: PDF merge, split, rotate, reorder, delete pages, PDF to images, images to PDF (all in your browser) and lossless PDF optimization (server).
+Images (all in your browser): compress, resize, crop, convert format, remove EXIF/GPS metadata, with batch + ZIP.
 
 ## Planned tools (MVP)
-Images: compress, resize, crop, convert, EXIF removal.
 Developer: JSON formatter/validator, JSON↔CSV, Base64, URL encode/decode, UUID, hashes, text diff.
 Later: spreadsheet tools, OCR (after separate model-license audit), business documents.
 

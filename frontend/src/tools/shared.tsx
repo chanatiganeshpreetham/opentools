@@ -1,5 +1,6 @@
 import { useCallback, useState, type DragEvent, type ReactNode } from 'react'
 import { downloadBytes } from '../lib/download'
+import { ImageError } from '../lib/image/errors'
 import { PdfError } from '../lib/pdf/errors'
 import { formatBytes, LIMITS } from '../lib/pdf/limits'
 import { getPageCount } from '../lib/pdf/ops'
@@ -11,7 +12,7 @@ export const btnSecondary =
 export const inputCls = 'rounded border border-slate-500 bg-white px-3 py-2'
 
 export function messageOf(e: unknown): string {
-  if (e instanceof PdfError) return e.message
+  if (e instanceof PdfError || e instanceof ImageError) return e.message
   if (e instanceof DOMException && e.name === 'AbortError') return 'Cancelled.'
   return 'Something went wrong. Please try another file.'
 }
@@ -23,6 +24,8 @@ export function FileDropzone(props: {
   label: string
   hint?: string
   onFiles: (files: File[]) => void
+  /** Called with files that do not match `accept`, so the tool can tell the user. */
+  onRejected?: (files: File[]) => void
   disabled?: boolean
 }) {
   const [over, setOver] = useState(false)
@@ -31,7 +34,11 @@ export function FileDropzone(props: {
     accepted.some((a) => (a.startsWith('.') ? f.name.toLowerCase().endsWith(a) : f.type === a))
   const handle = (list: FileList | null) => {
     if (!list) return
-    props.onFiles(Array.from(list).filter((f) => matches(f) || f.type === ''))
+    const all = Array.from(list)
+    const ok = all.filter((f) => matches(f) || f.type === '')
+    const bad = all.filter((f) => !ok.includes(f))
+    if (bad.length) props.onRejected?.(bad)
+    if (ok.length) props.onFiles(ok)
   }
   const onDrop = (e: DragEvent) => {
     e.preventDefault()

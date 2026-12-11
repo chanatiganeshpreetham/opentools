@@ -62,6 +62,39 @@ def _pdf_tool(
     )
 
 
+_IMAGE_LIMIT = ToolLimits(
+    max_file_mb=100,
+    max_files=50,
+    notes="Up to 100 megapixels per image. Limits depend on your device memory.",
+)
+_IMAGES = ["image/jpeg", "image/png", "image/webp", "image/gif"]
+
+
+def _image_tool(
+    tool_id: str,
+    name: str,
+    description: str,
+    *,
+    multi_file: bool = True,
+    inputs: list[str] | None = None,
+    outputs: list[str] | None = None,
+) -> ToolDefinition:
+    return ToolDefinition(
+        id=tool_id,
+        name=name,
+        category=Category.IMAGE,
+        description=description,
+        input_formats=inputs or _IMAGES,
+        output_formats=outputs or ["image/jpeg", "image/png", "image/webp"],
+        processing_mode=ProcessingMode.BROWSER,
+        limits=_IMAGE_LIMIT,
+        multi_file=multi_file,
+        privacy=_LOCAL,
+        availability=Availability.AVAILABLE,
+        docs_ref="docs/TOOLS_IMAGES.md",
+    )
+
+
 def build_default_registry() -> ToolRegistry:
     registry = ToolRegistry()
     registry.register(
@@ -118,6 +151,27 @@ def build_default_registry() -> ToolRegistry:
             "Combine JPEG, PNG or WebP images into one PDF.",
             multi_file=True,
             inputs=["image/jpeg", "image/png", "image/webp"],
+        )
+    )
+    registry.register(
+        _image_tool("compress-image", "Compress images", "Make JPEG, PNG or WebP images smaller.")
+    )
+    registry.register(
+        _image_tool("resize-image", "Resize images", "Change image size by pixels or percentage.")
+    )
+    registry.register(
+        _image_tool("crop-image", "Crop image", "Cut an image to a chosen area.", multi_file=False)
+    )
+    registry.register(
+        _image_tool("convert-image", "Convert image format", "Convert between JPEG, PNG and WebP.")
+    )
+    registry.register(
+        _image_tool(
+            "remove-image-metadata",
+            "Remove image metadata",
+            "Strip EXIF, GPS location and other hidden data without re-encoding.",
+            inputs=["image/jpeg", "image/png", "image/webp"],
+            outputs=["image/jpeg", "image/png", "image/webp"],
         )
     )
     registry.register(

@@ -49,7 +49,7 @@ Frontend runtime is now 18 packages (MIT 16, 0BSD 1, Apache-2.0 1); backend runt
 |-------|---------|---------|------------------|-------------|
 | 2 | qpdf | structural optimization | Apache-2.0 | unverified |
 | 2 | pypdfium2 | PDF rendering | review bundled PDFium notices | unverified |
-| 3 | Pillow | images | MIT-CMU (HPND) | unverified |
+| 3 | Pillow | images | MIT-CMU (HPND) | not adopted: Phase 3 is browser-only, no new dependency |
 | 5 | openpyxl, pandas | spreadsheets | MIT / BSD-3 | unverified |
 | 5 | PaddleOCR | OCR | Apache-2.0 code; **model weights audited separately** | deferred |
 

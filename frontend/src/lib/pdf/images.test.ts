@@ -6,6 +6,7 @@ import { imageSize, jpegOrientation, sniffImage } from './imageinfo'
 import { zipFiles } from '../zip'
 import { unzipSync } from 'fflate'
 import { makePng, TINY_JPEG } from './testutil'
+import { pngHeaderOnly } from '../image/testutil'
 
 describe('image info', () => {
   it('sniffs formats by magic bytes', () => {
@@ -80,7 +81,7 @@ describe('imagesToPdf', () => {
     await expect(imagesToPdf([broken], 'a4')).rejects.toMatchObject({ code: 'invalid' })
   })
   it('rejects images over the pixel limit before decoding', async () => {
-    await expect(imagesToPdf([makePng(20000, 20000).slice(0, 60)], 'a4')).rejects.toMatchObject({
+    await expect(imagesToPdf([pngHeaderOnly(20000, 20000)], 'a4')).rejects.toMatchObject({
       code: 'too_large',
     })
   })
