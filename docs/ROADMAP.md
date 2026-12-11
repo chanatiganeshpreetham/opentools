@@ -4,8 +4,8 @@ Phases are sequential. A phase is complete only when its acceptance criteria pas
 `docs/PROJECT_STATUS.md`. Work stops at each phase boundary for maintainer approval.
 
 - [x] **Phase 0** — Repository assessment and project plan
-- [~] **Phase 1** — Foundation (implemented and verified locally; Docker Compose and CI unverified, see PROJECT_STATUS.md)
-- [ ] **Phase 2** — PDF utilities
+- [x] **Phase 1** — Foundation (verified locally and by a green CI run incl. Docker Compose)
+- [~] **Phase 2** — PDF utilities (implemented and tested; awaiting review, limitations in docs/TOOLS_PDF.md)
 - [ ] **Phase 3** — Image utilities
 - [ ] **Phase 4** — Developer utilities
 - [ ] **Phase 5** — Spreadsheet and document utilities (OCR evaluated separately)

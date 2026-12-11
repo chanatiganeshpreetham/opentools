@@ -22,7 +22,12 @@ def optimize_file(src: str, dst: str, max_pages: int, memory_mb: int) -> int:
     try:
         from pypdf import PdfReader, PdfWriter
 
-        reader = PdfReader(src, strict=False)
+        try:
+            reader = PdfReader(src, strict=False)
+        except Exception:
+            # pypdf verifies the (empty) password while opening, and AES-encrypted files need the
+            # optional `cryptography` package, so opening can fail. Report such files as encrypted.
+            return EXIT_ENCRYPTED if _has_encrypt_entry(src) else EXIT_MALFORMED
         if reader.is_encrypted:
             return EXIT_ENCRYPTED
         if len(reader.pages) == 0:
@@ -38,6 +43,14 @@ def optimize_file(src: str, dst: str, max_pages: int, memory_mb: int) -> int:
     except Exception:
         return EXIT_MALFORMED
     return EXIT_OK
+
+
+def _has_encrypt_entry(path: str) -> bool:
+    """True if the file's trailer area mentions /Encrypt (cheap check, no parsing)."""
+    size = Path(path).stat().st_size
+    with Path(path).open("rb") as fh:
+        fh.seek(max(0, size - 8192))
+        return b"/Encrypt" in fh.read()
 
 
 def _apply_memory_limit(memory_mb: int) -> None:

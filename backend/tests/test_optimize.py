@@ -56,6 +56,15 @@ def test_encrypted_rejected(client: TestClient, settings: Settings) -> None:
     assert jobs_left(settings) == []
 
 
+def test_aes256_encrypted_rejected(client: TestClient) -> None:
+    # PDF produced by another library (pdf-lib, AES-256): pypdf cannot even verify it without
+    # the optional `cryptography` package, which must still surface as "encrypted", not "damaged".
+    data = Path(__file__).with_name("fixtures").joinpath("aes256.pdf").read_bytes()
+    r = post(client, data)
+    assert r.status_code == 422
+    assert r.json()["error"]["code"] == "encrypted_pdf"
+
+
 def test_corrupt_pdf(client: TestClient, settings: Settings) -> None:
     r = post(client, b"%PDF-1.7\nthis is not really a pdf\n%%EOF")
     assert r.status_code == 422

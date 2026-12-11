@@ -1,16 +1,42 @@
 # OpenTools — Project Status
 
-**Current phase:** Phase 1 — Foundation
-**Status:** Implemented and verified locally, with one **unverified exception: Docker Compose** (Docker is not installed on the dev machine). Awaiting maintainer review; Phase 2 NOT started.
+**Current phase:** Phase 2 — PDF utilities (Phase 1 foundation done and CI-verified)
+**Status:** Phase 2 implemented and tested locally; awaiting maintainer review. Phase 3 NOT started.
 **Last updated:** 2026-12-11
 
-## Phase 2 (PDF utilities) - IN PROGRESS
-- Done and tested: backend `POST /api/v1/tools/optimize-pdf` (pypdf 7.3.1, lossless, isolated subprocess with
-  timeout kill, size/page/concurrency limits, job-dir cleanup); 80 backend tests pass; ruff and mypy clean.
-- Registered in the backend registry but **UI not built yet**: merge, split, rotate, reorder, delete pages,
-  PDF to images, images to PDF (browser-side via @cantoo/pdf-lib, pdfjs-dist, fflate - installed, licenses
-  checked: MIT/0BSD/Apache-2.0, npm audit clean). Registry marks them `available` prematurely; fix when UI lands.
-- Not yet done: browser PDF library + tests, tool pages, Playwright output checks, docs/TOOLS_PDF.md.
+## Phase 2 (PDF utilities): IMPLEMENTED, awaiting your review (not marked complete)
+All 8 MVP PDF tools exist and pass their tests. Details, processing-mode decisions and the full limitations
+list are in `docs/TOOLS_PDF.md`.
+- Browser: merge, split, rotate, reorder, delete pages, PDF to images (pdf.js), images to PDF.
+  Server: lossless optimize (pypdf in a killable subprocess; first real upload route).
+- New dependencies (license gate passed on package metadata, see DEPENDENCIES.md): @cantoo/pdf-lib (MIT),
+  pdfjs-dist (Apache-2.0), fflate (MIT), pypdf 7.3.1 (BSD-3). `npm audit` and `pip-audit`: no known vulnerabilities.
+- Bugs found and fixed by testing: pypdf 7 renamed `compress_identical_objects` arguments (optimizer failed);
+  AES-encrypted PDFs made pypdf fail with a missing-`cryptography` error and were reported as "damaged"
+  (now reported as encrypted; `cryptography` deliberately not added); pdf-lib silently loaded truncated PDFs
+  (now rejected); encrypted-PDF detection in the browser matched the wrong error name.
+
+### Phase 2 results (local, 2026-12-11)
+| Check | Result |
+|-------|--------|
+| backend `ruff check`, `ruff format --check`, `mypy --strict` | clean (32 files) |
+| backend `pytest --cov=app` | **81 passed**, 91% (optimizer worker runs in a subprocess, so its lines are not measured) |
+| OpenAPI export vs committed `openapi.json` | in sync |
+| `pip-audit`, `check_licenses.py` | no vulnerabilities; 18 runtime packages, 0 need review |
+| frontend `eslint`, `prettier --check`, `tsc -b` | clean |
+| frontend `vitest run` | **70 passed** (59 in `src/lib/pdf`) |
+| `npm run build` | success; main bundle 268 kB, pdf.js and pdf-lib load only when a tool is opened |
+| `npm run licenses`, `npm audit` | 18 production packages (MIT 16, 0BSD 1, Apache-2.0 1); 0 vulnerabilities |
+| `npx playwright test` (desktop Chrome + Pixel 7) against live backend | **34 passed** (15 PDF scenarios x 2 + 4 smoke) |
+| Independent pypdf (strict) re-read of tool outputs | page counts, order, sizes, `/Rotate` all matched |
+
+### Phase 2 NOT verified / open
+- CI run for these changes (see below once pushed). Compose image with the new CSP (`script-src 'wasm-unsafe-eval'`,
+  `worker-src blob:`) has not been exercised with a real pdf.js render behind Nginx.
+- Firefox and Safari; real-world PDF corpus; large-file performance; memory limits on Linux (`RLIMIT_AS`) were
+  not exercised on Windows; no Web Workers (large files can freeze the tab); manual accessibility audit.
+- Page annotations, bookmarks, forms are not preserved by merge/split/reorder/delete (documented).
+- Rate limiting still deferred to Phase 6 (the server tool has only a concurrency cap).
 
 ## Environment
 Windows 11 ARM64, Python 3.12.10 (ARM64 venv at `venv/`, untracked), Node v24.20.0, npm 11.19.0, git 2.56. Docker: not installed.

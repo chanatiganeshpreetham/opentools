@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { api, type ToolDefinition } from '../api/client'
 import ModeBadge from '../components/ModeBadge'
+import { toolComponents } from '../tools'
 
 export default function ToolPage() {
   const { toolId } = useParams()
@@ -32,6 +33,8 @@ export default function ToolPage() {
       </p>
     )
 
+  const Tool = tool.availability === 'available' ? toolComponents[tool.id] : undefined
+
   return (
     <article>
       <Link to="/" className="text-sm underline">
@@ -44,6 +47,16 @@ export default function ToolPage() {
       <p className="mt-3 text-slate-700">{tool.description}</p>
       <h2 className="mt-6 font-semibold">Privacy and retention</h2>
       <p className="text-slate-700">{tool.privacy}</p>
+      {Tool && (
+        <section aria-label={tool.name} className="mt-6">
+          <Suspense fallback={<p>Loading tool…</p>}>
+            <Tool />
+          </Suspense>
+        </section>
+      )}
+      {tool.limits.notes && (
+        <p className="mt-6 text-sm text-slate-700">Limits: {tool.limits.notes}</p>
+      )}
       {tool.availability === 'planned' && (
         <p className="mt-6 rounded border border-amber-700 bg-amber-50 p-3 text-amber-900">
           This tool is planned and not implemented yet.

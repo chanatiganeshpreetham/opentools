@@ -35,12 +35,18 @@ before any public image distribution.
 **Rejected:** license-checker-rseidelsohn (moderate advisories in transitive glob/minimatch) — replaced by an
 in-repo script.
 
+## Added in Phase 2 (license metadata checked 2026-12-11)
+| Package | Version | License | Notes |
+|---------|---------|---------|-------|
+| pypdf | 7.3.1 | BSD-3-Clause | Backend runtime, pure Python. Its AES support needs the optional `cryptography` package, which is deliberately NOT installed (encrypted PDFs are rejected instead). |
+| @cantoo/pdf-lib | 2.11.1 | MIT | Maintained fork of pdf-lib (upstream pdf-lib 1.17.1 has had no release since 2022). Brings tslib, culori, fflate, node-html-better-parser (permissive per `npm run licenses`). |
+| pdfjs-dist | 6.5.438 | Apache-2.0 | Rendering. Worker, cmaps, standard fonts, wasm and ICC profiles are served from our own origin. Bundled font/ICC data licenses were NOT individually reviewed; do so before public release. |
+| fflate | 0.8.4 | MIT | ZIP creation. |
+Frontend runtime is now 18 packages (MIT 16, 0BSD 1, Apache-2.0 1); backend runtime 18 packages, all permissive.
+
 ## Candidates for later phases (unverified)
 | Phase | Package | Purpose | Expected license | Gate status |
 |-------|---------|---------|------------------|-------------|
-| 2 | pypdf | PDF manipulation | BSD-3-Clause | unverified |
-| 2 | PDF.js | browser PDF rendering | Apache-2.0 | unverified |
-| 2 | pdf-lib (browser) | PDF editing | MIT | unverified; maintenance status to check |
 | 2 | qpdf | structural optimization | Apache-2.0 | unverified |
 | 2 | pypdfium2 | PDF rendering | review bundled PDFium notices | unverified |
 | 3 | Pillow | images | MIT-CMU (HPND) | unverified |
