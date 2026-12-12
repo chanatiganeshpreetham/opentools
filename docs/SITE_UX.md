@@ -134,3 +134,33 @@ What changed (verified by vitest `portal.test.tsx`, `related.test.ts`, `curation
 - NotFound sets `<meta name="robots" content="noindex">` while shown (`useDocumentMeta(..., true)`).
 
 Not done in this pass (see UX_AUDIT numbers): thumbnails and drag handles for Split/Reorder/Merge (11, 12), a per-tool How it works and FAQ section (17), the "Not available yet" search note and word-boundary search (14), per-error recovery lines for every browser tool (13: only the generic line was shortened), a "Start over" rename (kept "Process another file" because six e2e specs use it), splitting Developer into a calculators group (7), merged file naming (11), a mode strip variant for text tools (18, only the wording changed). Not verified: screen reader, Firefox, Safari, real phone.
+
+## Organize PDF pages: visual page organiser (2026-12-12, browser only)
+
+Tool id `organize-pdf` (UI in `src/tools/organize/`, state and export in `src/lib/pdf/organize.ts`, thumbnails in `src/lib/pdf/thumbs.ts`). It answers `docs/GAP_ANALYSIS.md` item 10 and the merge-reordering and split issues in `docs/UX_AUDIT.md` (11, 12): pages are pictures, not a typed list.
+
+Interaction model
+- Drop one or several PDFs (shared `FileDropzone`; afterwards an "Add PDFs" button, and the grid itself accepts dropped files, marked `data-dropzone` so the global drop guard leaves it alone). Several files form one grid; a small "File 2" badge on each page and a "Files" list (with Remove) say where pages came from.
+- Select: click toggles a page, Shift-click selects a range, Select all / none, Odd pages / Even pages. The tile is `role="checkbox"` with a full spoken label ("Page 3 of 12, a.pdf, page 2, turned 90 degrees clockwise").
+- Reorder, three ways: (1) drag the handle on a page (touch) or any part of it (mouse); a selected page drags the whole selection; an insertion bar shows the drop place; the page auto-scrolls near the window edge; Escape cancels. (2) Buttons that act on the selection: Move earlier / later / to start / to end. (3) Keyboard on a page: arrow keys, Home and End move focus, Space selects, Ctrl or Cmd + Shift + arrows move the page, Ctrl or Cmd + Shift + Home or End send it to the start or end. Nothing is drag-only.
+- Per page (always visible, no hover needed): rotate left, rotate right, delete. Toolbar: Rotate left or right, Duplicate, Delete, Preview, Insert blank page (after the last selected page, size of its neighbour as shown), Undo, Redo (Ctrl or Cmd + Z, Ctrl or Cmd + Shift + Z, Ctrl or Cmd + Y). After a delete there is an inline "Deleted 3 pages. Undo" line.
+- Preview: Enter on a page, double-click, or the Preview button; a native modal `<dialog>` (focus trapped by the browser, Escape closes, Left and Right change page, focus returns to the page).
+- Announcements: one polite live region carries every change ("Moved page later, now at position 3 of 7", "Undid: Deleted 2 pages"), another carries file loading and drag state. The summary line ("12 pages from 2 files (1 blank)") is plain text, not live, so it does not chatter.
+- Honest limits are printed under the grid (see `docs/TOOLS_PDF.md` for the measured behaviour).
+
+Responsive and visual
+- Grid: `repeat(auto-fill, minmax(8rem, 1fr))`. Measured: 2 columns at 360 px (no horizontal scroll), 4 at 768 px, 6 at 1280 px (the content column is 64rem wide); the per-page buttons are 44 px tall (about 47 px wide at 360 px) and always visible.
+- Cards have a fixed aspect-ratio thumbnail box and a fixed-height button row, so skeletons and finished thumbnails occupy the same space and nothing jumps. A page of any size or rotation is drawn inside the box with CSS container units (`cqw`/`cqh`); rotating applies `transform: rotate()` to the frame at once (a 150 ms transition only under `prefers-reduced-motion: no-preference`) and the real `/Rotate` is written on export. The page frame is a literal white (`#ffffff`) because the dark theme redefines the `white` colour variable.
+- Sticky save bar at the bottom (summary and "Download organized PDF"); the toolbar wraps in labelled groups.
+- Contrast, computed from the actual token values (script in the test report; asserted in `src/lib/site/contrast.test.ts`), light / dark: page number badge 17.85 / 16.30; file badge text 13.35 / 11.87 and its border 4.34 / 5.71; group labels 10.35 / 12.02; card icons 14.63 / 14.48 (on a selected card 13.44 / 11.92); help text 9.90 / 13.59; selected border and drop bar on the page 6.41 / 7.93; focus ring on a card 6.70 / 7.02 (selected card 6.16 / 5.78); check mark on its blue 8.72; "Blank" text on the page frame 7.58. All meet 4.5:1 for text and 3:1 for non-text. Unselected card borders are decorative (1.42 / 1.95); selection is also shown by the check mark and `aria-checked`.
+- Screenshots reviewed: 360, 768 and 1280 px, light and dark, empty state and a loaded grid (blank page, rotated page, selection, two files).
+
+Not verified: a screen-reader pass (NVDA, VoiceOver, TalkBack), Firefox and Safari (the layout uses container query units, supported by current Chrome, Firefox and Safari, but only Chromium was run), real phones (touch drag was exercised with synthetic touch events in Chromium's mobile emulation, not on a device), RTL languages, forced-colours mode.
+
+## Fill PDF form and Edit PDF (UX notes)
+
+- Home "Common jobs" tiles: "Fill PDF form" and "Edit / sign PDF" replaced the Convert image and Resize image tiles.
+- Every drag has a keyboard or numeric alternative: tool buttons in a roving-tabindex toolbar, "Place ... on page N" buttons, arrows (1 point, Shift 10), Alt+arrows resize, `[` `]` rotate, Page Up/Down order, Delete, Ctrl+Z/Y/C/V/D, numeric Left/Top/Width/Height/Rotation fields. Changes are announced through one polite live region.
+- Touch: the page keeps native scrolling and pinch unless a drawing tool is active; handles have a 40 px hit area; the signature tool opens its dialog directly; on-page form fields use at least 16 px text to prevent iOS zoom.
+- No hover-only controls. Form fields are also listed in a side panel so they can be filled without the page view.
+- Measured: no horizontal scroll at 360 px, all editor buttons at least 44 px, minimum text contrast 8.82 (light) and 7.57 (dark).

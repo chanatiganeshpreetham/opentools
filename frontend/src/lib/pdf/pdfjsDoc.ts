@@ -9,6 +9,8 @@ const ASSETS = `${import.meta.env.BASE_URL}pdfjs/`
 /** Opens a PDF with pdf.js in the browser; translates failures into user-facing errors. */
 export async function openPdfJs(
   data: Uint8Array,
+  /** Optional shared worker, so many open documents do not each start their own. */
+  worker?: pdfjs.PDFWorker,
 ): Promise<{ doc: pdfjs.PDFDocumentProxy; destroy: () => Promise<void> }> {
   if (data.length === 0) throw new PdfError('empty', 'The file is empty.')
   const task = pdfjs.getDocument({
@@ -18,6 +20,7 @@ export async function openPdfJs(
     standardFontDataUrl: `${ASSETS}standard_fonts/`,
     wasmUrl: `${ASSETS}wasm/`,
     iccUrl: `${ASSETS}iccs/`,
+    ...(worker ? { worker } : {}),
   })
   try {
     const doc = await task.promise

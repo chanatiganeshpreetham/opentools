@@ -4,11 +4,11 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "predev": "node scripts/copy-pdfjs-assets.mjs",
+    "predev": "node scripts/copy-pdfjs-assets.mjs && node scripts/copy-fonts.mjs",
     "dev": "vite",
-    "prebuild": "node scripts/copy-pdfjs-assets.mjs",
+    "prebuild": "node scripts/copy-pdfjs-assets.mjs && node scripts/copy-fonts.mjs",
     "build": "tsc -b && vite build",
-    "build:image": "node scripts/copy-pdfjs-assets.mjs && vite build",
+    "build:image": "node scripts/copy-pdfjs-assets.mjs && node scripts/copy-fonts.mjs && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --check .",
@@ -17,9 +17,11 @@
     "e2e": "playwright test",
     "gen:api": "openapi-typescript ../backend/openapi.json -o src/api/schema.d.ts",
     "licenses": "node scripts/check-licenses.mjs",
-    "licence-texts": "node scripts/generate-licence-texts.mjs"
+    "licence-texts": "node scripts/generate-licence-texts.mjs",
+    "check:fonts": "node scripts/check-font-assets.mjs"
   },
   "dependencies": {
+    "@cantoo/fontkit": "2.0.12",
     "@cantoo/pdf-lib": "^2.11.1",
     "cron-parser": "5.10.7",
     "cronstrue": "3.67.0",
@@ -39,6 +41,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@fontsource/noto-sans": "5.3.1",
     "@playwright/test": "^1.66.0",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",

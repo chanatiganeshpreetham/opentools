@@ -2114,6 +2114,76 @@
   {
     "availability": "available",
     "category": "pdf",
+    "description": "Add text, images, shapes, highlights, drawings and your signature on top of a PDF page. It does not change the existing text underneath. Your file is never uploaded.",
+    "docs_ref": "docs/TOOLS_PDF_FORMS_ANNOTATE.md",
+    "id": "edit-pdf",
+    "input_formats": [
+      "application/pdf"
+    ],
+    "keywords": [
+      "edit pdf",
+      "annotate pdf",
+      "add text to pdf",
+      "write on pdf",
+      "type on pdf",
+      "highlight pdf",
+      "draw on pdf",
+      "sign pdf",
+      "signature",
+      "whiteout",
+      "markup",
+      "add image to pdf"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": 1,
+      "notes": "Added items become part of the page; they cannot be moved later in another viewer. Limits depend on your device memory."
+    },
+    "multi_file": false,
+    "name": "Edit PDF",
+    "output_formats": [
+      "application/pdf"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "pdf",
+    "description": "Type into the fields of a fillable PDF form, tick boxes and choose from lists, then download it still fillable or flattened. Your file is never uploaded.",
+    "docs_ref": "docs/TOOLS_PDF_FORMS_ANNOTATE.md",
+    "id": "fill-pdf-form",
+    "input_formats": [
+      "application/pdf"
+    ],
+    "keywords": [
+      "fill pdf",
+      "pdf form",
+      "fillable form",
+      "form filler",
+      "fill out pdf",
+      "complete pdf form",
+      "flatten pdf",
+      "acroform",
+      "checkbox",
+      "fill and sign"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": 1,
+      "notes": "Standard (AcroForm) fields only: XFA-only forms and password-protected files are refused. Scripts in a form are never run. Limits depend on your device memory."
+    },
+    "multi_file": false,
+    "name": "Fill PDF form",
+    "output_formats": [
+      "application/pdf"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "pdf",
     "description": "Put one or more pictures (JPG, PNG or WebP) into a single PDF.",
     "docs_ref": "docs/TOOLS_PDF.md",
     "id": "images-to-pdf",
@@ -2203,6 +2273,43 @@
     ],
     "privacy": "The file is uploaded to the server, processed in an isolated process and deleted immediately afterwards (at the latest within the retention period, 30 minutes by default). Nothing is sent to third-party services.",
     "processing_mode": "backend"
+  },
+  {
+    "availability": "available",
+    "category": "pdf",
+    "description": "See every page as a picture. Drag pages into a new order, turn, copy or delete them, add blank pages, or drop in several PDFs to combine them in one view.",
+    "docs_ref": "docs/TOOLS_PDF.md",
+    "id": "organize-pdf",
+    "input_formats": [
+      "application/pdf"
+    ],
+    "keywords": [
+      "reorder",
+      "rearrange",
+      "sort",
+      "rotate",
+      "delete",
+      "remove",
+      "extract",
+      "duplicate pages",
+      "merge",
+      "combine",
+      "thumbnails",
+      "organise pages",
+      "page order"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": 20,
+      "notes": "Up to 500 pages in total. Limits depend on your device memory; very large files may fail in the browser."
+    },
+    "multi_file": true,
+    "name": "Organize PDF pages",
+    "output_formats": [
+      "application/pdf"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
   },
   {
     "availability": "available",
@@ -2432,6 +2539,36 @@
     },
     "multi_file": false,
     "name": "Rotate PDF",
+    "output_formats": [
+      "application/pdf"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "pdf",
+    "description": "Draw, type or upload your signature and place it on a PDF. This is a picture of your signature, not a certificate-based digital signature.",
+    "docs_ref": "docs/TOOLS_PDF_FORMS_ANNOTATE.md",
+    "id": "sign-pdf",
+    "input_formats": [
+      "application/pdf"
+    ],
+    "keywords": [
+      "sign pdf",
+      "esign",
+      "signature",
+      "sign document",
+      "add signature to pdf",
+      "initials"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": 1,
+      "notes": "A picture of your signature is added to the page. Not a digital certificate."
+    },
+    "multi_file": false,
+    "name": "Sign PDF",
     "output_formats": [
       "application/pdf"
     ],

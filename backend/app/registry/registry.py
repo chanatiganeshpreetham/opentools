@@ -46,6 +46,8 @@ def _pdf_tool(
     inputs: list[str] | None = None,
     outputs: list[str] | None = None,
     keywords: list[str] | None = None,
+    limits: ToolLimits | None = None,
+    docs_ref: str = "docs/TOOLS_PDF.md",
 ) -> ToolDefinition:
     return ToolDefinition(
         id=tool_id,
@@ -55,11 +57,11 @@ def _pdf_tool(
         input_formats=inputs or ["application/pdf"],
         output_formats=outputs or ["application/pdf"],
         processing_mode=ProcessingMode.BROWSER,
-        limits=_PDF_LIMIT,
+        limits=limits or _PDF_LIMIT,
         multi_file=multi_file,
         privacy=_LOCAL,
         availability=Availability.AVAILABLE,
-        docs_ref="docs/TOOLS_PDF.md",
+        docs_ref=docs_ref,
         keywords=keywords or [],
     )
 
@@ -519,6 +521,124 @@ def build_default_registry() -> ToolRegistry:
             "Rotate PDF",
             "Rotate all or selected pages by 90, 180 or 270 degrees.",
             keywords=["turn", "orientation", "landscape", "portrait"],
+        )
+    )
+    registry.register(
+        _pdf_tool(
+            "organize-pdf",
+            "Organize PDF pages",
+            "See every page as a picture. Drag pages into a new order, turn, copy or delete them, "
+            "add blank pages, or drop in several PDFs to combine them in one view.",
+            multi_file=True,
+            keywords=[
+                "reorder",
+                "rearrange",
+                "sort",
+                "rotate",
+                "delete",
+                "remove",
+                "extract",
+                "duplicate pages",
+                "merge",
+                "combine",
+                "thumbnails",
+                "organise pages",
+                "page order",
+            ],
+            limits=ToolLimits(
+                max_file_mb=100,
+                max_files=20,
+                notes=(
+                    "Up to 500 pages in total. Limits depend on your device memory; "
+                    "very large files may fail in the browser."
+                ),
+            ),
+        )
+    )
+    registry.register(
+        _pdf_tool(
+            "fill-pdf-form",
+            "Fill PDF form",
+            "Type into the fields of a fillable PDF form, tick boxes and choose from lists, then "
+            "download it still fillable or flattened. Your file is never uploaded.",
+            keywords=[
+                "fill pdf",
+                "pdf form",
+                "fillable form",
+                "form filler",
+                "fill out pdf",
+                "complete pdf form",
+                "flatten pdf",
+                "acroform",
+                "checkbox",
+                "fill and sign",
+            ],
+            limits=ToolLimits(
+                max_file_mb=100,
+                max_files=1,
+                notes=(
+                    "Standard (AcroForm) fields only: XFA-only forms and password-protected "
+                    "files are refused. Scripts in a form are never run. Limits depend on "
+                    "your device memory."
+                ),
+            ),
+            docs_ref="docs/TOOLS_PDF_FORMS_ANNOTATE.md",
+        )
+    )
+    registry.register(
+        _pdf_tool(
+            "edit-pdf",
+            "Edit PDF",
+            "Add text, images, shapes, highlights, drawings and your signature on top of a "
+            "PDF page. It does not change the existing text underneath. "
+            "Your file is never uploaded.",
+            keywords=[
+                "edit pdf",
+                "annotate pdf",
+                "add text to pdf",
+                "write on pdf",
+                "type on pdf",
+                "highlight pdf",
+                "draw on pdf",
+                "sign pdf",
+                "signature",
+                "whiteout",
+                "markup",
+                "add image to pdf",
+            ],
+            limits=ToolLimits(
+                max_file_mb=100,
+                max_files=1,
+                notes=(
+                    "Added items become part of the page; they cannot be moved later in "
+                    "another viewer. Limits depend on your device memory."
+                ),
+            ),
+            docs_ref="docs/TOOLS_PDF_FORMS_ANNOTATE.md",
+        )
+    )
+    registry.register(
+        _pdf_tool(
+            "sign-pdf",
+            "Sign PDF",
+            "Draw, type or upload your signature and place it on a PDF. This is a picture of "
+            "your signature, not a certificate-based digital signature.",
+            keywords=[
+                "sign pdf",
+                "esign",
+                "signature",
+                "sign document",
+                "add signature to pdf",
+                "initials",
+            ],
+            limits=ToolLimits(
+                max_file_mb=100,
+                max_files=1,
+                notes=(
+                    "A picture of your signature is added to the page. Not a digital certificate."
+                ),
+            ),
+            docs_ref="docs/TOOLS_PDF_FORMS_ANNOTATE.md",
         )
     )
     registry.register(

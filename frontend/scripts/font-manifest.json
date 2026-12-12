@@ -1,0 +1,153 @@
+{
+  "package": "@fontsource/noto-sans",
+  "version": "5.3.1",
+  "license": "OFL-1.1",
+  "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)",
+  "files": [
+    {
+      "file": "OFL.txt",
+      "bytes": 4518,
+      "sha256": "54ec7b5a35310ad66f9f3091426f7028484cbf9ae1ab5da30122ee412a3009e1"
+    },
+    {
+      "file": "noto-sans-latin-400-normal.woff",
+      "bytes": 16688,
+      "sha256": "18e2e5b23a9bc5e8e636d6c7984b8ac6635aefc1c497ed1c5012f3c637761b91"
+    },
+    {
+      "file": "noto-sans-latin-700-normal.woff",
+      "bytes": 16956,
+      "sha256": "cac2e44ebc446d5c71a9a16fd5592bf80abf6f56dd564a7b90eb01c5f9d29793"
+    },
+    {
+      "file": "noto-sans-latin-400-italic.woff",
+      "bytes": 17496,
+      "sha256": "4612e626b2998e42750a4f49f48329a39ddff8a4305fcbdaba016c0dedd9bde7"
+    },
+    {
+      "file": "noto-sans-latin-700-italic.woff",
+      "bytes": 17580,
+      "sha256": "618fda07c207f7f4d67fbf5f304c2de33691654124f5b461a3b4e352bb3f8c8a"
+    },
+    {
+      "file": "noto-sans-latin-ext-400-normal.woff",
+      "bytes": 78448,
+      "sha256": "7d1342e0aff3b553fd479b7375d5d16b1c029b0ccb1f0d6077fd012ee895506a"
+    },
+    {
+      "file": "noto-sans-latin-ext-700-normal.woff",
+      "bytes": 82420,
+      "sha256": "ca402e45382c7e22d530dc0777be5a3743735e4452cd537774520075f28baf0f"
+    },
+    {
+      "file": "noto-sans-latin-ext-400-italic.woff",
+      "bytes": 80616,
+      "sha256": "3e0f6950640cc60eff983e39344fec88789516a7084a4c20dc9174272309a642"
+    },
+    {
+      "file": "noto-sans-latin-ext-700-italic.woff",
+      "bytes": 82948,
+      "sha256": "eeb3183259e87dee644d822b9ecf148781e76f86cf7b53ab5b31493cb65d559f"
+    },
+    {
+      "file": "noto-sans-cyrillic-400-normal.woff",
+      "bytes": 8992,
+      "sha256": "e199c2ac3c8bd6c99ec9e44cc3363128d86c94eed54d2f22d5b6ef9ca16bc484"
+    },
+    {
+      "file": "noto-sans-cyrillic-700-normal.woff",
+      "bytes": 9132,
+      "sha256": "d625de137caf50d84f0b2fd1b44efcbc0642a4e8fa53d7124fc35de28f177882"
+    },
+    {
+      "file": "noto-sans-cyrillic-400-italic.woff",
+      "bytes": 10852,
+      "sha256": "5efd8b6090cc08c1b78640949e0c2175e078f5b118ae1d9913f58760b792ed6e"
+    },
+    {
+      "file": "noto-sans-cyrillic-700-italic.woff",
+      "bytes": 10848,
+      "sha256": "93e18f16b0ccdcbace9cb3132e6d3c42773e591a5fbff24930a7bb3d25597878"
+    },
+    {
+      "file": "noto-sans-cyrillic-ext-400-normal.woff",
+      "bytes": 28684,
+      "sha256": "f5a9e0d2870a1bb2d959229c9115970489e0637e074fec95f8f516495c37f6e2"
+    },
+    {
+      "file": "noto-sans-cyrillic-ext-700-normal.woff",
+      "bytes": 28416,
+      "sha256": "0bf6b023db915fea8ea9def9d69e7cacf21d305d63d4df7790fa1b8a8feb738b"
+    },
+    {
+      "file": "noto-sans-cyrillic-ext-400-italic.woff",
+      "bytes": 31332,
+      "sha256": "a9f65506ba10e67fb415b17a668d267a3e5328481a434da75f019a9727d064d2"
+    },
+    {
+      "file": "noto-sans-cyrillic-ext-700-italic.woff",
+      "bytes": 30848,
+      "sha256": "e6ed9fb56a6eaf6bdca311b27b0fdb62fb9eabc9e0d6231ecd0d7aec17f4491b"
+    },
+    {
+      "file": "noto-sans-greek-400-normal.woff",
+      "bytes": 9916,
+      "sha256": "4c5ed8867362c35cb02a6b29d7c62aeeb4067c60883e708a9f618ece360460aa"
+    },
+    {
+      "file": "noto-sans-greek-700-normal.woff",
+      "bytes": 10052,
+      "sha256": "792788acda28a78f752d56d4b00d5c0ed9a810afc24ac8a90487089567d295fb"
+    },
+    {
+      "file": "noto-sans-greek-400-italic.woff",
+      "bytes": 10672,
+      "sha256": "a83f8617a735e94fd551b501d7d8d03b00fc3ae52014a3f902b6bb93aa2e1025"
+    },
+    {
+      "file": "noto-sans-greek-700-italic.woff",
+      "bytes": 10756,
+      "sha256": "459069cb00e3359ba81540ae478b0fc7585eb923b0a21dda63884534cbba4d26"
+    },
+    {
+      "file": "noto-sans-greek-ext-400-normal.woff",
+      "bytes": 6432,
+      "sha256": "93fb912eade729d3f20872af093f20d8da8ddd11e66865c53f942ab8d0a21f42"
+    },
+    {
+      "file": "noto-sans-greek-ext-700-normal.woff",
+      "bytes": 6496,
+      "sha256": "14f198cae2d66318633f55393f09c16fc4bf57bdf2884487d9775ad462ba39c6"
+    },
+    {
+      "file": "noto-sans-greek-ext-400-italic.woff",
+      "bytes": 6932,
+      "sha256": "9105c8020f85d6c4591e6dfe3d93a6108f8044dc308d7d1a8ca7b3b21f3c681d"
+    },
+    {
+      "file": "noto-sans-greek-ext-700-italic.woff",
+      "bytes": 7048,
+      "sha256": "f65a9eb9a4e0e0deede547857cccecb39ff38967c20074253510d7cc3749586d"
+    },
+    {
+      "file": "noto-sans-vietnamese-400-normal.woff",
+      "bytes": 7128,
+      "sha256": "d2e105791e742b90799d015f86ecbc376b29a31aeb605f77937bb846dfa36985"
+    },
+    {
+      "file": "noto-sans-vietnamese-700-normal.woff",
+      "bytes": 7708,
+      "sha256": "43f3d814c58cf51ac77a618e9f7334fcd24ac72b54a860f986f4a9468e3a5316"
+    },
+    {
+      "file": "noto-sans-vietnamese-400-italic.woff",
+      "bytes": 7208,
+      "sha256": "5ea75c24427a0e99fb39b64e772dd0c94f4c6927bc7ccbfdd8523ab487fee49e"
+    },
+    {
+      "file": "noto-sans-vietnamese-700-italic.woff",
+      "bytes": 7840,
+      "sha256": "fb3a3a63ca2d2b93f9c7f08d3e1799ea7f5c0e67ee12fc74c6379fc648cc00bd"
+    }
+  ]
+}

@@ -145,3 +145,18 @@
     animation: none;
   }
 }
+
+/* Organiser: placeholder inside a page frame while its thumbnail is being drawn. */
+.ot-thumb-skeleton {
+  background: #e2e8f0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ot-thumb-skeleton {
+    animation: ot-pulse 1.4s ease-in-out infinite;
+  }
+}
+@keyframes ot-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}

@@ -1,5 +1,6 @@
 /** Direct runtime dependencies and their licences. A unit test fails if package.json and this list diverge. */
 export const RUNTIME_LICENCES: { name: string; licence: string; use: string }[] = [
+  { name: '@cantoo/fontkit', licence: 'MIT', use: 'Embedding fonts in PDFs' },
   { name: '@cantoo/pdf-lib', licence: 'MIT', use: 'Editing PDFs' },
   { name: 'cron-parser', licence: 'MIT', use: 'Next cron run times' },
   { name: 'cronstrue', licence: 'MIT', use: 'Explaining cron expressions' },

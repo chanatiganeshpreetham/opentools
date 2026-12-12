@@ -9,6 +9,10 @@ export const toolComponents: Record<string, LazyExoticComponent<ComponentType>> 
   'delete-pdf-pages': lazy(() =>
     import('./PageEditTools').then((m) => ({ default: m.DeletePdfPages })),
   ),
+  'organize-pdf': lazy(() => import('./organize/OrganizePdf')),
+  'fill-pdf-form': lazy(() => import('./FillPdfForm')),
+  'edit-pdf': lazy(() => import('./EditPdf')),
+  'sign-pdf': lazy(() => import('./SignPdf')),
   'pdf-to-images': lazy(() => import('./PdfToImages')),
   'images-to-pdf': lazy(() => import('./ImagesToPdf')),
   'optimize-pdf': lazy(() => import('./OptimizePdf')),

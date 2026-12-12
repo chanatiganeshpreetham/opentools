@@ -21,10 +21,10 @@ export const FEATURED_JOBS: FeaturedJob[] = [
   { id: 'pdf-to-images', label: 'PDF to JPG' },
   { id: 'images-to-pdf', label: 'JPG to PDF' },
   { id: 'compress-image', label: 'Compress image' },
-  { id: 'convert-image', label: 'Convert image' },
+  { id: 'fill-pdf-form', label: 'Fill PDF form' },
   { id: 'protect-pdf', label: 'Protect PDF' },
   { id: 'unlock-pdf', label: 'Unlock PDF' },
-  { id: 'resize-image', label: 'Resize image' },
+  { id: 'edit-pdf', label: 'Edit / sign PDF' },
 ]
 
 /** Most useful first, per display group. */
@@ -33,6 +33,9 @@ export const POPULAR_ORDER: Record<GroupId, string[]> = {
     'merge-pdf',
     'optimize-pdf',
     'split-pdf',
+    'fill-pdf-form',
+    'edit-pdf',
+    'organize-pdf',
     'pdf-to-images',
     'images-to-pdf',
     'rotate-pdf',

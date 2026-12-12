@@ -59,6 +59,8 @@ packages: MIT 23, ISC 1, BSD-3-Clause 1, Apache-2.0 2, 0BSD 1, BlueOak-1.0.0 1; 
 | cron-parser | 5.10.7 | MIT | Next cron run times in a chosen IANA zone | One dependency: luxon 3.7.2 (MIT, LICENSE.md present). Reviewed 2026-12-12; `npm audit --omit=dev`: 0 vulnerabilities. Known limitation: returns fewer runs across half-hour DST zones such as Australia/Lord_Howe (the tool says so). |
 | yaml | 2.9.1 | ISC | YAML parse/write | No dependencies. No `eval`. |
 | smol-toml | 1.9.1 | BSD-3-Clause | TOML parse/write | No dependencies. Refuses integers it cannot represent exactly. |
+| @cantoo/fontkit | 2.0.12 | MIT | Font parser/subsetter that pdf-lib needs to embed a custom font (Noto Sans) in PDFs made by Fill PDF form and Edit PDF. **Lazy chunk**, loaded on first font use. Transitive: brotli 1.3.3 (MIT), dfa 1.2.0 (MIT), restructure 3.0.2 (MIT), base64-js 1.5.1 (MIT); brotli and dfa ship no licence file, the licence is declared in package.json and the readme (read 2026-12-12). Installed with `--ignore-scripts`. |
+| @fontsource/noto-sans | 5.3.1 | OFL-1.1 | **Dev only.** Source of the Noto Sans WOFF files, copied at build by `scripts/copy-fonts.mjs` to `/fonts/noto-sans/` (with `OFL.txt`) and verified against `scripts/font-manifest.json` (SHA-256) by `scripts/check-font-assets.mjs` (`npm run check:fonts`). The OFL-1.1 allowance is scoped to this font package only; it is not in the production allowlist of `check-licenses.mjs`. No Reserved Font Name; fsType 0. See `THIRD_PARTY_NOTICES.md`. Not legal advice. |
 | culori | 4.0.2 | MIT | **Dev only** (test oracle for colour conversion) | Not shipped. Already in the tree through @cantoo/pdf-lib. |
 
 Dev-only Python tools used as independent test oracles and NOT added to `requirements*.txt` or shipped:

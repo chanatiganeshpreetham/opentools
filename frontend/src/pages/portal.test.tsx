@@ -104,10 +104,10 @@ describe('header, help and not-found', () => {
         .getAllByRole('link')
         .map((a) => a.getAttribute('href')),
     ).toEqual([
+      '/tools/organize-pdf',
       '/tools/reorder-pdf',
       '/tools/optimize-pdf',
       '/tools/pdf-page-numbers',
-      '/tools/protect-pdf',
     ])
   })
 })

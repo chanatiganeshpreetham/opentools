@@ -283,3 +283,16 @@ Unmodified text of the LICENSE file shipped in the package (it contains no copyr
   Copyright Jay Berkenbilt and contributors. NOT YET VERIFIED against the Debian package's own copyright file, and the licences of the
   shared libraries it links are not yet reviewed (see `docs/DEPENDENCIES.md`). Compile the notice from the built image before any public image distribution.
 - Test only, not shipped: cryptography 51.0.1 (Apache-2.0 OR BSD-3-Clause).
+
+## Added 2026-12-12 (Fill PDF form / Edit PDF)
+- **Noto Sans** (Latin, Latin Extended, Cyrillic, Cyrillic Extended, Greek, Greek Extended and Vietnamese subsets; version 2.015;
+  regular, bold, italic, bold italic). Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic).
+  Licensed under the SIL Open Font License, Version 1.1 (full text in `/fonts/noto-sans/OFL.txt`, served next to the fonts). No Reserved
+  Font Name is declared. Packaged as WOFF files by the npm package `@fontsource/noto-sans` 5.3.1 (subsetting and format conversion were done
+  upstream of this project). The fonts are served unchanged from this site and embedded as subsets in PDFs you create; per the OFL,
+  documents created with the font are not themselves under the OFL. OS/2 `fsType` of the files read is 0 (installable embedding).
+- **@cantoo/fontkit 2.0.12** (MIT, Copyright (c) 2014-present Devon Govett; loaded only when a PDF needs an embedded font) and its
+  dependencies **brotli 1.3.3** (MIT; the package ships no licence file, MIT is declared in its `package.json` and readme),
+  **dfa 1.2.0** (MIT; no licence file shipped, MIT declared in `package.json` and readme), **restructure 3.0.2** (MIT, licence file shipped),
+  **base64-js 1.5.1** (MIT, licence file shipped) and fflate (already present). Their licence texts are in the generated
+  `DEPENDENCY_LICENSES/npm-production.md`.

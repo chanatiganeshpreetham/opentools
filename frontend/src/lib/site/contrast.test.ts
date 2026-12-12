@@ -87,3 +87,40 @@ describe('WCAG contrast', () => {
     expect(v('slate-50')).toBe('#020617')
   })
 })
+
+describe('Organize PDF component pairs (both themes)', () => {
+  const light = {
+    white: '#ffffff',
+    'slate-100': '#f1f5f9',
+    'slate-500': '#64748b',
+    'slate-700': '#334155',
+    'slate-800': '#1e293b',
+    'slate-900': '#0f172a',
+    'blue-50': '#eff6ff',
+  } as const
+  const themes: [string, (n: keyof typeof light) => string][] = [
+    ['light', (n) => light[n]],
+    ['dark', (n) => (n === 'white' || n.startsWith('slate') || n === 'blue-50' ? v(n) : light[n])],
+  ]
+  for (const [name, c] of themes) {
+    it(`${name}: badges, labels and icons reach 4.5:1, borders and indicators 3:1`, () => {
+      expect(ratio(c('white'), c('slate-900'))).toBeGreaterThanOrEqual(4.5) // page number badge
+      expect(ratio(c('slate-800'), c('slate-100'))).toBeGreaterThanOrEqual(4.5) // file badge
+      expect(ratio(c('slate-500'), c('slate-100'))).toBeGreaterThanOrEqual(3) // file badge border
+      expect(ratio(c('slate-700'), c('white'))).toBeGreaterThanOrEqual(4.5) // group labels
+      expect(ratio(c('slate-800'), c('white'))).toBeGreaterThanOrEqual(4.5) // card icons
+      expect(ratio(c('slate-800'), c('blue-50'))).toBeGreaterThanOrEqual(4.5) // icons on a selected card
+    })
+  }
+  it('selected-card check mark and the text drawn on a (always white) page frame', () => {
+    expect(ratio('#ffffff', '#1e40af')).toBeGreaterThanOrEqual(4.5)
+    expect(ratio('#475569', '#ffffff')).toBeGreaterThanOrEqual(4.5)
+  })
+  it('selection border and drop indicator (blue-700) against the page and card in both themes', () => {
+    expect(ratio('#1d4ed8', '#f8fafc')).toBeGreaterThanOrEqual(3)
+    expect(ratio('#1d4ed8', '#ffffff')).toBeGreaterThanOrEqual(3)
+    expect(ratio(v('blue-700'), v('slate-50'))).toBeGreaterThanOrEqual(3)
+    expect(ratio(v('blue-700'), v('white'))).toBeGreaterThanOrEqual(3)
+    expect(ratio('#60a5fa', v('blue-50'))).toBeGreaterThanOrEqual(3) // focus ring on a selected card, dark
+  })
+})

@@ -30,6 +30,8 @@ describe('hand-picked related tools', () => {
         t.id,
       ).not.toContain(t.id)
     }
-    expect(relatedFor({ id: 'merge-pdf' })[0]?.id).toBe('reorder-pdf')
+    expect(relatedFor({ id: 'merge-pdf' })[0]?.id).toBe('organize-pdf')
+    for (const id of ['merge-pdf', 'reorder-pdf', 'delete-pdf-pages', 'rotate-pdf', 'split-pdf'])
+      expect(relatedFor({ id })[0]?.id, id).toBe('organize-pdf')
   })
 })

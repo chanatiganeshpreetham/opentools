@@ -17,6 +17,13 @@ export const ROUTES = [
   { name: 'JSON formatter (typical text tool)', chunk: 'JsonFormatter', budget: 122_000 },
   { name: 'Hash generator (text tool)', chunk: 'HashGenerator', budget: 122_000 },
   { name: 'Merge PDF (uses pdf-lib)', chunk: 'MergePdf', budget: 395_000 },
+  { name: 'Organize PDF (pdf-lib + organiser UI)', chunk: 'OrganizePdf', budget: 410_000 },
+  {
+    name: 'Fill PDF form (shell; editor/pdf.js/fonts are lazy)',
+    chunk: 'FillPdfForm',
+    budget: 134_000,
+  },
+  { name: 'Edit PDF (shell; editor/pdf.js/fonts are lazy)', chunk: 'EditPdf', budget: 123_000 },
   { name: 'Compress image (image tool)', chunk: 'CompressImage', budget: 134_000 },
 ]
 
