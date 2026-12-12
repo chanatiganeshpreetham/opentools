@@ -3,6 +3,7 @@
 Client filenames are never used as paths: files get random server-side names.
 """
 
+import os
 import secrets
 import shutil
 import time
@@ -40,6 +41,24 @@ class JobStorage:
             raise ValidationError("Invalid file suffix.")
         path = job / (secrets.token_hex(8) + suffix)
         path.write_bytes(data)
+        return path
+
+    def job_dir(self, job_id: str) -> Path:
+        job = self._job_path(job_id)
+        if not job.is_dir():
+            raise NotFoundError("Job not found.")
+        return job
+
+    def new_path(self, job_id: str, suffix: str = "") -> Path:
+        """A random, not yet existing file name inside the job directory."""
+        return self.job_dir(job_id) / (secrets.token_hex(8) + suffix)
+
+    def write_secret(self, job_id: str, data: bytes) -> Path:
+        """Write a secret (password, option file) to a random 0600 file inside the job directory."""
+        path = self.new_path(job_id, ".key")
+        fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(data)
         return path
 
     def delete_job(self, job_id: str) -> None:

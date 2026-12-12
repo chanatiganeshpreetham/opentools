@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.pdf_routes import router as pdf_router
 from app.api.routes import router
+from app.core.attempts import AttemptTracker
 from app.core.config import Settings, get_settings
 from app.core.errors import install_error_handlers
 from app.core.headers import SecurityHeadersMiddleware
@@ -54,12 +55,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.registry = build_default_registry()
     app.state.job_slots = asyncio.Semaphore(settings.max_concurrent_jobs)
     app.state.client_jobs = {}  # client address -> simultaneous server-side jobs
+    app.state.attempts = AttemptTracker(
+        settings.lockout_client_failures,
+        settings.lockout_client_window_seconds,
+        settings.lockout_file_failures,
+        settings.lockout_file_window_seconds,
+    )
     app.add_middleware(
         RateLimitMiddleware,
         enabled=settings.rate_limit_enabled,
         requests=settings.rate_limit_requests,
         write_requests=settings.rate_limit_write_requests,
         window_seconds=settings.rate_limit_window_seconds,
+        password_requests=settings.rate_limit_password_requests,
+        password_window_seconds=settings.rate_limit_password_window_seconds,
         trusted_proxies=parse_networks(settings.trusted_proxies),
     )
     app.add_middleware(SecurityHeadersMiddleware)

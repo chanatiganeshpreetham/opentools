@@ -141,3 +141,27 @@ text must be in the WinAnsi (Latin-1 style) character set; other characters (for
 offending characters named, because embedding a font was ruled out. Page rotation and crop boxes are respected (checked with pdf.js
 for rotations 0/90/180/270). Text is limited to 60 characters; a mark wider than the page is reported. The mark is real page content,
 not removable metadata, but it can be removed by editing the PDF; it does not make the document secure.
+
+## Protect PDF and Unlock PDF (server, qpdf)
+`POST /api/v1/tools/protect-pdf` and `POST /api/v1/tools/unlock-pdf`, `multipart/form-data`; response `application/pdf` named `protected.pdf` /
+`unlocked.pdf`. Both upload the file and the password to the server (badge: Server); nothing is kept after the response.
+
+| Field | Protect | Unlock |
+|-------|---------|--------|
+| `password` | required, 1-127 UTF-8 bytes, no control characters, must not start with `-`, `@`, `#` or start/end with a space | optional (blank for owner-only files), at most 256 bytes |
+| `owner_password` | optional, same rules, must differ | not accepted |
+| `allow_print`, `allow_copy`, `allow_modify`, `allow_annotate` | `true`/`false`, default `true` | not accepted |
+| `file` | the PDF, last part | the PDF, last part |
+
+Errors (envelope `{error:{code,message,request_id}}`): `validation_error` 400, `unsupported_format` 415, `limit_exceeded` 413,
+`already_encrypted`, `not_encrypted`, `password_required`, `wrong_password`, `unsupported_encryption`, `processing_error` 422,
+`too_many_attempts` and `rate_limited` and `client_busy` 429, `busy` and `tool_unavailable` 503, `timeout` 504.
+
+Honest notes: AES-256 output (very old viewers cannot open it); a forgotten password cannot be recovered; permission flags are advisory;
+Unlock removes restrictions from owner-only files, and rewriting a file invalidates digital signatures; certificate-encrypted PDFs are not supported;
+Unlock reads RC4-40/128, AES-128 and AES-256 and always writes a fully decrypted file; Unicode passwords are sent as UTF-8 and are not normalised,
+so a password typed with a different Unicode normalisation form (NFC/NFD) is a different password. Encrypted PDFs given to any other PDF tool are
+rejected with a message that points to Unlock PDF.
+
+Tests: `backend/tests/test_lock.py` (stand-in qpdf built on pypdf and `cryptography`; error paths, secrecy, cleanup, limits),
+`test_attempts.py`, and `test_lock_qpdf.py` (real qpdf with qpdf and pypdf as oracles; skipped if the binary is missing, fails in CI if missing).

@@ -4,6 +4,21 @@
 **Current phase:** Phase 6 (hardening and operations) partly done; Phases 2-5 implemented, none marked complete
 **Last updated:** 2026-12-12 (Phase 6 and batch C, below; nothing is committed or deployed since 37dd4a8)
 
+## Protect PDF and Unlock PDF (2026-12-12): IMPLEMENTED locally, awaiting review (NOT marked complete)
+What changed: two backend tools (`protect-pdf`, `unlock-pdf`, 67 tools registered), qpdf-based, `multipart/form-data` (python-multipart 0.0.34), password only in
+0600 files in the job directory (never argv, URL, header, log, error); typed errors (`wrong_password`, `password_required`, `not_encrypted`,
+`already_encrypted`, `unsupported_encryption`, `too_many_attempts`, `tool_unavailable`); own rate-limit bucket (6/60 s) and Unlock lockout (5 failures/15 min per
+client, 10/hour per file fingerprint); output verified with qpdf before return; Dockerfile installs qpdf; CI installs qpdf and `cryptography` (test oracle only);
+`frontend/src/lib/pdf/lock.ts` client with Vitest; tool ids mapped in `frontend/src/tools/index.ts`; other tools' "encrypted" messages now point to Unlock PDF;
+registry, `tools.json`, `openapi.json`, `schema.d.ts` regenerated; docs (ARCHITECTURE, SECURITY, DEPENDENCIES, THIRD_PARTY_NOTICES, TOOLS_PDF, ROADMAP, `.env.example`).
+Commands and results are in the engineer's report for this task; see "NOT verified" below.
+NOT verified (no qpdf binary, no Docker on the dev machine): every real-qpdf behaviour (option names `--print=`, `--extract=`, `--assemble=`, `--modify-other=`,
+`--annotate=`, `--form=`; `--is-encrypted`/`--show-encryption` output text "R = 6", "AESv3", "File is not encrypted"; "invalid password" stderr text; exit codes;
+`@argsfile` handling of whitespace/quotes; certificate-encrypted classification); the image build with qpdf, its version and licence files; Nginx dedicated
+`limit_req` zone for the two endpoints (not added; `frontend/nginx/nginx.conf` is outside this task's ownership); Playwright/axe checks. The tests in
+`test_lock.py` use a pypdf-based stand-in, so they prove our plumbing, not qpdf. `test_lock_qpdf.py` has not been run anywhere yet.
+Known limits: Protect rejects passwords starting with `-`, `@`, `#` or with leading/trailing spaces; lockout/rate counters are per process; permissions are advisory.
+
 ## Phase 6 and batch C (2026-12-12): IMPLEMENTED locally, awaiting review (NOT marked complete)
 Done and verified locally:
 - Backend: in-process per-client rate limiting (read and write budgets, 429 envelope + Retry-After, trusted-proxy X-Forwarded-For only

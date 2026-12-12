@@ -31,6 +31,15 @@ class Settings(BaseSettings):
         default=20, ge=1
     )  # POST/DELETE (uploads, jobs) per window
     rate_limit_window_seconds: int = Field(default=60, ge=1)
+    # Password tools (protect-pdf, unlock-pdf): own, much stricter bucket (both endpoints combined).
+    rate_limit_password_requests: int = Field(default=6, ge=1)
+    rate_limit_password_window_seconds: int = Field(default=60, ge=1)
+    # Unlock lockout after wrong or missing passwords: per client address, and per file fingerprint.
+    lockout_client_failures: int = Field(default=5, ge=1)
+    lockout_client_window_seconds: int = Field(default=900, ge=1)
+    lockout_file_failures: int = Field(default=10, ge=1)
+    lockout_file_window_seconds: int = Field(default=3600, ge=1)
+    qpdf_path: str = "qpdf"  # executable used by protect-pdf and unlock-pdf
     # Comma-separated IPs/CIDRs of proxies whose X-Forwarded-For may be believed. Empty = never.
     # Default: loopback and private ranges (the Nginx container on the Compose network). If the
     # backend port is published to untrusted networks, set this to "".

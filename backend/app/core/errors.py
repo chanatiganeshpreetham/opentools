@@ -21,9 +21,10 @@ class OpenToolsError(Exception):
     status_code = 400
     code = "bad_request"
 
-    def __init__(self, message: str) -> None:
+    def __init__(self, message: str, headers: dict[str, str] | None = None) -> None:
         super().__init__(message)
         self.message = message
+        self.headers = headers or {}
 
 
 class ValidationError(OpenToolsError):
@@ -54,6 +55,36 @@ class EncryptedPdfError(ProcessingError):
     code = "encrypted_pdf"
 
 
+class AlreadyEncryptedError(ProcessingError):
+    code = "already_encrypted"
+
+
+class NotEncryptedError(ProcessingError):
+    code = "not_encrypted"
+
+
+class PasswordRequiredError(ProcessingError):
+    code = "password_required"
+
+
+class WrongPasswordError(ProcessingError):
+    code = "wrong_password"
+
+
+class UnsupportedEncryptionError(ProcessingError):
+    code = "unsupported_encryption"
+
+
+class TooManyAttemptsError(OpenToolsError):
+    status_code = 429
+    code = "too_many_attempts"
+
+
+class ToolUnavailableError(OpenToolsError):
+    status_code = 503
+    code = "tool_unavailable"
+
+
 class JobTimeoutError(OpenToolsError):
     status_code = 504
     code = "timeout"
@@ -69,16 +100,18 @@ class ClientBusyError(OpenToolsError):
     code = "client_busy"
 
 
-def _respond(request: Request, status: int, code: str, message: str) -> JSONResponse:
+def _respond(
+    request: Request, status: int, code: str, message: str, headers: dict[str, str] | None = None
+) -> JSONResponse:
     rid = getattr(request.state, "request_id", None)
     body = ErrorResponse(error=ErrorBody(code=code, message=message, request_id=rid))
-    return JSONResponse(status_code=status, content=body.model_dump())
+    return JSONResponse(status_code=status, content=body.model_dump(), headers=headers)
 
 
 def install_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(OpenToolsError)
     async def _app_error(request: Request, exc: OpenToolsError) -> JSONResponse:
-        return _respond(request, exc.status_code, exc.code, exc.message)
+        return _respond(request, exc.status_code, exc.code, exc.message, exc.headers)
 
     @app.exception_handler(StarletteHTTPException)
     async def _http_error(request: Request, exc: StarletteHTTPException) -> JSONResponse:

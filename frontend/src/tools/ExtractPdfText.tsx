@@ -128,7 +128,7 @@ export default function ExtractPdfText() {
         Only text that is stored in the PDF can be extracted. Scanned pages are pictures, so they
         give nothing (there is no OCR). Text comes out in the order the PDF stores it, which is not
         always the reading order, especially for columns, tables and forms. Hyphenated line ends and
-        columns are not repaired. Password-protected PDFs are not supported.
+        columns are not repaired. Password-protected PDFs are not supported; use Unlock PDF first.
       </p>
     </div>
   )

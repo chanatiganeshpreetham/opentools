@@ -292,6 +292,16 @@ def _text_tools() -> list[ToolDefinition]:
     ]
 
 
+LOCK_TOOLS_NOTICE = (
+    "Server processing. Your PDF and password are uploaded to the OpenTools server (over an "
+    "encrypted connection) because the work is done by qpdf on the server. Files and passwords "
+    "are used only for this request and are not kept; the temporary working folder is deleted as "
+    "soon as the result is sent (or after an error), and a safety sweep removes anything left "
+    "over within 30 minutes by default. Passwords and file contents are not logged. Nothing is "
+    "sent to third-party services. Browser-only tools on this site never upload files."
+)
+
+
 def build_default_registry() -> ToolRegistry:
     registry = ToolRegistry()
     registry.register(
@@ -864,7 +874,9 @@ def build_default_registry() -> ToolRegistry:
             output_formats=["application/pdf"],
             processing_mode=ProcessingMode.BACKEND,
             limits=ToolLimits(
-                max_file_mb=50, max_files=1, notes="Up to 1000 pages. Encrypted PDFs are rejected."
+                max_file_mb=50,
+                max_files=1,
+                notes="Up to 1000 pages. Encrypted PDFs are rejected: use Unlock PDF first.",
             ),
             privacy=(
                 "The file is uploaded to the server, processed in an isolated process and deleted "
@@ -875,6 +887,62 @@ def build_default_registry() -> ToolRegistry:
             availability=Availability.AVAILABLE,
             docs_ref="docs/TOOLS_PDF.md",
             keywords=["compress pdf", "reduce pdf size", "shrink pdf", "lossless"],
+        )
+    )
+    registry.register(
+        ToolDefinition(
+            id="protect-pdf",
+            name="Protect PDF (add password)",
+            category=Category.PDF,
+            description=(
+                "Adds a password that is required to open the PDF, using AES-256 encryption. "
+                "Optional print, copy and edit restrictions are requests that some PDF programs "
+                "ignore; only the open password protects the contents. A forgotten password "
+                "cannot be recovered."
+            ),
+            input_formats=["application/pdf"],
+            output_formats=["application/pdf"],
+            processing_mode=ProcessingMode.BACKEND,
+            limits=ToolLimits(
+                max_file_mb=50,
+                max_files=1,
+                notes=(
+                    "Up to 1000 pages. Password up to 127 bytes. PDFs that already have a "
+                    "password must be unlocked first. Very old PDF viewers may not open AES-256."
+                ),
+            ),
+            privacy=LOCK_TOOLS_NOTICE,
+            availability=Availability.AVAILABLE,
+            docs_ref="docs/TOOLS_PDF.md",
+            keywords=["password protect pdf", "encrypt pdf", "lock pdf", "add password to pdf"],
+        )
+    )
+    registry.register(
+        ToolDefinition(
+            id="unlock-pdf",
+            name="Unlock PDF (remove password)",
+            category=Category.PDF,
+            description=(
+                "Saves a copy of a PDF without its password. You must know the current password; "
+                "this tool cannot find, guess or recover passwords. Files that open without a "
+                "password but have usage restrictions can be saved without those restrictions."
+            ),
+            input_formats=["application/pdf"],
+            output_formats=["application/pdf"],
+            processing_mode=ProcessingMode.BACKEND,
+            limits=ToolLimits(
+                max_file_mb=50,
+                max_files=1,
+                notes=(
+                    "Up to 1000 pages. One password attempt per request; repeated wrong passwords "
+                    "are temporarily blocked. Certificate-encrypted PDFs are not supported. "
+                    "Digital signatures become invalid."
+                ),
+            ),
+            privacy=LOCK_TOOLS_NOTICE,
+            availability=Availability.AVAILABLE,
+            docs_ref="docs/TOOLS_PDF.md",
+            keywords=["remove pdf password", "decrypt pdf", "unlock pdf", "unprotect pdf"],
         )
     )
     return registry

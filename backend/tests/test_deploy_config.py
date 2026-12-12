@@ -51,6 +51,18 @@ def test_forwarded_for_is_overwritten_not_appended() -> None:
     assert "$proxy_add_x_forwarded_for" not in NGINX
 
 
+def test_real_client_address_is_trusted_only_from_private_peers() -> None:
+    trusted = re.findall(r"set_real_ip_from\s+([0-9./]+);", NGINX)
+    assert trusted, "behind the host proxy every visitor would share one rate-limit bucket"
+    assert set(trusted) <= {"10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "127.0.0.1"}
+    assert directive(NGINX, "real_ip_header") == "X-Forwarded-For"
+    assert directive(NGINX, "real_ip_recursive") == "off"
+
+
+def test_mjs_is_served_as_javascript_so_module_workers_load() -> None:
+    assert re.search(r"types\s*\{\s*application/javascript\s+mjs;\s*\}", NGINX)
+
+
 def test_security_headers_present_on_every_content_location() -> None:
     for text in (NGINX.split("location", 1)[0], block("/")):
         for h in ("X-Content-Type-Options", "X-Frame-Options", "Referrer-Policy"):

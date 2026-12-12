@@ -34,7 +34,7 @@ export async function openPdfJs(
     if (e instanceof Error && e.name === 'PasswordException')
       throw new PdfError(
         'encrypted',
-        'This PDF is password-protected. Remove the password and try again.',
+        'This PDF is password-protected. Use Unlock PDF to remove the password first, then try again.',
       )
     throw new PdfError('invalid', 'This file is not a readable PDF. It may be damaged.')
   }

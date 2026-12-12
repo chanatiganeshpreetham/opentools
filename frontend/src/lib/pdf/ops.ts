@@ -20,7 +20,7 @@ export async function loadPdf(bytes: Uint8Array): Promise<PDFDocument> {
     if (e instanceof EncryptedPDFError || (e instanceof Error && /is encrypted/i.test(e.message)))
       throw new PdfError(
         'encrypted',
-        'This PDF is password-protected. Remove the password and try again.',
+        'This PDF is password-protected. Use Unlock PDF to remove the password first, then try again.',
       )
     throw new PdfError('invalid', 'This file is not a readable PDF. It may be damaged.')
   }

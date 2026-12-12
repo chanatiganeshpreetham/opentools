@@ -1731,7 +1731,7 @@
     "limits": {
       "max_file_mb": 50,
       "max_files": 1,
-      "notes": "Up to 1000 pages. Encrypted PDFs are rejected."
+      "notes": "Up to 1000 pages. Encrypted PDFs are rejected: use Unlock PDF first."
     },
     "multi_file": false,
     "name": "Optimize PDF (lossless)",
@@ -1892,6 +1892,34 @@
   {
     "availability": "available",
     "category": "pdf",
+    "description": "Adds a password that is required to open the PDF, using AES-256 encryption. Optional print, copy and edit restrictions are requests that some PDF programs ignore; only the open password protects the contents. A forgotten password cannot be recovered.",
+    "docs_ref": "docs/TOOLS_PDF.md",
+    "id": "protect-pdf",
+    "input_formats": [
+      "application/pdf"
+    ],
+    "keywords": [
+      "password protect pdf",
+      "encrypt pdf",
+      "lock pdf",
+      "add password to pdf"
+    ],
+    "limits": {
+      "max_file_mb": 50,
+      "max_files": 1,
+      "notes": "Up to 1000 pages. Password up to 127 bytes. PDFs that already have a password must be unlocked first. Very old PDF viewers may not open AES-256."
+    },
+    "multi_file": false,
+    "name": "Protect PDF (add password)",
+    "output_formats": [
+      "application/pdf"
+    ],
+    "privacy": "Server processing. Your PDF and password are uploaded to the OpenTools server (over an encrypted connection) because the work is done by qpdf on the server. Files and passwords are used only for this request and are not kept; the temporary working folder is deleted as soon as the result is sent (or after an error), and a safety sweep removes anything left over within 30 minutes by default. Passwords and file contents are not logged. Nothing is sent to third-party services. Browser-only tools on this site never upload files.",
+    "processing_mode": "backend"
+  },
+  {
+    "availability": "available",
+    "category": "pdf",
     "description": "Set a new page order.",
     "docs_ref": "docs/TOOLS_PDF.md",
     "id": "reorder-pdf",
@@ -1973,5 +2001,33 @@
     ],
     "privacy": "Runs entirely in your browser. Your files are not uploaded.",
     "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "pdf",
+    "description": "Saves a copy of a PDF without its password. You must know the current password; this tool cannot find, guess or recover passwords. Files that open without a password but have usage restrictions can be saved without those restrictions.",
+    "docs_ref": "docs/TOOLS_PDF.md",
+    "id": "unlock-pdf",
+    "input_formats": [
+      "application/pdf"
+    ],
+    "keywords": [
+      "remove pdf password",
+      "decrypt pdf",
+      "unlock pdf",
+      "unprotect pdf"
+    ],
+    "limits": {
+      "max_file_mb": 50,
+      "max_files": 1,
+      "notes": "Up to 1000 pages. One password attempt per request; repeated wrong passwords are temporarily blocked. Certificate-encrypted PDFs are not supported. Digital signatures become invalid."
+    },
+    "multi_file": false,
+    "name": "Unlock PDF (remove password)",
+    "output_formats": [
+      "application/pdf"
+    ],
+    "privacy": "Server processing. Your PDF and password are uploaded to the OpenTools server (over an encrypted connection) because the work is done by qpdf on the server. Files and passwords are used only for this request and are not kept; the temporary working folder is deleted as soon as the result is sent (or after an error), and a safety sweep removes anything left over within 30 minutes by default. Passwords and file contents are not logged. Nothing is sent to third-party services. Browser-only tools on this site never upload files.",
+    "processing_mode": "backend"
   }
 ]

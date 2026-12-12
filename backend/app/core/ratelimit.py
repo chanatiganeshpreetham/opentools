@@ -21,6 +21,8 @@ Address = ipaddress.IPv4Address | ipaddress.IPv6Address
 
 MAX_TRACKED_CLIENTS = 10_000
 EXEMPT_PATHS = frozenset({"/api/v1/health", "/api/v1/ready"})
+# Endpoints that take a password: their own, much smaller write budget (both paths share it).
+PASSWORD_PATHS = frozenset({"/api/v1/tools/protect-pdf", "/api/v1/tools/unlock-pdf"})
 
 
 def parse_networks(text: str) -> list[Network]:
@@ -94,6 +96,8 @@ class RateLimitMiddleware:
         requests: int,
         write_requests: int,
         window_seconds: int,
+        password_requests: int = 6,
+        password_window_seconds: int = 60,
         trusted_proxies: list[Network],
         limiter: RateLimiter | None = None,
     ) -> None:
@@ -102,6 +106,8 @@ class RateLimitMiddleware:
         self.requests = requests
         self.write_requests = write_requests
         self.window = float(window_seconds)
+        self.password_requests = password_requests
+        self.password_window = float(password_window_seconds)
         self.trusted = trusted_proxies
         self.limiter = limiter or RateLimiter()
 
@@ -122,7 +128,13 @@ class RateLimitMiddleware:
         key = client_key(peer, xff, self.trusted)
         write = scope.get("method") not in ("GET", "HEAD")
         bucket, limit = ("write", self.write_requests) if write else ("read", self.requests)
-        allowed, retry = self.limiter.check(key, bucket, limit, self.window)
+        allowed, retry = True, 0
+        if write and path in PASSWORD_PATHS:
+            allowed, retry = self.limiter.check(
+                key, "password", self.password_requests, self.password_window
+            )
+        if allowed:
+            allowed, retry = self.limiter.check(key, bucket, limit, self.window)
         if allowed:
             await self.app(scope, receive, send)
             return

@@ -347,6 +347,135 @@
         "summary": "Optimize Pdf"
       }
     },
+    "/api/v1/tools/protect-pdf": {
+      "post": {
+        "description": "Adds an AES-256 password. multipart/form-data; the password is never in the URL.",
+        "operationId": "protect_pdf_api_v1_tools_protect_pdf_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "allow_annotate": {
+                    "enum": [
+                      "true",
+                      "false"
+                    ],
+                    "type": "string"
+                  },
+                  "allow_copy": {
+                    "enum": [
+                      "true",
+                      "false"
+                    ],
+                    "type": "string"
+                  },
+                  "allow_modify": {
+                    "enum": [
+                      "true",
+                      "false"
+                    ],
+                    "type": "string"
+                  },
+                  "allow_print": {
+                    "enum": [
+                      "true",
+                      "false"
+                    ],
+                    "type": "string"
+                  },
+                  "file": {
+                    "format": "binary",
+                    "type": "string"
+                  },
+                  "owner_password": {
+                    "description": "Optional; must differ.",
+                    "type": "string"
+                  },
+                  "password": {
+                    "description": "Open password, 1-127 UTF-8 bytes.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "password",
+                  "file"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/pdf": {}
+            },
+            "description": "Password-protected PDF"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        },
+        "summary": "Protect Pdf"
+      }
+    },
+    "/api/v1/tools/unlock-pdf": {
+      "post": {
+        "description": "Removes a password the user supplies (one attempt per request; no guessing).",
+        "operationId": "unlock_pdf_api_v1_tools_unlock_pdf_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "file": {
+                    "format": "binary",
+                    "type": "string"
+                  },
+                  "password": {
+                    "description": "Blank for owner-only files.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "file"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/pdf": {}
+            },
+            "description": "Unlocked PDF"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Client Error"
+          }
+        },
+        "summary": "Unlock Pdf"
+      }
+    },
     "/api/v1/tools/{tool_id}": {
       "get": {
         "operationId": "get_tool_api_v1_tools__tool_id__get",

@@ -47,3 +47,27 @@ Browser-side tools do not upload files.
 ## Known limits
 Docker is not a complete sandbox. Native parsers (PDF/image libraries) can have vulnerabilities; dependencies
 are pinned, scanned, and updated. Public deployment requires the Phase 6 review first.
+
+## Password tools: protect-pdf and unlock-pdf (2026-12-12)
+- **Transport.** The password is a field of a `multipart/form-data` body (over TLS on the public site). It is never in the URL, query string
+  or a header. Plain HTTP exposes passwords; terminate TLS in front of self-hosted deployments.
+- **Never visible to other processes.** qpdf is started with an argument list (no shell, no stdin, minimal environment). Passwords are written
+  to random-named mode 0600 files inside the per-job directory and passed as `@argsfile` (Protect) or `--password-file` (Unlock); the files
+  are overwritten with zeros and removed as soon as qpdf exits, and the job directory is removed in a `finally` on success and on every failure.
+  Passwords with control characters (CR, LF, NUL, ...) are rejected. Limit: Protect also rejects passwords that start with `-`, `@` or `#` or
+  start/end with a space, because they cannot be expressed unambiguously in qpdf's option file; the output is re-opened with the intended
+  password before it is returned, so a password qpdf stored differently produces an error, not a file the user cannot open.
+- **Never in logs or errors.** The request log records method, path, status and request id only. qpdf stdout/stderr is classified in memory and
+  discarded; error messages are fixed strings. A test submits a marker password through success and failure paths and greps captured logs,
+  response bodies and headers, argv of every qpdf call and job-directory names: zero hits (stand-in qpdf, see limits below).
+- **No guessing service.** One password attempt per request. Own rate-limit bucket for both endpoints combined (default 6 requests per 60 s per
+  client: `OPENTOOLS_RATE_LIMIT_PASSWORD_REQUESTS`, `OPENTOOLS_RATE_LIMIT_PASSWORD_WINDOW_SECONDS`) on top of the generic write limit; the
+  per-client concurrent-job limit still applies. Unlock lockout: after 5 wrong or missing passwords in 15 minutes from one client (HTTP 429
+  `too_many_attempts` with `Retry-After`), and 10 failures per file fingerprint (SHA-256 of the upload, held in memory only) per hour across all
+  clients. Counters are per process, size-capped and reset on restart. These limits slow online guessing; they do not stop offline cracking of a
+  file someone already holds, and the strength of the file's protection depends only on its password.
+- **Permissions are advisory.** Print/copy/modify/annotate flags are requests that some PDF programs honour and others ignore. Anyone who can open the
+  file can read it. Protect sets a random owner password when none is given. Unlock saves an unrestricted copy of owner-only files.
+- **Limits of what was verified.** The real qpdf binary was not available on the development machine: the argument syntax, exit codes and message
+  matching are written from qpdf's documentation and exercised only against a pypdf-based stand-in. `backend/tests/test_lock_qpdf.py` runs against the real
+  binary and is executed in CI (which installs qpdf); until a CI run is green these behaviours are unverified.

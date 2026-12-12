@@ -16,7 +16,7 @@ export class ApiError extends Error {
   }
 }
 
-async function send(path: string, init: RequestInit): Promise<Response> {
+export async function send(path: string, init: RequestInit): Promise<Response> {
   let res: Response
   try {
     res = await fetch(`${BASE}${path}`, init)

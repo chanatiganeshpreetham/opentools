@@ -1,5 +1,10 @@
 FROM python:3.12-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+# qpdf: password tools (Debian package, Apache-2.0). Installed without recommended packages.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends qpdf \
+ && rm -rf /var/lib/apt/lists/* \
+ && qpdf --version
 RUN useradd --system --uid 10001 --no-create-home opentools
 WORKDIR /app
 COPY requirements.txt .

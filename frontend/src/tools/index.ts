@@ -12,6 +12,8 @@ export const toolComponents: Record<string, LazyExoticComponent<ComponentType>> 
   'pdf-to-images': lazy(() => import('./PdfToImages')),
   'images-to-pdf': lazy(() => import('./ImagesToPdf')),
   'optimize-pdf': lazy(() => import('./OptimizePdf')),
+  'protect-pdf': lazy(() => import('./ProtectPdf')),
+  'unlock-pdf': lazy(() => import('./UnlockPdf')),
   'pdf-extract-text': lazy(() => import('./ExtractPdfText')),
   'pdf-metadata': lazy(() => import('./PdfMetadata')),
   'pdf-page-numbers': lazy(() => import('./AddPageNumbers')),

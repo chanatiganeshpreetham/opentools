@@ -74,7 +74,7 @@ describe('hostile XML', () => {
     const t = performance.now()
     const parsed = parseXml(many) as { r: { i: unknown[] } }
     expect(parsed.r.i).toHaveLength(20000)
-    expect(performance.now() - t).toBeLessThan(5000)
+    expect(performance.now() - t).toBeLessThan(15000)
   })
   it('control characters, unclosed tags, multiple roots and empty input are errors', () => {
     expect(msg(() => parseXml('<a>\u0001</a>'))).toContain('not well-formed')

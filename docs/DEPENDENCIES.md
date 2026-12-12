@@ -75,7 +75,7 @@ No new backend (Python) runtime dependency was added in these increments.
 ## Candidates for later phases (unverified)
 | Phase | Package | Purpose | Expected license | Gate status |
 |-------|---------|---------|------------------|-------------|
-| 2 | qpdf | structural optimization | Apache-2.0 | unverified |
+| 2 | qpdf | structural optimization | Apache-2.0 | superseded: adopted for protect-pdf / unlock-pdf, see below |
 | 2 | pypdfium2 | PDF rendering | review bundled PDFium notices | unverified |
 | 3 | Pillow | images | MIT-CMU (HPND) | not adopted: Phase 3 is browser-only, no new dependency |
 | 5 | openpyxl, pandas | spreadsheets | MIT / BSD-3 | not adopted: spreadsheet tools run in the browser; openpyxl is a dev-only oracle |
@@ -118,3 +118,12 @@ Batch D (HTML entities, Unicode inspector, file checksum, PDF watermark, loan ca
 runtime dependencies. Shipped data assets: `entities.table.json` and `charrefs.json` (WHATWG named character references, generated from
 Python `html.entities`; no code). Dev-only oracles used: Python standard library (`html`, `unicodedata`, `decimal`, `fractions`,
 `hashlib`) and Pillow 13.0.0 (MIT-CMU, already listed); none in requirements files.
+
+## Protect PDF / Unlock PDF (2026-12-12)
+| Component | Version | License | Used for | Notes |
+|-----------|---------|---------|----------|-------|
+| python-multipart | 0.0.34 (pinned in `backend/requirements.txt`) | Apache-2.0 (installed package metadata `License-Expression: Apache-2.0`; `LICENSE.txt` in the wheel is the Apache License 2.0 text) | Streaming `multipart/form-data` parser for the password and file fields | No dependencies of its own. Only `MultipartParser` and `parse_options_header` are used, on a body already read under the size limit; nothing is spooled to disk outside the job directory. |
+| qpdf (Debian package, command line) | Whatever the `python:3.12-slim` apt repository provides (Debian 12 "bookworm" is expected to ship 11.3.0; **not verified**, Docker is not installed on the dev machine and the image was not built) | Apache-2.0 for qpdf 11.x per upstream; **the Debian `/usr/share/doc/qpdf/copyright` file was not read** | AES-256 encryption and decryption, integrity checks | Installed with `apt-get install --no-install-recommends qpdf`, apt lists removed, `qpdf --version` run at build time. Not a Python dependency. It links `libqpdf` and shared libraries (zlib, libjpeg, libgnutls or openssl depending on the Debian build); their licences and versions have NOT been reviewed. To do before release: build the image, record `qpdf --version`, `dpkg -L`/`ldd` output and the copyright file here and in THIRD_PARTY_NOTICES.md, and pin the version if a reproducible build is required. |
+| cryptography | 51.0.1 | Apache-2.0 OR BSD-3-Clause | **Test-only** oracle so pypdf can read AES-encrypted fixtures and the fake qpdf can run | Installed in CI by an explicit step and locally by hand. Deliberately NOT in `requirements.txt` or `requirements-dev.txt`, so it never reaches the runtime image. Pulls cffi (MIT-0), pycparser (BSD-3-Clause) in the test environment only. |
+
+qpdf is the only encryption engine in production: pypdf cannot write AES without `cryptography`, which stays out of the runtime image.

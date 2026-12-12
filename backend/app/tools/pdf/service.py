@@ -47,7 +47,8 @@ class PdfOptimizeService:
             )
             if code == optimize.EXIT_ENCRYPTED:
                 raise EncryptedPdfError(
-                    "This PDF is password-protected. Remove the password and try again."
+                    "This PDF is password-protected. Use Unlock PDF to remove the password first, "
+                    "then try again."
                 )
             if code == optimize.EXIT_TOO_MANY_PAGES:
                 raise LimitExceededError(f"PDF has more than {self.settings.max_pdf_pages} pages.")

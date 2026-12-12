@@ -165,7 +165,7 @@ export default function AddPageNumbers() {
         Numbers are drawn in black Helvetica, 36 points from the edge, and appear upright on rotated
         pages. They are added on top of the page and can cover existing content near the edge. The
         "of" total is the last number shown, so it counts only the pages you number.
-        Password-protected PDFs are not supported.
+        Password-protected PDFs are not supported; use Unlock PDF first.
       </p>
     </div>
   )

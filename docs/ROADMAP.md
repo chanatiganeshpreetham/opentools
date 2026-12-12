@@ -126,3 +126,7 @@ Done locally: rate limiting, API security headers, nginx limits and header tests
 (the new compose steps are unverified), Markdown preview, unit converter, percentage and date calculators, reviewer defect fixes.
 Still open for Phase 6: Docker run on a server, CSP in real browsers behind real nginx, browser matrix, screen-reader audit, load test,
 external penetration test, release checklist. Batch C done: split PDF by size, crop PDF, rotate/flip image, favicon/ICO, JSON path and JSON diff, CSV statistics, per-client job limit. Batch D (8 tools: HTML entities, Unicode inspector, file checksum, PDF watermark, loan calculator, image watermark, EXIF viewer, palette), `docs/RELEASE_CHECKLIST.md` and `docs/ACCESSIBILITY.md` (plan only) written; release checklist and accessibility audit remain unexecuted. See `docs/PROJECT_STATUS.md`.
+
+## Progress note (2026-12-12): Protect PDF and Unlock PDF
+Implemented locally (see `docs/PDF_PROTECT_UNLOCK_SPEC.md` and PROJECT_STATUS.md). NOT complete: real-qpdf behaviour, the container image with qpdf,
+Nginx dedicated rate-limit zone for the two endpoints and the Playwright/axe checks are unverified or open.

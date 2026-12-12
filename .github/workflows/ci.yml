@@ -10,10 +10,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
+      - name: Install qpdf (the password-tool tests must run in CI, never skip)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends qpdf && qpdf --version
       - run: pip install -r requirements-dev.txt
+      - run: pip install cryptography  # test oracle only (pypdf AES reading); NOT in requirements.txt
       - run: ruff check . && ruff format --check .
       - run: mypy app tests
       - run: pytest --cov=app
+        env: { OPENTOOLS_REQUIRE_QPDF: '1' }
       - name: OpenAPI schema is up to date
         run: PYTHONPATH=. python scripts/export_openapi.py /tmp/openapi.json && diff /tmp/openapi.json openapi.json
       - name: tools.json is up to date
@@ -56,6 +60,7 @@ jobs:
         with: { python-version: '3.12' }
       - uses: actions/setup-node@v4
         with: { node-version: '24' }
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends qpdf
       - run: pip install -r backend/requirements.txt
       - run: nohup python -m uvicorn app.main:create_app --factory --port 8000 &
         working-directory: backend

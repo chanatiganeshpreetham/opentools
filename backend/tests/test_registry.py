@@ -123,16 +123,18 @@ def test_pdf_tools_registered() -> None:
         "pdf-to-images",
         "images-to-pdf",
         "optimize-pdf",
+        "protect-pdf",
+        "unlock-pdf",
         "pdf-extract-text",
         "pdf-page-numbers",
     }
 
 
-def test_only_optimize_is_backend() -> None:
+def test_only_pdf_server_tools_are_backend() -> None:
     backend = [
         t.id for t in build_default_registry().list() if t.processing_mode.value == "backend"
     ]
-    assert backend == ["optimize-pdf"]
+    assert backend == ["optimize-pdf", "protect-pdf", "unlock-pdf"]
 
 
 def test_keywords_are_lowercase_and_unique() -> None:

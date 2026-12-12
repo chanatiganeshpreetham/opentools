@@ -275,3 +275,11 @@ Unmodified text of the LICENSE file shipped in the package (it contains no copyr
    limitations under the License.
 
 ```
+
+## Added 2026-12-12 (Protect PDF / Unlock PDF)
+- **python-multipart 0.0.34** (backend runtime): Apache-2.0, Copyright 2012 Andrew Dunham and contributors. The licence text ships in the
+  package (`python_multipart-0.0.34.dist-info/licenses/LICENSE.txt`); it is included in the generated `DEPENDENCY_LICENSES/python-runtime.md`.
+- **qpdf** (command-line binary installed into the backend container from the Debian package): Apache-2.0 per upstream for 11.x,
+  Copyright Jay Berkenbilt and contributors. NOT YET VERIFIED against the Debian package's own copyright file, and the licences of the
+  shared libraries it links are not yet reviewed (see `docs/DEPENDENCIES.md`). Compile the notice from the built image before any public image distribution.
+- Test only, not shipped: cryptography 51.0.1 (Apache-2.0 OR BSD-3-Clause).

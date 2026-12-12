@@ -92,3 +92,22 @@ from both limiters. Details and tuning: `docs/OPERATIONS.md`; threat model: `SEC
   more accurate. Each tool documents its limits.
 - No database means no accounts, history or resumable jobs; that is intentional for the MVP.
 - In-process jobs are simple; a crash loses in-flight jobs (acceptable; temp data is swept on restart).
+
+## Password tools: transport and pipeline decisions (protect-pdf, unlock-pdf)
+- **Request format: `multipart/form-data` via python-multipart 0.0.34 (Apache-2.0).** Considered: a base64url UTF-8 header (rejected: headers are
+  more likely to be recorded by proxies and tooling, and the product spec forbids them), a custom binary frame (rejected: invented format for
+  clients to get wrong), and the query string (forbidden). Multipart handles Unicode (UTF-8 text fields) and lets the browser build the request with
+  `FormData`. The body is first read under the existing streamed size limit (`max_upload_mb` plus 16 KB of form overhead), then parsed in memory with
+  python-multipart's low-level `MultipartParser`; Starlette's `request.form()` is deliberately not used because it spools files to the system temp
+  directory outside the job directory. Only the expected fields are accepted, each once; client file names are ignored.
+- **Pipeline** (`app/tools/pdf/lock.py`): validate (size, signature, declared part type, `startxref` near the end so qpdf does not silently rebuild a
+  damaged file) -> job directory -> classify with `qpdf --is-encrypted` -> run qpdf -> verify the output with qpdf (Protect: opens only with the user
+  password, `R = 6`, AESv3, same page count; Unlock: `--check`, "File is not encrypted", same page count) -> read -> delete the job directory.
+  Business logic is in the service; `app/api/pdf_routes.py` only reads the body, validates fields and maps to the service.
+- **Protect** always writes AES-256 (R6). With no owner password a random one is used and discarded. **Unlock** tries exactly the supplied password
+  (blank means qpdf's empty-password attempt, which opens owner-only files); unencrypted input is an error (`not_encrypted`), no file is returned.
+- **qpdf runs in-process-tree, not in the multiprocessing worker used by optimize-pdf:** a plain `subprocess` with timeout, kill on expiry and, on
+  Linux, `RLIMIT_AS`/`RLIMIT_CPU`/`RLIMIT_FSIZE` applied in the child. `preexec_fn` is used for that; Python documents it as unsafe with threads,
+  and the call is made from a worker thread (`asyncio.to_thread`). The child function only calls `setrlimit`.
+- **Typed errors:** `wrong_password`, `password_required`, `not_encrypted`, `already_encrypted`, `unsupported_encryption` (422); `too_many_attempts`
+  (429 + `Retry-After`); `tool_unavailable` (503, qpdf missing); plus the existing validation, format, limit, timeout, busy errors.
