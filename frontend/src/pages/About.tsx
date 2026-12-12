@@ -9,7 +9,7 @@ export default function About() {
   )
   return (
     <div className="max-w-3xl space-y-6">
-      <h1 className="text-2xl font-semibold">About and licences</h1>
+      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">About and licences</h1>
       <section aria-labelledby="own">
         <h2 id="own" className="text-lg font-semibold">
           OpenTools

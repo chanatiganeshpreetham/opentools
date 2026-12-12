@@ -11,7 +11,9 @@ from app.api.pdf_routes import router as pdf_router
 from app.api.routes import router
 from app.core.config import Settings, get_settings
 from app.core.errors import install_error_handlers
+from app.core.headers import SecurityHeadersMiddleware
 from app.core.middleware import RequestIdMiddleware
+from app.core.ratelimit import RateLimitMiddleware, parse_networks
 from app.registry.registry import build_default_registry
 from app.storage.jobs import JobStorage
 
@@ -51,6 +53,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.storage = storage
     app.state.registry = build_default_registry()
     app.state.job_slots = asyncio.Semaphore(settings.max_concurrent_jobs)
+    app.state.client_jobs = {}  # client address -> simultaneous server-side jobs
+    app.add_middleware(
+        RateLimitMiddleware,
+        enabled=settings.rate_limit_enabled,
+        requests=settings.rate_limit_requests,
+        write_requests=settings.rate_limit_write_requests,
+        window_seconds=settings.rate_limit_window_seconds,
+        trusted_proxies=parse_networks(settings.trusted_proxies),
+    )
+    app.add_middleware(SecurityHeadersMiddleware)
     app.add_middleware(
         CORSMiddleware, allow_origins=settings.origins, allow_methods=["GET"], allow_headers=[]
     )

@@ -50,7 +50,11 @@ export default function CsvToJson() {
           ]}
         />
         <Check label="First row is the header" checked={header} onChange={setHeader} />
-        <Check label="Detect numbers, true/false and null" checked={infer} onChange={setInfer} />
+        <Check
+          label="Detect numbers, true/false and null (a number is converted only if it prints back identically, so 1.50, -0, 1e3 and very long numbers stay text)"
+          checked={infer}
+          onChange={setInfer}
+        />
       </div>
       {result && !result.ok && <ErrorBox message={result.message} />}
       {result?.ok && (

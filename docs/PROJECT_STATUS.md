@@ -1,8 +1,49 @@
 # OpenTools — Project Status
 
-**Current phase:** Phase 5 in progress (backlog increments; Phases 2-4 implemented, Phases 2 and 3 approved by the maintainer, none marked complete)
 **Status:** Phases 2-4 implemented; backlog increments 1-9 (below) implemented and tested locally, awaiting maintainer review. Nothing committed or deployed.
-**Last updated:** 2026-12-12 (review fixes and batch B added below; nothing is committed or deployed)
+**Current phase:** Phase 6 (hardening and operations) partly done; Phases 2-5 implemented, none marked complete
+**Last updated:** 2026-12-12 (Phase 6 and batch C, below; nothing is committed or deployed since 37dd4a8)
+
+## Phase 6 and batch C (2026-12-12): IMPLEMENTED locally, awaiting review (NOT marked complete)
+Done and verified locally:
+- Backend: in-process per-client rate limiting (read and write budgets, 429 envelope + Retry-After, trusted-proxy X-Forwarded-For only
+  from configured private ranges, health/ready exempt), security headers on API responses, validated `OPENTOOLS_TRUSTED_PROXIES`.
+  Tests: window rollover, bounded memory, 500-way concurrency exactness, spoofing cases (`tests/test_ratelimit.py`).
+- Deploy config tests parse `frontend/nginx/nginx.conf` (body size vs upload limit, timeouts vs job timeout, `limit_req`, XFF overwrite,
+  per-location security headers, strict CSP) and check that `.env.example` lists exactly the variables the code reads.
+- Docs: `docs/OPERATIONS.md` (runbook), `SECURITY.md` and `docs/ARCHITECTURE.md` sections, `.env.example` rewritten.
+- Licence texts: `DEPENDENCY_LICENSES/npm-production.md` (34 packages, generated, `--check` in CI) and `python-runtime.md` (CI artifact only).
+- CI: new steps added to `.github/workflows/ci.yml` (licence text checks, nginx -t, header and rate-limit curl checks in the compose job).
+- New tools (4, 51 registered at that point): Markdown preview (marked 18.4.1 MIT, DOMPurify 3.5.1 under its Apache-2.0 option), unit converter
+  (exact rationals), percentage calculator, date calculator. Oracles: Python Fraction/datetime/relativedelta (528 unit, 400 percentage and
+  600 date cases), markdown-it-py (27 documents), 27 hostile Markdown samples checked structurally.
+- Reviewer defects: CSV parser dropped a record that is only `""` (fixed at the parser; 2,500-text fuzz against Python csv.reader now matches);
+  CSV to JSON type detection keeps text that would not print back identically (-0, 1.50, 1e3, 20 digits); URL form mode now follows
+  application/x-www-form-urlencoded; JSON to CSV formula protection prefixes text only, not numbers like -5. The calc.test flake was my
+  own fixture generator (it evaluated all five formulas eagerly, so a zero divisor failed even for other operations); fixed and deterministic.
+- Results: pytest 103 passed; ruff, ruff format, mypy clean; vitest 925 passed (33 files); tsc, eslint, prettier clean; build OK;
+  `node scripts/check-licenses.mjs` 35 production packages, `npm audit --omit=dev` 0 vulnerabilities; targeted Playwright
+  (`e2e/phase6-tools.spec.ts`, `e2e/review-regressions.spec.ts`) 6 + review specs passed on desktop and mobile. The full Playwright suite was NOT re-run by me.
+
+### Phase 6 continuation (same day)
+- Server-side optimize path: per-client concurrent job limit (`OPENTOOLS_MAX_JOBS_PER_CLIENT`, default 1; 429 `client_busy`, slot released on success, failure and rejection; 3 new tests). `backend/openapi.json` re-exported and identical to the committed file; `schema.d.ts` needed no regeneration.
+- New tools (6, 57 registered in total): split-PDF "by size" mode (in Split PDF), Crop PDF, Rotate and flip image, Favicon and ICO maker, JSON path query, JSON diff and patch, CSV statistics.
+- Oracles (all dev-only, none shipped, none in requirements files): Pillow 13.0.0 (MIT-CMU) transpose for 300 rotate/flip cases and for five ICO files that our builder reproduces byte for byte (except the colour-planes field, 1 here, 0 in Pillow); pypdf cross-check of crop margins for rotation 0/90/180/270 (`scripts/verify_crop_pypdf.py`, run manually, all four OK); jsonpath-rfc9535 2.2.0 (MIT) for 2,880 JSONPath queries; jsonpatch 1.48 (BSD-3-Clause) for 900 patch applications (284 succeed, 616 must be refused); Python fractions/decimal for 120 CSV statistics files. Diff output is verified by applying it with the oracle-checked apply (300 random pairs plus edge cases).
+- Limits stated in the UI/docs: JSONPath has no filters or functions (refused with a message); the JSON diff compares arrays position by position (valid but not always shortest); cropping only sets the visible area (content stays in the file); split by size can produce parts that together exceed the original, and a single page over the limit is kept alone and reported; the favicon tool relies on browser scaling.
+- Results: pytest 106 passed; ruff, ruff format, mypy clean; vitest 957 passed (37 files); tsc, eslint, prettier clean; build OK; Playwright targeted: pdf-phase6, image-phase6, dev-phase6, phase6-tools, smoke, site, pdf-tools, review-regressions all pass on desktop and mobile (173 passed, 1 skipped in the last combined run, plus 6 each for the new specs). Full suite not run by me.
+
+### Phase 6 batch D (same day): 8 more tools (65 registered in total) and the Reviewer S3 fixes
+- New tools: HTML entities, Unicode inspector, File checksum verify, PDF watermark (standard Helvetica only: text must be WinAnsi/Latin-1, otherwise refused naming the characters), Loan and EMI calculator, Image watermark (text or logo; 9 positions or tiled; opacity), EXIF viewer (own reader, no dependency), Colour palette from image (median cut refined by nearest-colour averaging, with WCAG contrast).
+- Oracles (dev-only, scripts in `frontend/scripts/gen_*_fixtures.py`, outputs committed): Python `html.unescape`/`html.entities` for 1,900 decode cases; `unicodedata` and Python normalisation for 300 property and 400 normalisation cases; hashlib for 21 sizes at block boundaries plus the NIST million-a vector; Python Decimal for 156 loans (every schedule row); Fraction source-over for 80 blend cases incl. alpha and clipping; Pillow 13.0.0 for 40 EXIF files in both byte orders. PDF watermark is checked with pdf.js (angle, size, centre for page rotations 0/90/180/270). Palette: synthetic three-colour images return the colours and shares within 2 points; WCAG contrast against known values.
+- New generated data assets (no new runtime dependency): `src/lib/dev/entities.table.json` (2,231 WHATWG entities, 44 KB) and `charrefs.json`, both produced from Python `html.entities` (no separate licence: the WHATWG table is data).
+- No Unicode character-name table is shipped (not licence-checked); the inspector shows code point, category, UTF-8/UTF-16 and escapes only.
+- Reviewer S3 fixes: truncated JPEG now reported as damaged by Remove metadata (fixture `TINY_JPEG` previously lacked its EOI); Markdown preview demotes user headings so the page keeps one h1; xlsx-to-csv with integers above 2^53 and -0: the spreadsheet file already stores doubles, so digits are gone before we read them; the limit is stated in the tool and tested with a fixture; junk before `%PDF-` documented in `docs/TOOLS_PDF.md`; prettier run on the licence generator; json-diff-patch 360 px overflow not reproducible (now covered by tests on desktop and mobile).
+- A defect found by the new e2e: the checksum tool's dropzone refused every file (`*/*` is not supported by the shared FileDropzone, which is UX-owned). The tool now uses a plain labelled file input. The shared component still lacks wildcard support; UX owner informed in the final report.
+- New docs: `docs/RELEASE_CHECKLIST.md` (owner authorisation unchecked), `docs/ACCESSIBILITY.md` (audit plan, not executed).
+- Final gates (2026-12-12): pytest 106 passed; ruff, ruff format, mypy (34 files) clean; `export_tools --check` in sync (65 tools); vitest 1007 passed (44 files); tsc, eslint (src + e2e), prettier clean; build OK; `check-licenses` 35 packages OK; `npm audit --omit=dev` 0 vulnerabilities; licence texts up to date (34 packages). Playwright targeted (smoke, site, review-regressions, pdf-phase6, image-phase6, image2-phase6, dev-phase6, dev2-phase6, phase6-tools; desktop and mobile): 229 passed, 1 skipped. The full suite (pdf-tools and the rest) was not re-run in this last pass; pdf-tools passed earlier in the round.
+
+NOT done in Phase 6: running the Docker images on a server; CSP verified in real browsers behind real nginx (the test only parses the config);
+the new CI compose steps have never run; browser matrix; screen-reader audit; external penetration test; load test; release checklist.
 
 ## Review fixes and batches B (2026-12-12): IMPLEMENTED locally, awaiting your review (not marked complete)
 Review defects D1-D8 are resolved or explicitly deferred (see `docs/REVIEW_PHASE5.md`, section Resolved). New tools (10 added,

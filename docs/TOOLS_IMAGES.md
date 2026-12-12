@@ -55,3 +55,20 @@ formats or colour handling the browser cannot provide (CMYK output, 16-bit, TIFF
 - Memory use for near-100 MP images on low-RAM devices was not tested.
 - Metadata removal tested on synthetic files; not yet on a corpus of real camera/editor output.
 - Manual accessibility audit not done (Phase 6).
+
+## Batch C additions (2026-12-12, browser, nothing uploaded)
+- **Rotate and flip image**: lossless pixel permutation (`src/lib/image/orient.ts`) tested against Pillow `transpose` on 300
+  random images. EXIF orientation is applied first. Saving as JPEG or WebP re-encodes (lossy); PNG keeps every pixel. Images over
+  40 megapixels are refused (the pixels are held as RGBA in memory).
+- **Favicon and ICO maker**: renders 16-512 px PNGs with the browser canvas and writes `favicon.ico` (16, 32, 48, PNG-compressed
+  entries; Windows Vista and later) plus a head snippet, in one ZIP. The ICO writer reproduces Pillow-written ICO files byte for
+  byte except the colour-planes field. Scaling quality is the browser's; check small sizes of detailed logos by eye.
+- **Image watermark**: text (drawn with a font from the user's device) or a logo picture, nine positions or tiled, opacity, size and
+  margin; JPEG and WebP outputs are re-encoded (lossy), PNG stays exact; metadata and animation are dropped. The blend is exact
+  integer arithmetic (straight-alpha source-over, halves up) and matches a Python Fraction oracle on 80 cases; a browser test
+  confirms that pixels outside the mark are unchanged. A watermark deters casual reuse only.
+- **EXIF viewer**: own reader of the TIFF block of JPEG, PNG and WebP files (both byte orders, IFD0, Exif, GPS, thumbnail IFD).
+  Never throws on damaged data and marks truncated blocks. Not decoded: maker notes, UserComment, opaque byte fields. GPS is shown
+  as text and a warning; no map is loaded. Verified against 40 Pillow-written files and against Remove image metadata (nothing left).
+- **Colour palette**: dominant colours by median cut refined with nearest-colour averaging on at most 60,000 evenly spaced pixels;
+  transparent pixels ignored; shares are of counted pixels; WCAG 2.x contrast against white and black. Deterministic.

@@ -1,0 +1,10 @@
+{
+  "name": "OpenTools",
+  "short_name": "OpenTools",
+  "description": "Free, privacy-first, open-source online utilities.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f8fafc",
+  "theme_color": "#1e40af",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

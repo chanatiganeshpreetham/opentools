@@ -1,4 +1,5 @@
 // @vitest-environment node
+import fuzz from './csv.fixtures.json'
 import { csvToJson, detectDelimiter, inferValue, jsonToCsv, parseCsv, stringifyCsv } from './csv'
 import { DevError } from './errors'
 
@@ -164,7 +165,7 @@ describe('csvToJson', () => {
     expect(r.output).toBe(
       '[{"a":1,"b":2.5,"c":true,"d":null,"e":"007","f":"12345678901234567890","g":"x"}]',
     )
-    expect(inferValue('-0.5e3')).toBe(-500)
+    expect(inferValue('-0.5e3')).toBe('-0.5e3') // would not print back identically
     expect(inferValue('1,5')).toBe('1,5')
     expect(inferValue('')).toBe('')
   })
@@ -204,5 +205,53 @@ describe('csvToJson', () => {
     ]
     const csv = jsonToCsv(JSON.stringify(data)).output
     expect(JSON.parse(csvToJson(csv, { delimiter: ',' }).output)).toEqual(data)
+  })
+})
+
+describe('parser fuzz against Python csv.reader (2,500 random texts)', () => {
+  it('matches record for record; unterminated quotes are refused, never guessed', () => {
+    const bad: unknown[] = []
+    let refused = 0
+    for (const c of fuzz as { text: string; rows: string[][] }[]) {
+      let got: string[][] | null
+      try {
+        got = parseCsv(c.text, ',')
+      } catch (e) {
+        if (!(e instanceof DevError)) throw e
+        refused++
+        continue
+      }
+      if (JSON.stringify(got) !== JSON.stringify(c.rows)) bad.push([c.text, got, c.rows])
+    }
+    expect(bad.slice(0, 3)).toEqual([])
+    expect(refused).toBeGreaterThan(0)
+  })
+  it('a record whose only field is "" is a row (was dropped as a blank line)', () => {
+    expect(parseCsv('a\n""\nx\n""')).toEqual([['a'], [''], ['x'], ['']])
+    expect(parseCsv('a\n\n\nb')).toEqual([['a'], ['b']])
+  })
+})
+
+describe('type detection is lossless; formula protection leaves real numbers alone', () => {
+  it('keeps text that would not print back identically', () => {
+    for (const s of [
+      '-0',
+      '1.50',
+      '1e3',
+      '12345678901234567890',
+      '0.10000000000000000001',
+      '007',
+      '1.0',
+    ])
+      expect(inferValue(s)).toBe(s)
+    for (const s of ['0', '-5', '1.5', '123', '1e21'].filter((x) => String(Number(x)) === x))
+      expect(typeof inferValue(s)).toBe('number')
+  })
+  it('does not prefix numbers, but prefixes text, in JSON to CSV', () => {
+    const out = jsonToCsv('[{"n":-5,"t":"-5","f":"=1+1","k":"@x"}]', {
+      protectFormulas: true,
+      eol: '\n',
+    }).output
+    expect(out).toBe("n,t,f,k\n-5,'-5,'=1+1,'@x")
   })
 })

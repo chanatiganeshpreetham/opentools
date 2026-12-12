@@ -31,6 +31,7 @@ export function parseCsv(text: string, delimiter: Delimiter = ','): string[][] {
   let field = ''
   let inQuotes = false
   let startedField = false
+  let quotedInRow = false // an explicit "" field makes a row real, unlike a blank line
   let rowNo = 1
   const endField = () => {
     row.push(field)
@@ -39,8 +40,9 @@ export function parseCsv(text: string, delimiter: Delimiter = ','): string[][] {
   }
   const endRow = () => {
     endField()
-    if (!(row.length === 1 && row[0] === '')) rows.push(row)
+    if (!(row.length === 1 && row[0] === '' && !quotedInRow)) rows.push(row)
     row = []
+    quotedInRow = false
     rowNo++
   }
   for (let i = 0; i < s.length; i++) {
@@ -55,6 +57,7 @@ export function parseCsv(text: string, delimiter: Delimiter = ','): string[][] {
     } else if (c === '"' && !startedField) {
       inQuotes = true
       startedField = true
+      quotedInRow = true
     } else if (c === delimiter) endField()
     else if (c === '\n' || c === '\r') {
       if (c === '\r' && s[i + 1] === '\n') i++
@@ -68,7 +71,7 @@ export function parseCsv(text: string, delimiter: Delimiter = ','): string[][] {
     throw new DevError(
       `A quoted field starting on row ${rowNo} is never closed. Check for a missing quote.`,
     )
-  if (field !== '' || row.length > 0 || startedField) endRow()
+  if (field !== '' || row.length > 0 || startedField || quotedInRow) endRow()
   return rows
 }
 
@@ -79,10 +82,13 @@ export interface StringifyOptions {
   protectFormulas?: boolean
 }
 
+/** Prefix text that a spreadsheet would run as a formula (= + - @ tab CR) with an apostrophe. */
+export const protectFormula = (v: string) => (/^[=+\-@\t\r]/.test(v) ? `'${v}` : v)
+
 export function csvCell(value: string, o: StringifyOptions = {}): string {
   const d = o.delimiter ?? ','
   let v = value
-  if (o.protectFormulas && /^[=+\-@\t\r]/.test(v)) v = `'${v}`
+  if (o.protectFormulas) v = protectFormula(v)
   return /["\r\n]/.test(v) || v.includes(d) || /^\s|\s$/.test(v) ? `"${v.replace(/"/g, '""')}"` : v
 }
 
@@ -104,6 +110,7 @@ const isPlainObject = (v: unknown): v is Record<string, unknown> =>
   v !== null && typeof v === 'object' && !Array.isArray(v)
 
 interface FlatStats {
+  protect: boolean
   arrays: number
   nulls: number
   collisions: number
@@ -129,7 +136,7 @@ function flatten(
       stats.arrays++
       cell = JSON.stringify(v)
     } else if (isPlainObject(v)) cell = '{}'
-    else cell = String(v)
+    else cell = typeof v === 'string' && stats.protect ? protectFormula(v) : String(v) // numbers such as -5 are not text
     if (out.has(path)) stats.collisions++
     out.set(path, cell)
   }
@@ -153,7 +160,7 @@ export function jsonToCsv(
   } else throw new DevError('JSON to CSV needs an array of objects (or a single object).')
   if (items.length === 0) throw new DevError('The array is empty, so there is nothing to convert.')
 
-  const stats: FlatStats = { arrays: 0, nulls: 0, collisions: 0 }
+  const stats: FlatStats = { protect: !!o.protectFormulas, arrays: 0, nulls: 0, collisions: 0 }
   const columns: string[] = []
   const seen = new Set<string>()
   const flat: Map<string, string>[] = items.map((item) => {
@@ -161,7 +168,16 @@ export function jsonToCsv(
     if (isPlainObject(item)) flatten(item, '', m, stats)
     else {
       if (item === null) stats.nulls++
-      m.set('value', Array.isArray(item) ? JSON.stringify(item) : item === null ? '' : String(item))
+      m.set(
+        'value',
+        Array.isArray(item)
+          ? JSON.stringify(item)
+          : item === null
+            ? ''
+            : typeof item === 'string' && stats.protect
+              ? protectFormula(item)
+              : String(item),
+      )
       if (Array.isArray(item)) stats.arrays++
     }
     for (const k of m.keys())
@@ -183,8 +199,9 @@ export function jsonToCsv(
   if (items.some((i) => !isPlainObject(i)) && items.some(isPlainObject))
     warnings.push('Some items are not objects; their values are in a "value" column.')
 
-  const rows = [columns, ...flat.map((m) => columns.map((c) => m.get(c) ?? ''))]
-  const csv = stringifyCsv(rows, o)
+  const header = o.protectFormulas ? columns.map(protectFormula) : columns
+  const rows = [header, ...flat.map((m) => columns.map((c) => m.get(c) ?? ''))]
+  const csv = stringifyCsv(rows, { ...o, protectFormulas: false }) // protection was applied to text values above
   return {
     output: (o.bom ? '﻿' : '') + csv,
     rows: items.length,
@@ -203,7 +220,8 @@ export function inferValue(s: string): string | number | boolean | null {
   if (s === 'null') return null
   if (NUM.test(s)) {
     const n = Number(s)
-    if (Number.isFinite(n) && (!/^-?\d+$/.test(s) || Number.isSafeInteger(n))) return n
+    // Only when the number prints back as the same text: keeps -0, 1.50, 1e3 and 20-digit values as text.
+    if (Number.isFinite(n) && String(n) === s) return n
   }
   return s
 }

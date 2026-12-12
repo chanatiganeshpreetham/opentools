@@ -86,7 +86,12 @@ export function urlEncode(text: string, mode: UrlMode = 'component'): string {
   try {
     if (mode === 'uri') return encodeURI(text)
     const c = encodeURIComponent(text)
-    return mode === 'form' ? c.replace(/%20/g, '+') : c
+    // application/x-www-form-urlencoded (WHATWG): only * - . _ and alphanumerics stay; space becomes +.
+    return mode === 'form'
+      ? c
+          .replace(/[!'()~]/g, (ch) => `%${ch.charCodeAt(0).toString(16).toUpperCase()}`)
+          .replace(/%20/g, '+')
+      : c
   } catch {
     throw new DevError('The text contains an unpaired surrogate character that cannot be encoded.')
   }

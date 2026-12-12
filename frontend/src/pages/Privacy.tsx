@@ -22,7 +22,7 @@ export default function Privacy() {
   const server = names('server')
   return (
     <article className="space-y-6">
-      <h1 className="text-2xl font-semibold">Privacy</h1>
+      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Privacy</h1>
 
       <section aria-labelledby="p-local">
         <h2 id="p-local" className="text-lg font-semibold">

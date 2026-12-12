@@ -64,9 +64,12 @@ export function makePng(width: number, height: number): Uint8Array {
 }
 
 /** Minimal 1x1 baseline JPEG. */
-export const TINY_JPEG = Uint8Array.from(
+const TINY_JPEG_BODY = Uint8Array.from(
   Buffer.from(
     '/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=',
     'base64',
   ),
 )
+
+/** The body above ends inside the scan; a complete file needs the End-Of-Image marker. */
+export const TINY_JPEG = Uint8Array.from([...TINY_JPEG_BODY, 0xff, 0xd9])

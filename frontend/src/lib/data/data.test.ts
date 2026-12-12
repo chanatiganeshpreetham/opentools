@@ -33,6 +33,14 @@ describe('XLSX -> CSV against fixtures written by an independent writer (openpyx
       expect(sheetToCsv(s, CSV), s.name).toBe(expected)
     }
   })
+  it('numbers keep exactly the text the file stores, including limits that come from the file itself', async () => {
+    // openpyxl wrote these as doubles: 2**53+1 is stored as 9007199254740992 (the file already lost the last digit),
+    // negative zero is stored as -0, large values in e-notation. We write the stored text; we neither add nor remove digits.
+    const wb = await readWorkbook(asU8(fx('bignumbers.xlsx')))
+    expect(sheetToCsv(wb.sheets[0]!, CSV)).toBe(
+      '9007199254740992,-0,1.234567890123457e+19,1e+21,x,0.3,1e+20',
+    )
+  })
   it('1904 date system gives the same calendar dates as were written', async () => {
     const wb = await readWorkbook(asU8(fx('date1904.xlsx')))
     expect(sheetToCsv(wb.sheets[0]!, CSV)).toBe(fx('date1904.Mac.csv').toString('utf8'))

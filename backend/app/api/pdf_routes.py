@@ -4,7 +4,14 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Request, Response
 
 from app.core.config import Settings
-from app.core.errors import BusyError, ErrorResponse, LimitExceededError, ValidationError
+from app.core.errors import (
+    BusyError,
+    ClientBusyError,
+    ErrorResponse,
+    LimitExceededError,
+    ValidationError,
+)
+from app.core.ratelimit import client_key, parse_networks
 from app.storage.jobs import JobStorage
 from app.tools.pdf.service import PdfOptimizeService
 
@@ -43,13 +50,32 @@ async def optimize_pdf(
 ) -> Response:
     """Raw-body upload (Content-Type: application/pdf). Nothing is stored after the response."""
     sem: asyncio.Semaphore = request.app.state.job_slots
+    active: dict[str, int] = request.app.state.client_jobs
+    peer = request.client.host if request.client else None
+    who = client_key(
+        peer, request.headers.get("x-forwarded-for"), parse_networks(settings.trusted_proxies)
+    )
+    if active.get(who, 0) >= settings.max_jobs_per_client:
+        raise ClientBusyError(
+            "You already have a file being processed. Wait for it to finish, then try again."
+        )
     if sem.locked():
         raise BusyError("The server is busy. Please try again in a moment.")
-    async with sem:
-        data = await _read_limited(request, settings.max_upload_bytes)
-        storage: JobStorage = request.app.state.storage
-        service = PdfOptimizeService(settings, storage)
-        result = await asyncio.to_thread(service.process, data, request.headers.get("content-type"))
+    active[who] = active.get(who, 0) + 1  # no await between the check and this line
+    try:
+        async with sem:
+            return await _run(request, settings)
+    finally:
+        active[who] -= 1
+        if active[who] <= 0:
+            del active[who]
+
+
+async def _run(request: Request, settings: Settings) -> Response:
+    data = await _read_limited(request, settings.max_upload_bytes)
+    storage: JobStorage = request.app.state.storage
+    service = PdfOptimizeService(settings, storage)
+    result = await asyncio.to_thread(service.process, data, request.headers.get("content-type"))
     return Response(
         content=result.data,
         media_type="application/pdf",

@@ -117,6 +117,12 @@ ToolShell, dark mode, favourites/recent, per-tool titles, generated privacy page
 (`docs/TOOLS_DATA.md`); PDF text extraction and page numbers; QR generator/reader and JSON/YAML/TOML/XML converter.
 Added after the review (2026-12-12), also awaiting review: merge/split/clean/sort-filter/compare spreadsheets, PDF metadata,
 HMAC, number base, password generator, cron explainer, word-level diff, keyboard shortcuts, About page.
-Phase 5 items still open: large-file benchmarks, side-by-side diff, PDF watermark, text tools TXT-6..8, image items
+Phase 5 items still open: large-file benchmarks, side-by-side diff, text tools TXT-6..8, image items
 IMG-1/2, business generators that need no fonts (BIZ-2/3 not started). Skipped by
 maintainer decision: OCR, PDF protect/unlock, font-dependent business generators.
+
+## Progress note (2026-12-12, Phase 6 partial; NOT complete)
+Done locally: rate limiting, API security headers, nginx limits and header tests, runbook, licence-text generation, CI steps
+(the new compose steps are unverified), Markdown preview, unit converter, percentage and date calculators, reviewer defect fixes.
+Still open for Phase 6: Docker run on a server, CSP in real browsers behind real nginx, browser matrix, screen-reader audit, load test,
+external penetration test, release checklist. Batch C done: split PDF by size, crop PDF, rotate/flip image, favicon/ICO, JSON path and JSON diff, CSV statistics, per-client job limit. Batch D (8 tools: HTML entities, Unicode inspector, file checksum, PDF watermark, loan calculator, image watermark, EXIF viewer, palette), `docs/RELEASE_CHECKLIST.md` and `docs/ACCESSIBILITY.md` (plan only) written; release checklist and accessibility audit remain unexecuted. See `docs/PROJECT_STATUS.md`.

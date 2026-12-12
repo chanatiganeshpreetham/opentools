@@ -2,15 +2,16 @@ import { useCallback, useEffect, useRef, useState, type DragEvent, type ReactNod
 import { downloadBytes } from '../lib/download'
 import { DevError } from '../lib/dev/errors'
 import { ImageError } from '../lib/image/errors'
+import { UploadIcon } from '../components/Icons'
 import { PdfError } from '../lib/pdf/errors'
 import { formatBytes, LIMITS } from '../lib/pdf/limits'
 import { getPageCount } from '../lib/pdf/ops'
 
 export const btnPrimary =
-  'rounded bg-blue-800 px-4 py-2 font-medium text-[#ffffff] hover:bg-blue-900 disabled:cursor-not-allowed disabled:bg-slate-400'
+  'min-h-11 rounded-md bg-blue-800 px-5 py-2 font-medium text-[#ffffff] hover:bg-blue-900 active:bg-blue-900 disabled:cursor-not-allowed disabled:bg-slate-400'
 export const btnSecondary =
-  'rounded border border-slate-500 bg-white px-3 py-1.5 text-sm hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50'
-export const inputCls = 'rounded border border-slate-500 bg-white px-3 py-2'
+  'min-h-11 rounded-md border border-slate-500 bg-white px-4 py-1.5 text-sm font-medium hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50'
+export const inputCls = 'min-h-11 rounded-md border border-slate-500 bg-white px-3 py-2'
 
 export function messageOf(e: unknown): string {
   if (e instanceof PdfError || e instanceof ImageError || e instanceof DevError) return e.message
@@ -65,10 +66,19 @@ export function FileDropzone(props: {
         }}
         onDragLeave={() => setOver(false)}
         onDrop={onDrop}
-        className={`block cursor-pointer rounded border-2 border-dashed p-6 text-center focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-blue-700 ${over ? 'border-blue-700 bg-blue-50' : 'border-slate-500 bg-white'}`}
+        className={`block rounded-lg border-2 border-dashed p-6 text-center focus-within:outline focus-within:outline-[3px] focus-within:outline-offset-2 focus-within:outline-blue-700 sm:p-8 ${props.disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'} ${over ? 'border-blue-700 bg-blue-50' : 'border-slate-500 bg-white hover:bg-slate-50'}`}
       >
+        <span className="mx-auto mb-2 block w-fit text-blue-700">
+          <UploadIcon />
+        </span>
         <span className="font-medium">{props.label}</span>
         <span className="mt-1 block text-sm text-slate-700">{props.hint}</span>
+        <span
+          aria-hidden="true"
+          className="mt-3 inline-flex min-h-11 items-center rounded-md border border-slate-500 px-4 text-sm font-medium"
+        >
+          {over ? 'Drop to add' : 'Browse files'}
+        </span>
         <input
           type="file"
           className="sr-only"
@@ -97,7 +107,13 @@ export function ErrorBox({ message }: { message: string | null }) {
   return (
     <div role="alert" aria-live="assertive">
       {message && (
-        <p className="mt-4 rounded border border-red-700 bg-red-50 p-3 text-red-900">{message}</p>
+        <div className="mt-4 rounded-lg border border-red-700 bg-red-50 p-3 text-red-900">
+          <p className="font-medium">{message}</p>
+          <p className="mt-1 text-sm">
+            Your original files were not changed. Check the input and try again, or choose a
+            different file.
+          </p>
+        </div>
       )}
     </div>
   )
@@ -105,8 +121,9 @@ export function ErrorBox({ message }: { message: string | null }) {
 
 export function Status({ children }: { children: ReactNode }) {
   return (
-    <p role="status" className="mt-4 text-slate-800">
-      {children}
+    <p role="status" className="mt-4 flex items-center gap-2 text-slate-800">
+      <span className="ot-spinner" aria-hidden="true" />
+      <span>{children}</span>
     </p>
   )
 }
@@ -139,9 +156,12 @@ function useFocusDropzoneAfter(action: () => void) {
 export function ResultPanel({ result, onReset }: { result: ToolResult; onReset: () => void }) {
   const reset = useFocusDropzoneAfter(onReset)
   return (
-    <section aria-label="Result" className="mt-6 rounded border border-green-800 bg-green-50 p-4">
+    <section
+      aria-label="Result"
+      className="mt-6 rounded-lg border border-green-800 bg-green-50 p-4"
+    >
       <p className="font-medium text-green-900">Done. {result.summary}</p>
-      <div className="mt-3 flex flex-wrap gap-3">
+      <div className="sticky bottom-0 -mx-4 mt-3 -mb-4 flex flex-wrap gap-3 rounded-b-lg border-t border-green-800 bg-green-50 px-4 py-3 sm:static sm:mx-0 sm:mb-0 sm:border-0 sm:bg-transparent sm:px-0 sm:py-0">
         <button
           type="button"
           className={btnPrimary}
@@ -221,7 +241,7 @@ export function useJob() {
 
 export function FileInfo({ name, pages, size }: { name: string; pages?: number; size: number }) {
   return (
-    <p className="mt-4 rounded border border-slate-300 bg-white p-3 text-sm">
+    <p className="mt-4 rounded-lg border border-slate-300 bg-white p-3 text-sm">
       <span className="font-medium break-all">{name}</span> — {formatBytes(size)}
       {pages !== undefined && `, ${pages} page${pages === 1 ? '' : 's'}`}
     </p>

@@ -82,6 +82,11 @@ outside the Builder's scope and were NOT modified or run by the Builder; they ar
 - NOT verified: these three files have not been run end to end (the earlier development `docker-compose.yml` was verified in CI run #1, see PROJECT_STATUS.md). Docker is not installed on the development machine, so the images,
   the compose file, the health checks, the real nginx CSP and `deploy.sh` itself are untested.
 
+### Request path and limits (Phase 6)
+Browser -> Nginx (`limit_req` on `/api/`, header and body timeouts, `client_max_body_size`, security headers/CSP) -> backend
+ASGI stack, outermost first: request id, CORS, security headers, per-client rate limit, routes. Health and ready are exempt
+from both limiters. Details and tuning: `docs/OPERATIONS.md`; threat model: `SECURITY.md`.
+
 ## Key trade-offs
 - Browser-first reduces data exposure but is limited by device memory and library maturity; it is not assumed
   more accurate. Each tool documents its limits.

@@ -117,6 +117,17 @@ describe('stripMetadata: JPEG', () => {
     expect(stripMetadata(once).bytes).toEqual(once)
   })
 
+  it('reports a JPEG cut off inside the image data as damaged, at every cut point after the scan header', () => {
+    const f = full()
+    const sos = f.findIndex((v, k) => v === 0xff && f[k + 1] === 0xda)
+    expect(sos).toBeGreaterThan(0)
+    for (let cut = sos + 1; cut < f.length - 2; cut++)
+      expect(code(() => stripMetadata(f.subarray(0, cut)))).toBe('invalid')
+    // ...and a whole file that merely lacks EOI at the very end
+    expect(code(() => stripMetadata(f.subarray(0, f.length - 2)))).toBe('invalid')
+    expect(code(() => stripMetadata(TINY_JPEG.subarray(0, TINY_JPEG.length - 2)))).toBe('invalid')
+  })
+
   it('rejects truncated or malformed segment structure', () => {
     const f = full()
     expect(code(() => stripMetadata(f.subarray(0, 30)))).toBe('invalid')

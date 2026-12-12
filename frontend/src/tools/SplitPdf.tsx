@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { baseName } from '../lib/download'
 import { splitPdf, type SplitMode } from '../lib/pdf/ops'
+import { splitBySize } from '../lib/pdf/sizeSplit'
+import { formatBytes } from '../lib/pdf/limits'
 import { zipFiles } from '../lib/zip'
 import {
   btnPrimary,
@@ -19,19 +21,29 @@ const MODES = [
   ['ranges', 'One PDF per range (1-3,5 gives two files)'],
   ['selected', 'One PDF with the listed pages'],
   ['each', 'Every page as its own PDF'],
+  ['size', 'Parts no larger than a size (for example for an email limit)'],
 ] as const
 
 export default function SplitPdf() {
   const pdf = useSinglePdf()
   const job = useJob()
-  const [mode, setMode] = useState<SplitMode>('ranges')
+  const [mode, setMode] = useState<SplitMode | 'size'>('ranges')
+  const [mb, setMb] = useState('10')
   const [spec, setSpec] = useState('')
   const [result, setResult] = useState<ToolResult | null>(null)
 
   const run = () =>
     job.run(async () => {
       if (!pdf.bytes || !pdf.file) return
-      const parts = await splitPdf(pdf.bytes, mode, spec)
+      let parts
+      let extra = ''
+      if (mode === 'size') {
+        const r = await splitBySize(pdf.bytes, Number(mb) * 1024 * 1024)
+        parts = r.parts
+        if (r.oversize.length)
+          extra = ` Page ${r.oversize.join(', ')} alone is larger than the limit, so it is in its own part and that part is over the limit.`
+        extra += ` Largest part: ${formatBytes(Math.max(...parts.map((p) => p.bytes.length)))}. Parts can add up to more than the original because shared fonts and images are copied into each part.`
+      } else parts = await splitPdf(pdf.bytes, mode, spec)
       const base = baseName(pdf.file.name)
       const first = parts[0]
       if (parts.length === 1 && first) {
@@ -39,14 +51,14 @@ export default function SplitPdf() {
           filename: `${base}-${first.name}`,
           bytes: first.bytes,
           mime: 'application/pdf',
-          summary: '1 PDF created.',
+          summary: `1 PDF created.${extra}`,
         })
       } else {
         setResult({
           filename: `${base}-split.zip`,
           bytes: zipFiles(parts.map((p) => ({ name: `${base}-${p.name}`, bytes: p.bytes }))),
           mime: 'application/zip',
-          summary: `${parts.length} PDFs created, packed in one ZIP file.`,
+          summary: `${parts.length} PDFs created, packed in one ZIP file.${extra}`,
         })
       }
     })
@@ -90,7 +102,21 @@ export default function SplitPdf() {
               </label>
             ))}
           </fieldset>
-          {mode !== 'each' && (
+          {mode === 'size' && (
+            <div className="mt-4">
+              <label htmlFor="mb" className="block font-medium">
+                Largest part (MB)
+              </label>
+              <input
+                id="mb"
+                className={`${inputCls} mt-1 w-32`}
+                value={mb}
+                onChange={(e) => setMb(e.target.value)}
+                inputMode="decimal"
+              />
+            </div>
+          )}
+          {mode !== 'each' && mode !== 'size' && (
             <div className="mt-4">
               <label htmlFor="spec" className="block font-medium">
                 Pages
@@ -112,7 +138,7 @@ export default function SplitPdf() {
           <button
             type="button"
             className={`${btnPrimary} mt-4`}
-            disabled={job.busy || (mode !== 'each' && !spec.trim())}
+            disabled={job.busy || (mode !== 'each' && mode !== 'size' && !spec.trim())}
             onClick={run}
           >
             Split PDF

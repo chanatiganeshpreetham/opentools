@@ -5,7 +5,7 @@ export default function NotFound({ what = 'page' }: { what?: 'page' | 'tool' }) 
   useDocumentMeta('Not found | OpenTools', 'This page does not exist.')
   return (
     <section>
-      <h1 className="text-2xl font-semibold">
+      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
         {what === 'tool' ? 'Tool not found' : 'Page not found'}
       </h1>
       <p className="mt-2 text-slate-700">

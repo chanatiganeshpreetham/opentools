@@ -61,4 +61,29 @@ describe('WCAG contrast', () => {
     expect(ratio('#14532d', '#f0fdf4')).toBeGreaterThanOrEqual(4.5)
     expect(ratio('#78350f', '#fffbeb')).toBeGreaterThanOrEqual(4.5)
   })
+  it('dark theme: icons, badges and the upload affordance reach their contrast', () => {
+    expect(ratio(v('green-800'), v('slate-50'))).toBeGreaterThanOrEqual(3) // lock/check icons on page
+    expect(ratio(v('blue-700'), v('white'))).toBeGreaterThanOrEqual(3) // upload icon on dropzone
+    expect(ratio(v('blue-700'), v('blue-50'))).toBeGreaterThanOrEqual(4.5) // drop-over state text
+    expect(ratio(v('green-900'), v('green-50'))).toBeGreaterThanOrEqual(4.5) // Local badge
+    expect(ratio(v('slate-800'), v('white'))).toBeGreaterThanOrEqual(4.5) // Server badge
+    expect(ratio(v('slate-700'), v('slate-100'))).toBeGreaterThanOrEqual(4.5)
+    expect(ratio('#bfdbfe', '#0f172a')).toBeGreaterThanOrEqual(1) // selection colours are set explicitly
+    expect(ratio('#f1f5f9', '#1e3a8a')).toBeGreaterThanOrEqual(4.5) // dark ::selection
+  })
+  it('light theme: new surfaces and non-text elements', () => {
+    expect(ratio('#166534', '#f8fafc')).toBeGreaterThanOrEqual(3) // green-800 icons on page
+    expect(ratio('#14532d', '#f0fdf4')).toBeGreaterThanOrEqual(4.5) // Local badge
+    expect(ratio('#1d4ed8', '#ffffff')).toBeGreaterThanOrEqual(3) // upload icon, focus ring
+    expect(ratio('#1d4ed8', '#eff6ff')).toBeGreaterThanOrEqual(3) // focus ring on drop-over
+    expect(ratio('#64748b', '#ffffff')).toBeGreaterThanOrEqual(3) // slate-500 control borders
+    expect(ratio('#334155', '#f1f5f9')).toBeGreaterThanOrEqual(4.5) // slate-700 on slate-100 hover
+    expect(ratio('#0f172a', '#bfdbfe')).toBeGreaterThanOrEqual(4.5) // light ::selection
+  })
+  it('the theme-color meta values match the page backgrounds', () => {
+    const html = readFileSync('index.html', 'utf8')
+    expect(html).toContain('content="#f8fafc" media="(prefers-color-scheme: light)"')
+    expect(html).toContain('content="#020617" media="(prefers-color-scheme: dark)"')
+    expect(v('slate-50')).toBe('#020617')
+  })
 })

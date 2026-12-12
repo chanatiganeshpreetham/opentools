@@ -110,6 +110,11 @@ function jpegExifSegment(orientation: number): Uint8Array {
   return seg
 }
 
+function hasEoi(b: Uint8Array, from: number): boolean {
+  for (let k = from; k + 1 < b.length; k++) if (b[k] === 0xff && b[k + 1] === 0xd9) return true
+  return false
+}
+
 function stripJpeg(b: Uint8Array, opts: StripOptions): StripResult {
   const removed = new Set<string>()
   let hadGps = false
@@ -144,6 +149,9 @@ function stripJpeg(b: Uint8Array, opts: StripOptions): StripResult {
     const payload = b.subarray(m + 3, end)
     if (marker === 0xda) {
       tail = b.subarray(segStart) // scan header + entropy-coded data + EOI, copied untouched
+      // Inside entropy-coded data every 0xFF is followed by 0x00 or a restart marker, so FF D9 can only be the real end.
+      // A file cut off during download has no EOI and must be reported as damaged, not passed on as "no metadata".
+      if (!hasEoi(tail, 2 + len)) throw damaged()
       break
     }
     let keep = true

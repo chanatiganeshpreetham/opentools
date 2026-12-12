@@ -150,3 +150,41 @@ def test_runner_reports_nonzero_exit() -> None:
 
 def _exit_code_7() -> int:
     return 7
+
+
+def test_per_client_job_limit_rejects_a_second_simultaneous_job(client: TestClient) -> None:
+    # The test client has no IP address, so every request is attributed to "unknown".
+    client.app.state.client_jobs["unknown"] = 1  # type: ignore[attr-defined]
+    r = post(client, make_pdf([(200, 200)]))
+    assert r.status_code == 429
+    assert r.json()["error"]["code"] == "client_busy"
+    assert "already have a file" in r.json()["error"]["message"]
+    # other clients are unaffected by this one's slot
+    client.app.state.client_jobs.clear()  # type: ignore[attr-defined]
+    assert post(client, make_pdf([(200, 200)])).status_code == 200
+
+
+def test_per_client_slot_is_released_after_success_failure_and_rejection(
+    client: TestClient,
+) -> None:
+    state = client.app.state.client_jobs  # type: ignore[attr-defined]
+    assert post(client, make_pdf([(200, 200)])).status_code == 200
+    assert state == {}
+    assert post(client, b"not a pdf").status_code in (400, 415, 422)
+    assert state == {}
+    assert (
+        post(client, make_pdf([(200, 200)]), headers={"Content-Type": "text/plain"}).status_code
+        >= 400
+    )
+    assert state == {}
+    for _ in range(3):  # repeated sequential jobs are never blocked by earlier ones
+        assert post(client, make_pdf([(200, 200)])).status_code == 200
+
+
+def test_per_client_limit_is_configurable(tmp_path: Path) -> None:
+    s = Settings(temp_dir=tmp_path / "j", env="development", max_jobs_per_client=2)
+    with TestClient(create_app(s), raise_server_exceptions=False) as c:
+        c.app.state.client_jobs["unknown"] = 1  # type: ignore[attr-defined]
+        assert post(c, make_pdf([(200, 200)])).status_code == 200
+        c.app.state.client_jobs["unknown"] = 2  # type: ignore[attr-defined]
+        assert post(c, make_pdf([(200, 200)])).status_code == 429

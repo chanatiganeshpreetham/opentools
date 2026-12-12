@@ -33,9 +33,12 @@ export default function UrlTool() {
           value={variant}
           onChange={setVariant}
           options={[
-            ['component', 'Component (query values, path parts)'],
+            ['component', "Component (JavaScript encodeURIComponent: leaves ! ' ( ) * ~ - _ .)"],
             ['uri', 'Whole URL (keeps : / ? # & =)'],
-            ['form', 'Form data (space as +)'],
+            [
+              'form',
+              'Form data (application/x-www-form-urlencoded: space as +, leaves only * - _ .)',
+            ],
           ]}
         />
       </div>

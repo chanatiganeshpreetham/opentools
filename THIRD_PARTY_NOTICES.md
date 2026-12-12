@@ -30,6 +30,8 @@ where a license requires their inclusion. See `docs/DEPENDENCIES.md` for the rev
 | luxon (dependency of cron-parser) | 3.7.2 | MIT | Copyright 2019 JS Foundation and other contributors |
 | yaml | 2.9.1 | ISC | Copyright Eemeli Aro |
 | smol-toml | 1.9.1 | BSD-3-Clause | Copyright (c) Squirrel Chat et al. |
+| marked | 18.4.1 | MIT | Copyright (c) 2018+, MarkedJS; (c) 2011-2018 Christopher Jeffrey; (c) 2004 John Gruber (Markdown) |
+| dompurify | 3.5.1 | MPL-2.0 OR Apache-2.0 (Apache-2.0 elected) | Cure53 and contributors; full Apache-2.0 text in `DEPENDENCY_LICENSES/npm-production.md` |
 
 Copyright lines above are copied from the LICENSE files or source headers in `node_modules` (2026-12-12); they should be re-verified against each package's LICENSE file when
 `DEPENDENCY_LICENSES/` is compiled. Dev-only (not shipped): culori 4.0.2 (MIT).

@@ -153,4 +153,34 @@ describe('catalogue consistency', () => {
     for (const id of available) expect(toolComponents[id], id).toBeDefined()
     for (const id of Object.keys(toolComponents)) expect(available, id).toContain(id)
   })
+
+  it('keyboard path: Enter in search opens the first match, Down moves into the results', async () => {
+    render(ui())
+    const box = screen.getByLabelText('Search tools')
+    await userEvent.type(box, 'merge')
+    await userEvent.keyboard('{ArrowDown}')
+    const first = document.querySelector<HTMLAnchorElement>('#results a[data-tool-link]')
+    expect(first).not.toBeNull()
+    expect(document.activeElement).toBe(first)
+    await userEvent.keyboard('{ArrowUp}')
+    expect(document.activeElement).toBe(box)
+    await userEvent.keyboard('{Enter}')
+    expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument()
+    expect(screen.queryByLabelText('Search tools')).toBeNull() // navigated to a tool page
+  })
+
+  it('Escape clears the search text', async () => {
+    render(ui())
+    const box = screen.getByLabelText('Search tools')
+    await userEvent.type(box, 'zip')
+    await userEvent.keyboard('{Escape}')
+    expect(box).toHaveValue('')
+  })
+
+  it('has the skip link, one main landmark and one h1 on Home', () => {
+    render(ui())
+    expect(screen.getByRole('link', { name: 'Skip to content' })).toHaveAttribute('href', '#main')
+    expect(screen.getAllByRole('main')).toHaveLength(1)
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
+  })
 })

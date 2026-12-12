@@ -78,6 +78,7 @@ describe('URL encoding', () => {
   })
   it('form mode uses + for spaces and decodes it back', () => {
     expect(urlEncode('a b+c', 'form')).toBe('a+b%2Bc')
+    expect(urlEncode("!'()~*", 'form')).toBe('%21%27%28%29%7E*')
     expect(urlDecode('a+b%2Bc', 'form')).toBe('a b+c')
     expect(urlDecode('a+b', 'component')).toBe('a+b')
   })

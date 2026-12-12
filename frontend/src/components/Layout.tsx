@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { isTypingTarget } from '../pages/Home'
+import { LogoMark } from './Icons'
 import ShortcutsDialog from './ShortcutsDialog'
 import ThemeToggle from './ThemeToggle'
 
@@ -21,6 +22,16 @@ export default function Layout() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [open, setOpen])
+  // After a route change, start at the top and move focus to <main> so keyboard and screen-reader users
+  // land on the new page instead of on the link they used. The first render is left alone.
+  const mainRef = useRef<HTMLElement>(null)
+  const firstPath = useRef(pathname)
+  useEffect(() => {
+    if (firstPath.current === pathname) return
+    firstPath.current = pathname
+    window.scrollTo(0, 0)
+    mainRef.current?.focus({ preventScroll: true })
+  }, [pathname])
   const navigate = useNavigate()
   const [help, setHelp] = useState(false)
   useEffect(() => {
@@ -41,21 +52,22 @@ export default function Layout() {
     return () => window.removeEventListener('keydown', onKey)
   }, [navigate])
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
+    <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:bg-white focus:p-2"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:border focus:border-slate-500 focus:bg-white focus:px-4 focus:py-2 focus:font-medium"
       >
         Skip to content
       </a>
-      <header className="border-b border-slate-300 bg-white">
+      <header className="sticky top-0 z-20 border-b border-slate-300 bg-white">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-          <Link to="/" className="text-lg font-semibold">
+          <Link to="/" className="inline-flex min-h-11 items-center gap-2 text-lg font-semibold">
+            <LogoMark />
             OpenTools
           </Link>
           <button
             type="button"
-            className="min-h-11 rounded border border-slate-400 px-3 py-1 text-sm sm:hidden"
+            className="min-h-11 rounded-md border border-slate-400 px-4 py-1 text-sm font-medium sm:hidden"
             aria-expanded={open}
             aria-controls="primary-nav"
             onClick={() => setOpen(!open)}
@@ -65,7 +77,7 @@ export default function Layout() {
           <nav
             id="primary-nav"
             aria-label="Primary"
-            className={`${open ? 'block' : 'hidden'} absolute left-0 right-0 top-16 z-10 border-b border-slate-300 bg-white p-4 sm:static sm:block sm:border-0 sm:p-0`}
+            className={`${open ? 'block' : 'hidden'} absolute left-0 right-0 top-full z-10 border-b border-slate-300 bg-white p-4 shadow-md sm:static sm:shadow-none sm:block sm:border-0 sm:p-0`}
           >
             <ul className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
               {links.map((l) => (
@@ -74,7 +86,7 @@ export default function Layout() {
                     to={l.to}
                     end={l.end}
                     className={({ isActive }) =>
-                      `inline-block py-2 ${isActive ? 'font-semibold underline' : 'hover:underline'}`
+                      `inline-block min-h-11 py-2.5 ${isActive ? 'font-semibold underline underline-offset-4' : 'hover:underline underline-offset-4'}`
                     }
                   >
                     {l.label}
@@ -88,22 +100,31 @@ export default function Layout() {
           </nav>
         </div>
       </header>
-      <main id="main" className="mx-auto max-w-5xl px-4 py-8">
+      <main
+        id="main"
+        ref={mainRef}
+        tabIndex={-1}
+        className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 focus:outline-none"
+      >
         <Outlet />
       </main>
-      <footer className="mx-auto max-w-5xl px-4 py-6 text-sm text-slate-600">
-        <p>Open source (MIT). Hosting has real costs; core features need no account or API key.</p>
-        <p className="mt-1 flex flex-wrap gap-x-4">
-          <Link to="/privacy" className="inline-block min-h-11 py-2 underline">
-            Privacy
-          </Link>
-          <Link to="/about" className="inline-block min-h-11 py-2 underline">
-            About and licences
-          </Link>
-          <button type="button" className="min-h-11 underline" onClick={() => setHelp(true)}>
-            Keyboard shortcuts
-          </button>
-        </p>
+      <footer className="mt-8 border-t border-slate-300 bg-white">
+        <div className="mx-auto max-w-5xl px-4 py-6 text-sm text-slate-600">
+          <p>
+            Open source (MIT). Hosting has real costs; core features need no account or API key.
+          </p>
+          <p className="mt-1 flex flex-wrap gap-x-4">
+            <Link to="/privacy" className="inline-block min-h-11 py-2 underline">
+              Privacy
+            </Link>
+            <Link to="/about" className="inline-block min-h-11 py-2 underline">
+              About and licences
+            </Link>
+            <button type="button" className="min-h-11 underline" onClick={() => setHelp(true)}>
+              Keyboard shortcuts
+            </button>
+          </p>
+        </div>
       </footer>
       {help && <ShortcutsDialog onClose={() => setHelp(false)} />}
     </div>

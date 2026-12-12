@@ -177,3 +177,28 @@ All run in the browser; nothing is uploaded.
   `diff --minimal` (`scripts/verify_diff_with_gnudiff.py`): 300 random pairs, 0 mismatches. Not delivered: a side-by-side view.
 - Text diff speed (review defect D1): the algorithm needs 36 ms to refuse a 2,500-line total rewrite and about 141 ms for the
   worst case inside the 2,000-edit cap; the earlier "22 s" was Playwright's `fill()`. See `docs/SITE_UX.md`.
+
+## Batch C additions (2026-12-12, browser, nothing uploaded)
+- **JSON path query**: JSONPath (RFC 9535 subset: names, indexes, slices, wildcards, unions, `..`). Filters and functions are refused.
+  2,880 queries agree with jsonpath-rfc9535 (values, normalised paths and order). Objects with whole-number keys are ordered by the
+  browser first, which can reorder results.
+- **JSON diff and patch**: RFC 6902 generator and applier. The applier matches `jsonpatch` on 900 random patches (284 succeed, 616
+  are refused by both); the generator is checked by applying its output to the original (300 random pairs and edge cases). Arrays are
+  compared position by position, so patches are exact but not always shortest. `__proto__` keys are handled as data.
+- **CSV statistics**: per-column count, empty, distinct, sum, mean, median, quartiles (linear interpolation), min, max, population
+  and sample standard deviation, using exact decimal arithmetic; text columns report lengths and most common values. 120 random CSV
+  files match a Python fractions/decimal oracle. A column is numeric only if every non-empty cell is a plain number; decimal commas
+  are not guessed.
+- **HTML entities**: decoding is a port of the browser rules (Python `html.unescape`): the 2,231 WHATWG names including those without a
+  semicolon, numeric references, the Windows-1252 remapping of 0x80-0x9F, invalid code points becoming U+FFFD; 1,900 cases match
+  Python. Encoding writes `&amp; &lt; &gt; &quot; &#x27;` and optionally every non-ASCII character as `&#xHEX;`; lone surrogates are refused.
+- **Unicode inspector**: code points, general category, UTF-8 and UTF-16 bytes, visible characters (Intl.Segmenter, so the result
+  depends on the browser's Unicode version), NFC/NFD/NFKC/NFKD and escapes. Matches Python `unicodedata` on 300 code points and 400
+  normalisation strings. No character-name table is shipped. Lists the first 5,000 code points.
+- **File checksum verify**: SHA-1, SHA-256, SHA-384, SHA-512 (Web Crypto) against a pasted checksum; accepts bare hashes, spaced
+  or colon-separated hashes and `sha256sum` / BSD-style lines; MD5 is not offered; SHA-1 is flagged weak. Files up to 100 MB because
+  Web Crypto cannot stream. A match only proves the file equals what the checksum was made from.
+- **Loan and EMI calculator**: level-payment loan with an exact rational payment, rounded half up to the cent, interest rounded each
+  period, the last payment clears the balance. Nominal rate divided by payments per year; no fees, taxes or variable rates; an
+  estimate, not financial advice. 156 loans (including 0 percent, one payment, weekly and yearly) match a Python Decimal
+  implementation on every schedule row; the balance always ends at 0.00.

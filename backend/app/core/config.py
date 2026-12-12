@@ -3,7 +3,7 @@
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -20,8 +20,29 @@ class Settings(BaseSettings):
     max_files_per_job: int = Field(default=20, ge=1)
     job_timeout_seconds: int = Field(default=120, ge=1)
     max_concurrent_jobs: int = Field(default=2, ge=1)
+    max_jobs_per_client: int = Field(
+        default=1, ge=1
+    )  # simultaneous server-side jobs per client address
     max_pdf_pages: int = Field(default=1000, ge=1)
     job_memory_mb: int = Field(default=1024, ge=64)  # enforced on Linux only (RLIMIT_AS)
+    rate_limit_enabled: bool = True
+    rate_limit_requests: int = Field(default=120, ge=1)  # reads per client per window
+    rate_limit_write_requests: int = Field(
+        default=20, ge=1
+    )  # POST/DELETE (uploads, jobs) per window
+    rate_limit_window_seconds: int = Field(default=60, ge=1)
+    # Comma-separated IPs/CIDRs of proxies whose X-Forwarded-For may be believed. Empty = never.
+    # Default: loopback and private ranges (the Nginx container on the Compose network). If the
+    # backend port is published to untrusted networks, set this to "".
+    trusted_proxies: str = "127.0.0.0/8,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16,::1/128,fc00::/7"
+
+    @field_validator("trusted_proxies")
+    @classmethod
+    def _valid_proxies(cls, v: str) -> str:
+        from app.core.ratelimit import parse_networks
+
+        parse_networks(v)  # raises ValueError -> startup failure instead of a silently ignored typo
+        return v
 
     @property
     def origins(self) -> list[str]:

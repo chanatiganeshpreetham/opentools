@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useEffect, useMemo, useRef, type KeyboardEvent as ReactKeyEvent } from 'react'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import type { ToolDefinition } from '../api/client'
+import { CheckIcon, LockIcon, SearchIcon } from '../components/Icons'
 import ToolCard from '../components/ToolCard'
 import { useDocumentMeta } from '../components/useDocumentMeta'
 import {
@@ -79,36 +80,96 @@ export default function Home() {
   const favs = byId(favIds)
   const recents = byId(recentIds).slice(0, MAX_RECENT)
 
-  const chips: { id: GroupId | 'all'; label: string }[] = [
-    { id: 'all', label: 'All' },
-    ...GROUPS.filter((g) => available.some((t) => groupOf(t) === g.id)),
+  const chips: { id: GroupId | 'all'; label: string; count: number }[] = [
+    { id: 'all', label: 'All', count: available.length },
+    ...GROUPS.filter((g) => available.some((t) => groupOf(t) === g.id)).map((g) => ({
+      ...g,
+      count: available.filter((t) => groupOf(t) === g.id).length,
+    })),
   ]
   const chipCls = (on: boolean) =>
-    `min-h-11 rounded border px-3 py-1.5 text-sm ${on ? 'border-blue-800 bg-blue-800 text-[#ffffff]' : 'border-slate-500 bg-white hover:bg-slate-100'}`
+    `min-h-11 rounded-full border px-4 py-1.5 text-sm font-medium ${on ? 'border-blue-800 bg-blue-800 text-[#ffffff]' : 'border-slate-500 bg-white hover:bg-slate-100'}`
+
+  // Keyboard path to a tool: Enter opens the first match, Down moves into the results, Up/Down walk them.
+  const navigate = useNavigate()
+  const links = () =>
+    Array.from(document.querySelectorAll<HTMLAnchorElement>('#results a[data-tool-link]'))
+  const onSearchKey = (e: ReactKeyEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter' && q.trim() && visible[0]) {
+      e.preventDefault()
+      navigate(`/tools/${visible[0].id}`)
+    } else if (e.key === 'ArrowDown') {
+      const first = links()[0]
+      if (first) {
+        e.preventDefault()
+        first.focus()
+      }
+    } else if (e.key === 'Escape' && q) {
+      update({ q: '' })
+    }
+  }
+  const onResultsKey = (e: ReactKeyEvent<HTMLElement>) => {
+    if (!q.trim() || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp')) return
+    const all = links()
+    const i = all.indexOf(e.target as HTMLAnchorElement)
+    if (i < 0) return
+    e.preventDefault()
+    if (e.key === 'ArrowDown') all[i + 1]?.focus()
+    else if (i === 0) searchRef.current?.focus()
+    else all[i - 1]?.focus()
+  }
 
   return (
     <section>
-      <h1 className="text-2xl font-semibold">Free, private online tools</h1>
-      <p className="mt-2 text-slate-700">
-        PDF, image, spreadsheet, text and developer tools. Each one says whether it runs in your
-        browser or on the server.
+      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+        Free, private online tools
+      </h1>
+      <p className="mt-2 max-w-2xl text-base text-slate-700 sm:text-lg">
+        PDF, image, spreadsheet, text and developer tools. No account, no watermark. Each tool says
+        whether it runs in your browser or on the server.
       </p>
+      <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-slate-800">
+        <li className="flex items-center gap-2">
+          <span className="text-green-800">
+            <LockIcon />
+          </span>
+          Local tools never upload your files
+        </li>
+        <li className="flex items-center gap-2">
+          <span className="text-green-800">
+            <CheckIcon />
+          </span>
+          Open source (MIT), no sign-in
+        </li>
+      </ul>
 
       <div className="mt-6" role="search">
         <label htmlFor="search" className="block text-sm font-medium">
           Search tools
         </label>
-        <input
-          id="search"
-          ref={searchRef}
-          type="search"
-          value={q}
-          placeholder="Try “excel”, “jpg” or “merge”"
-          onChange={(e) => update({ q: e.target.value })}
-          className="mt-1 min-h-11 w-full max-w-md rounded border border-slate-500 bg-white px-3 py-2"
-        />
+        <div className="relative mt-1 max-w-xl">
+          <span className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-slate-600">
+            <SearchIcon />
+          </span>
+          <input
+            id="search"
+            ref={searchRef}
+            type="search"
+            value={q}
+            enterKeyHint="go"
+            autoComplete="off"
+            placeholder="Try “excel”, “jpg” or “merge”"
+            onChange={(e) => update({ q: e.target.value })}
+            onKeyDown={onSearchKey}
+            className="min-h-12 w-full rounded-lg border border-slate-500 bg-white py-2 pr-3 pl-10 text-base"
+          />
+        </div>
         <p className="mt-1 text-xs text-slate-700">
-          Press <kbd className="rounded border border-slate-400 px-1">/</kbd> to jump to search.
+          <span className="hidden sm:inline">
+            Press <kbd className="rounded border border-slate-400 px-1">/</kbd> to jump to
+            search.{' '}
+          </span>
+          Enter opens the first match; the Down arrow moves into the results.
         </p>
       </div>
 
@@ -126,11 +187,15 @@ export default function Home() {
             onClick={() => update({ cat: c.id })}
           >
             {c.label}
+            <span aria-hidden="true" className="ml-1.5 text-xs font-normal opacity-80">
+              {c.count}
+            </span>
           </button>
         ))}
         <label className="ml-2 flex min-h-11 items-center gap-2 text-sm">
           <input
             type="checkbox"
+            className="h-5 w-5"
             checked={localOnly}
             onChange={(e) => update({ local: e.target.checked })}
           />
@@ -138,17 +203,20 @@ export default function Home() {
         </label>
       </div>
 
-      <p role="status" aria-live="polite" className="mt-4 text-sm text-slate-700">
+      <p role="status" aria-live="polite" className="mt-4 min-h-5 text-sm text-slate-700">
         {visible.length === 1 ? '1 tool' : `${visible.length} tools`}
         {filtering ? ' match your filters' : ''}
       </p>
 
       {visible.length === 0 && (
-        <div className="mt-4 rounded border border-slate-300 bg-white p-4">
+        <div className="mt-4 rounded-lg border border-slate-300 bg-white p-4">
           <p>No tools match {q.trim() ? `“${q.trim()}”` : 'these filters'}.</p>
+          <p className="mt-1 text-sm text-slate-700">
+            Try a shorter word, a file type such as “pdf” or “csv”, or clear the filters.
+          </p>
           <button
             type="button"
-            className="mt-2 min-h-11 rounded border border-slate-500 px-3 text-sm"
+            className="mt-3 min-h-11 rounded-md border border-slate-500 px-4 text-sm font-medium"
             onClick={() => setParams(new URLSearchParams(), { replace: true })}
           >
             Clear search and filters
@@ -156,48 +224,50 @@ export default function Home() {
         </div>
       )}
 
-      {!filtering && favs.length > 0 && (
-        <section aria-labelledby="fav-h" className="mt-8">
-          <h2 id="fav-h" className="text-lg font-semibold">
-            Favourites
-          </h2>
-          <ul className="mt-3 grid gap-4 sm:grid-cols-2">
-            {favs.map((t) => (
-              <ToolCard key={t.id} tool={t} />
-            ))}
-          </ul>
-        </section>
-      )}
-      {!filtering && recents.length > 0 && (
-        <section aria-labelledby="recent-h" className="mt-8">
-          <h2 id="recent-h" className="text-lg font-semibold">
-            Recently used
-          </h2>
-          <ul className="mt-3 grid gap-4 sm:grid-cols-2">
-            {recents.map((t) => (
-              <ToolCard key={t.id} tool={t} />
-            ))}
-          </ul>
-        </section>
-      )}
+      <div id="results" onKeyDown={onResultsKey}>
+        {!filtering && favs.length > 0 && (
+          <section aria-labelledby="fav-h" className="mt-8">
+            <h2 id="fav-h" className="text-xl font-semibold">
+              Favourites
+            </h2>
+            <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {favs.map((t) => (
+                <ToolCard key={t.id} tool={t} />
+              ))}
+            </ul>
+          </section>
+        )}
+        {!filtering && recents.length > 0 && (
+          <section aria-labelledby="recent-h" className="mt-8">
+            <h2 id="recent-h" className="text-xl font-semibold">
+              Recently used
+            </h2>
+            <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {recents.map((t) => (
+                <ToolCard key={t.id} tool={t} />
+              ))}
+            </ul>
+          </section>
+        )}
 
-      {sections.map(({ group, tools }) => (
-        <section key={group.id} aria-labelledby={`g-${group.id}`} className="mt-8">
-          <h2 id={`g-${group.id}`} className="text-lg font-semibold">
-            {group.label}{' '}
-            <span className="text-sm font-normal text-slate-700">({tools.length})</span>
-          </h2>
-          <ul className="mt-3 grid gap-4 sm:grid-cols-2">
-            {tools.map((t) => (
-              <ToolCard key={t.id} tool={t} />
-            ))}
-          </ul>
-        </section>
-      ))}
+        {sections.map(({ group, tools }) => (
+          <section key={group.id} aria-labelledby={`g-${group.id}`} className="mt-8">
+            <h2 id={`g-${group.id}`} className="text-xl font-semibold">
+              {group.label}{' '}
+              <span className="text-sm font-normal text-slate-700">({tools.length})</span>
+            </h2>
+            <ul className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {tools.map((t) => (
+                <ToolCard key={t.id} tool={t} />
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
 
       {planned.length > 0 && (
         <details className="mt-10">
-          <summary className="cursor-pointer font-semibold">
+          <summary className="min-h-11 cursor-pointer py-2 font-semibold">
             Coming later ({planned.length})
           </summary>
           <ul className="mt-2 list-disc pl-5 text-sm text-slate-700">

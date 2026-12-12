@@ -4,7 +4,13 @@ export const RUNTIME_LICENCES: { name: string; licence: string; use: string }[] 
   { name: 'cron-parser', licence: 'MIT', use: 'Next cron run times' },
   { name: 'cronstrue', licence: 'MIT', use: 'Explaining cron expressions' },
   { name: 'fflate', licence: 'MIT', use: 'ZIP files' },
+  {
+    name: 'dompurify',
+    licence: '(MPL-2.0 OR Apache-2.0)',
+    use: 'Sanitising the Markdown preview (Apache-2.0 elected)',
+  },
   { name: 'jsqr', licence: 'Apache-2.0', use: 'Reading QR codes' },
+  { name: 'marked', licence: 'MIT', use: 'Markdown parser' },
   { name: 'pdfjs-dist', licence: 'Apache-2.0', use: 'Reading and drawing PDFs' },
   { name: 'qrcode-generator', licence: 'MIT', use: 'Making QR codes' },
   { name: 'react', licence: 'MIT', use: 'User interface' },

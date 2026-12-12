@@ -307,9 +307,9 @@ def build_default_registry() -> ToolRegistry:
         _pdf_tool(
             "split-pdf",
             "Split PDF",
-            "Extract page ranges (for example 1-3, 5, 8-10) into separate PDFs.",
+            "Extract page ranges (like 1-3, 5, 8-10) or split into parts under a size limit.",
             outputs=["application/pdf", "application/zip"],
-            keywords=["extract pages", "separate", "divide"],
+            keywords=["extract pages", "separate", "divide", "split by size", "email limit"],
         )
     )
     registry.register(
@@ -478,6 +478,210 @@ def build_default_registry() -> ToolRegistry:
             inputs=["text/plain"],
             outputs=["text/plain"],
             keywords=["cron", "crontab", "schedule", "next run", "job"],
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "unit-converter",
+            "Unit converter",
+            "Convert length, mass, volume, temperature, data size and more, with exact arithmetic.",
+            inputs=[],
+            outputs=["text/plain"],
+            keywords=[
+                "length",
+                "weight",
+                "temperature",
+                "celsius",
+                "fahrenheit",
+                "bytes",
+                "inches",
+                "miles",
+            ],
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "percentage-calculator",
+            "Percentage calculator",
+            "X% of Y, percent change, increase and decrease, with exact arithmetic.",
+            inputs=[],
+            outputs=["text/plain"],
+            keywords=["percent", "percentage", "discount", "markup", "change", "increase"],
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "date-calculator",
+            "Date calculator",
+            "Days between dates, add or subtract time, age and business days.",
+            inputs=[],
+            outputs=["text/plain"],
+            keywords=[
+                "date difference",
+                "days between",
+                "age",
+                "business days",
+                "add days",
+                "weekday",
+            ],
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "markdown-preview",
+            "Markdown preview",
+            "Write Markdown, see a safe live preview, and copy or download the HTML.",
+            inputs=["text/markdown"],
+            outputs=["text/html"],
+            keywords=["markdown", "md", "html", "preview", "readme"],
+        )
+    )
+    registry.register(
+        _pdf_tool(
+            "crop-pdf",
+            "Crop PDF",
+            "Cut margins off PDF pages by changing the visible area, in mm, inches or points.",
+            keywords=["trim", "margins", "cut", "resize page"],
+        )
+    )
+    registry.register(
+        _image_tool(
+            "rotate-flip-image",
+            "Rotate and flip image",
+            "Rotate by 90, 180 or 270 degrees and mirror an image.",
+            multi_file=False,
+            keywords=["rotate", "flip", "mirror", "turn", "sideways", "orientation"],
+        )
+    )
+    registry.register(
+        _image_tool(
+            "favicon-maker",
+            "Favicon and ICO maker",
+            "Make favicon.ico and PNG icons for a website from one picture.",
+            multi_file=False,
+            outputs=["application/zip", "image/x-icon"],
+            keywords=["favicon", "ico", "icon", "apple touch icon", "website icon"],
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "json-path-query",
+            "JSON path query",
+            "Pull values out of JSON with JSONPath and see where each one was found.",
+            inputs=["application/json"],
+            outputs=["text/plain"],
+            keywords=["jsonpath", "query", "extract", "select", "jq"],
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "json-diff-patch",
+            "JSON diff and patch",
+            "Compare two JSON documents as an RFC 6902 patch, or apply a patch.",
+            inputs=["application/json"],
+            outputs=["text/plain"],
+            keywords=["json diff", "json patch", "compare json", "rfc 6902"],
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "csv-statistics",
+            "CSV statistics",
+            "Count, sum, mean, median, quartiles and spread for every column of a CSV file.",
+            inputs=["text/csv"],
+            outputs=["text/plain"],
+            keywords=["csv", "statistics", "summary", "average", "mean", "median", "describe"],
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "html-entities",
+            "HTML entities encoder and decoder",
+            "Convert text to and from HTML character references such as &amp; and &#x1F600;.",
+            inputs=["text/plain", "text/html"],
+            outputs=["text/plain"],
+            keywords=["html", "entities", "escape", "unescape", "amp", "character reference"],
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "unicode-inspector",
+            "Unicode inspector",
+            "See code points, categories, UTF-8 and UTF-16 bytes and escapes for any text.",
+            inputs=["text/plain"],
+            outputs=["text/plain"],
+            keywords=[
+                "unicode",
+                "code point",
+                "utf-8",
+                "utf-16",
+                "emoji",
+                "normalize",
+                "nfc",
+                "grapheme",
+            ],
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "file-checksum",
+            "File checksum verifier",
+            "Check a downloaded file against its published SHA-256, SHA-512 or SHA-1 checksum.",
+            inputs=["application/octet-stream"],
+            outputs=["text/plain"],
+            keywords=["checksum", "verify download", "sha256sum", "integrity", "hash file"],
+        )
+    )
+    registry.register(
+        _pdf_tool(
+            "pdf-watermark",
+            "PDF watermark",
+            "Stamp text such as DRAFT across PDF pages with adjustable opacity and angle.",
+            keywords=["watermark", "stamp", "draft", "confidential", "overlay text"],
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "loan-calculator",
+            "Loan and EMI calculator",
+            "Monthly payment, total interest and a payment schedule for a loan, as CSV too.",
+            inputs=[],
+            outputs=["text/plain"],
+            keywords=[
+                "loan",
+                "emi",
+                "mortgage",
+                "amortisation",
+                "payment",
+                "interest",
+                "repayment",
+            ],
+        )
+    )
+    registry.register(
+        _image_tool(
+            "watermark-image",
+            "Image watermark",
+            "Add a text or logo watermark to photos, with position, size and opacity.",
+            keywords=["watermark", "logo", "copyright", "stamp", "photo"],
+        )
+    )
+    registry.register(
+        _image_tool(
+            "exif-viewer",
+            "EXIF viewer",
+            "See camera, date and GPS information stored in a photo.",
+            multi_file=False,
+            keywords=["exif", "metadata", "gps", "camera", "photo info"],
+        )
+    )
+    registry.register(
+        _image_tool(
+            "image-palette",
+            "Colour palette from image",
+            "Find the dominant colours of a picture as HEX codes with a contrast check.",
+            multi_file=False,
+            keywords=["palette", "dominant colors", "hex", "colour picker", "contrast"],
         )
     )
     registry.register(

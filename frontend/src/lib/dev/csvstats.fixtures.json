@@ -1,0 +1,6022 @@
+[
+  {
+    "csv": "c0,c1,c2,c3\n1e3,201.453,183,586.7\n-4e1,-35.29,26,649.580\n1e3,,,145.6\n+7,626.95,270,79.9\n1e3,797.3,378,424.445\n1e3,964.20,217,852.745\n-4e1,268.76,462,804.824\n.5,,-6,12.9\n2.5E-2,,393,562.275\n.5,273.63,442,411.20\n2.5E-2,141.9,224,97.494\n",
+    "rows": 11,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 11,
+        "empty": 0,
+        "distinct": 5,
+        "kind": "number",
+        "numeric": {
+          "count": 11,
+          "sum": "3928.05",
+          "mean": "357.095454545",
+          "median": "0.5",
+          "q1": "0.025",
+          "q3": "1000",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "486.224854552",
+          "stdevSample": "509.956929654"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 11,
+        "empty": 3,
+        "distinct": 8,
+        "kind": "number",
+        "numeric": {
+          "count": 8,
+          "sum": "3238.903",
+          "mean": "404.862875",
+          "median": "271.195",
+          "q1": "186.56475",
+          "q3": "669.5375",
+          "min": "-35.29",
+          "max": "964.2",
+          "stdevPop": "327.145470678",
+          "stdevSample": "349.733219118"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 11,
+        "empty": 1,
+        "distinct": 10,
+        "kind": "number",
+        "numeric": {
+          "count": 10,
+          "sum": "2589",
+          "mean": "258.9",
+          "median": "247",
+          "q1": "191.5",
+          "q3": "389.25",
+          "min": "-6",
+          "max": "462",
+          "stdevPop": "154.988677006",
+          "stdevSample": "163.372410291"
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 11,
+        "empty": 0,
+        "distinct": 11,
+        "kind": "number",
+        "numeric": {
+          "count": 11,
+          "sum": "4627.663",
+          "mean": "420.696636364",
+          "median": "424.445",
+          "q1": "121.547",
+          "q3": "618.14",
+          "min": "12.9",
+          "max": "852.745",
+          "stdevPop": "285.54438403",
+          "stdevSample": "299.481476516"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0\n68\n",
+    "rows": 1,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 1,
+        "empty": 0,
+        "distinct": 1,
+        "kind": "number",
+        "numeric": {
+          "count": 1,
+          "sum": "68",
+          "mean": "68",
+          "median": "68",
+          "q1": "68",
+          "q3": "68",
+          "min": "68",
+          "max": "68",
+          "stdevPop": "0",
+          "stdevSample": null
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n",
+    "rows": 0,
+    "columns": [
+      { "name": "c0", "rows": 0, "empty": 0, "kind": "empty", "distinct": 0 },
+      { "name": "c1", "rows": 0, "empty": 0, "kind": "empty", "distinct": 0 },
+      { "name": "c2", "rows": 0, "empty": 0, "kind": "empty", "distinct": 0 }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n452.4,-4e1,883.750\n578.572,,604.3\n707.41,1e3,-70.0\n",
+    "rows": 3,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 3,
+        "empty": 0,
+        "distinct": 3,
+        "kind": "number",
+        "numeric": {
+          "count": 3,
+          "sum": "1738.382",
+          "mean": "579.460666667",
+          "median": "578.572",
+          "q1": "515.486",
+          "q3": "642.991",
+          "min": "452.4",
+          "max": "707.41",
+          "stdevPop": "104.109292961",
+          "stdevSample": "127.507322618"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 3,
+        "empty": 1,
+        "distinct": 2,
+        "kind": "number",
+        "numeric": {
+          "count": 2,
+          "sum": "960",
+          "mean": "480",
+          "median": "480",
+          "q1": "220",
+          "q3": "740",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "520",
+          "stdevSample": "735.391052434"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 3,
+        "empty": 0,
+        "distinct": 3,
+        "kind": "number",
+        "numeric": {
+          "count": 3,
+          "sum": "1418.05",
+          "mean": "472.683333333",
+          "median": "604.3",
+          "q1": "267.15",
+          "q3": "744.025",
+          "min": "-70",
+          "max": "883.75",
+          "stdevPop": "400.334839714",
+          "stdevSample": "490.308041779"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\nred,690.7,736.478\ngreen,538.18,601.870\nblue,,777.50\nN/A,771.651,243.32\n12abc,133.11,333.6\nN/A,653.81,692.79\n",
+    "rows": 6,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 6,
+        "empty": 0,
+        "distinct": 5,
+        "kind": "text",
+        "text": {
+          "shortest": 3,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "N/A", "count": 2 },
+            { "value": "12abc", "count": 1 },
+            { "value": "blue", "count": 1 },
+            { "value": "green", "count": 1 },
+            { "value": "red", "count": 1 }
+          ]
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 6,
+        "empty": 1,
+        "distinct": 5,
+        "kind": "number",
+        "numeric": {
+          "count": 5,
+          "sum": "2787.451",
+          "mean": "557.4902",
+          "median": "653.81",
+          "q1": "538.18",
+          "q3": "690.7",
+          "min": "133.11",
+          "max": "771.651",
+          "stdevPop": "225.103816458",
+          "stdevSample": "251.673717798"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 6,
+        "empty": 0,
+        "distinct": 6,
+        "kind": "number",
+        "numeric": {
+          "count": 6,
+          "sum": "3385.558",
+          "mean": "564.259666667",
+          "median": "647.33",
+          "q1": "400.6675",
+          "q3": "725.556",
+          "min": "243.32",
+          "max": "777.5",
+          "stdevPop": "203.826449593",
+          "stdevSample": "223.280688517"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n302.165,,433.908\n,162.179,-91.50\n833.664,142.418,893.0\n411.1,174.9,814.84\n668.7,640.7,509.27\n738.183,,595.788\n148.242,444.068,214.194\n211.1,253.1,-64.2\n353.666,273.826,323.115\n86.81,20.619,855.23\n803.3,906.5,816.341\n511.17,,79.58\n919.682,500.781,\n653.493,7.946,\n455.809,291.487,882.026\n,917.35,659.437\n775.8,312.5,\n-31.375,786.44,-65.91\n577.4,721.4,552.51\n592.139,365.903,780.115\n567.5,926.7,34.703\n",
+    "rows": 21,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 21,
+        "empty": 2,
+        "distinct": 19,
+        "kind": "number",
+        "numeric": {
+          "count": 19,
+          "sum": "9578.548",
+          "mean": "504.134105263",
+          "median": "567.5",
+          "q1": "327.9155",
+          "q3": "703.4415",
+          "min": "-31.375",
+          "max": "919.682",
+          "stdevPop": "262.958812627",
+          "stdevSample": "270.164497794"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 21,
+        "empty": 3,
+        "distinct": 18,
+        "kind": "number",
+        "numeric": {
+          "count": 18,
+          "sum": "7848.817",
+          "mean": "436.045388889",
+          "median": "339.2015",
+          "q1": "194.45",
+          "q3": "701.225",
+          "min": "7.946",
+          "max": "926.7",
+          "stdevPop": "300.94254207",
+          "stdevSample": "309.667321045"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 21,
+        "empty": 3,
+        "distinct": 18,
+        "kind": "number",
+        "numeric": {
+          "count": 18,
+          "sum": "8222.447",
+          "mean": "456.802611111",
+          "median": "530.89",
+          "q1": "113.2335",
+          "q3": "806.15875",
+          "min": "-91.5",
+          "max": "893",
+          "stdevPop": "350.169464871",
+          "stdevSample": "360.321406713"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n",
+    "rows": 0,
+    "columns": [
+      { "name": "c0", "rows": 0, "empty": 0, "kind": "empty", "distinct": 0 },
+      { "name": "c1", "rows": 0, "empty": 0, "kind": "empty", "distinct": 0 },
+      { "name": "c2", "rows": 0, "empty": 0, "kind": "empty", "distinct": 0 },
+      { "name": "c3", "rows": 0, "empty": 0, "kind": "empty", "distinct": 0 }
+    ]
+  },
+  {
+    "csv": "c0,c1\n808.384,297\n276.796,498\n153.56,79\n947.5,208\n31.18,454\n71.6,232\n311.769,288\n405.9,359\n582.588,95\n990.902,-7\n491.1,488\n80.050,42\n772.45,18\n106.48,74\n101.3,267\n",
+    "rows": 15,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 15,
+        "empty": 0,
+        "distinct": 15,
+        "kind": "number",
+        "numeric": {
+          "count": 15,
+          "sum": "6131.559",
+          "mean": "408.7706",
+          "median": "311.769",
+          "q1": "103.89",
+          "q3": "677.519",
+          "min": "31.18",
+          "max": "990.902",
+          "stdevPop": "326.624300771",
+          "stdevSample": "338.08827121"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 15,
+        "empty": 0,
+        "distinct": 15,
+        "kind": "number",
+        "numeric": {
+          "count": 15,
+          "sum": "3392",
+          "mean": "226.133333333",
+          "median": "232",
+          "q1": "76.5",
+          "q3": "328",
+          "min": "-7",
+          "max": "498",
+          "stdevPop": "166.635277044",
+          "stdevSample": "172.483898489"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n686.632,x y,12abc,\n50.371,,\u00e9,\u00e9\n658.99,,N/A,red\n28.553,blue,N/A,\u00e9\n60.72,\u00e9,,blue\n19.1,red,12abc,blue\n823.2,N/A,12abc,N/A\n,12abc,N/A,\n-73.21,\u00e9,x y,\u00e9\n333.1,,red,\n-9.735,red,blue,\n486.0,,x y,red\n403.887,,\u00e9,\u00e9\n126.704,,green,\n",
+    "rows": 14,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 14,
+        "empty": 1,
+        "distinct": 13,
+        "kind": "number",
+        "numeric": {
+          "count": 13,
+          "sum": "3594.312",
+          "mean": "276.485538462",
+          "median": "126.704",
+          "q1": "28.553",
+          "q3": "486",
+          "min": "-73.21",
+          "max": "823.2",
+          "stdevPop": "294.671030573",
+          "stdevSample": "306.703332686"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 14,
+        "empty": 6,
+        "distinct": 6,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "red", "count": 2 },
+            { "value": "\u00e9", "count": 2 },
+            { "value": "12abc", "count": 1 },
+            { "value": "N/A", "count": 1 },
+            { "value": "blue", "count": 1 }
+          ]
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 14,
+        "empty": 1,
+        "distinct": 7,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "12abc", "count": 3 },
+            { "value": "N/A", "count": 3 },
+            { "value": "x y", "count": 2 },
+            { "value": "\u00e9", "count": 2 },
+            { "value": "blue", "count": 1 }
+          ]
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 14,
+        "empty": 5,
+        "distinct": 4,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 4,
+          "mostCommon": [
+            { "value": "\u00e9", "count": 4 },
+            { "value": "blue", "count": 2 },
+            { "value": "red", "count": 2 },
+            { "value": "N/A", "count": 1 }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n.5,.5,255,272\n1e3,2.5E-2,159,39\n1e3,3.,298,-4\n-4e1,1e3,272,441\n2.5E-2,1e3,455,117\n3.,.5,294,88\n2.5E-2,3.,108,371\n-4e1,-4e1,411,394\n2.5E-2,.5,97,\n",
+    "rows": 9,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 9,
+        "empty": 0,
+        "distinct": 5,
+        "kind": "number",
+        "numeric": {
+          "count": 9,
+          "sum": "1923.575",
+          "mean": "213.730555556",
+          "median": "0.025",
+          "q1": "0.025",
+          "q3": "3",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "420.592505147",
+          "stdevSample": "446.105718758"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 9,
+        "empty": 0,
+        "distinct": 5,
+        "kind": "number",
+        "numeric": {
+          "count": 9,
+          "sum": "1967.525",
+          "mean": "218.613888889",
+          "median": "0.5",
+          "q1": "0.5",
+          "q3": "3",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "417.863675123",
+          "stdevSample": "443.211357437"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 9,
+        "empty": 0,
+        "distinct": 9,
+        "kind": "number",
+        "numeric": {
+          "count": 9,
+          "sum": "2349",
+          "mean": "261",
+          "median": "272",
+          "q1": "159",
+          "q3": "298",
+          "min": "97",
+          "max": "455",
+          "stdevPop": "117.122917389",
+          "stdevSample": "124.227613677"
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 9,
+        "empty": 1,
+        "distinct": 8,
+        "kind": "number",
+        "numeric": {
+          "count": 8,
+          "sum": "1718",
+          "mean": "214.75",
+          "median": "194.5",
+          "q1": "75.75",
+          "q3": "376.75",
+          "min": "-4",
+          "max": "441",
+          "stdevPop": "164.077535025",
+          "stdevSample": "175.406263123"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n-52.33,+7\n75.14,\n993.9,2.5E-2\n772.562,-4e1\n172.3,-4e1\n79.287,.5\n-67.4,+7\n960.62,.5\n639.56,\n54.8,2.5E-2\n,3.\n797.4,-4e1\n,+7\n,1e3\n-88.99,-4e1\n293.8,.5\n776.9,\n308.819,-4e1\n260.49,-4e1\n755.450,-4e1\n",
+    "rows": 20,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 20,
+        "empty": 3,
+        "distinct": 17,
+        "kind": "number",
+        "numeric": {
+          "count": 17,
+          "sum": "6732.308",
+          "mean": "396.018117647",
+          "median": "293.8",
+          "q1": "75.14",
+          "q3": "772.562",
+          "min": "-88.99",
+          "max": "993.9",
+          "stdevPop": "373.370341665",
+          "stdevSample": "384.861339039"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 20,
+        "empty": 3,
+        "distinct": 6,
+        "kind": "number",
+        "numeric": {
+          "count": 17,
+          "sum": "745.55",
+          "mean": "43.855882353",
+          "median": "0.025",
+          "q1": "-40",
+          "q3": "3",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "239.933814178",
+          "stdevSample": "247.318114753"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0\n111\n460\n",
+    "rows": 2,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 2,
+        "empty": 0,
+        "distinct": 2,
+        "kind": "number",
+        "numeric": {
+          "count": 2,
+          "sum": "571",
+          "mean": "285.5",
+          "median": "285.5",
+          "q1": "198.25",
+          "q3": "372.75",
+          "min": "111",
+          "max": "460",
+          "stdevPop": "174.5",
+          "stdevSample": "246.780266634"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n,568.59,12abc,958.775\n860.87,516.791,blue,355.06\n",
+    "rows": 2,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 2,
+        "empty": 1,
+        "distinct": 1,
+        "kind": "number",
+        "numeric": {
+          "count": 1,
+          "sum": "860.87",
+          "mean": "860.87",
+          "median": "860.87",
+          "q1": "860.87",
+          "q3": "860.87",
+          "min": "860.87",
+          "max": "860.87",
+          "stdevPop": "0",
+          "stdevSample": null
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 2,
+        "empty": 0,
+        "distinct": 2,
+        "kind": "number",
+        "numeric": {
+          "count": 2,
+          "sum": "1085.381",
+          "mean": "542.6905",
+          "median": "542.6905",
+          "q1": "529.74075",
+          "q3": "555.64025",
+          "min": "516.791",
+          "max": "568.59",
+          "stdevPop": "25.8995",
+          "stdevSample": "36.627424159"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 2,
+        "empty": 0,
+        "distinct": 2,
+        "kind": "text",
+        "text": {
+          "shortest": 4,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "12abc", "count": 1 },
+            { "value": "blue", "count": 1 }
+          ]
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 2,
+        "empty": 0,
+        "distinct": 2,
+        "kind": "number",
+        "numeric": {
+          "count": 2,
+          "sum": "1313.835",
+          "mean": "656.9175",
+          "median": "656.9175",
+          "q1": "505.98875",
+          "q3": "807.84625",
+          "min": "355.06",
+          "max": "958.775",
+          "stdevPop": "301.8575",
+          "stdevSample": "426.890970404"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0\n-44\n232\n267\n-29\n383\n149\n\"\"\n-40\n182\n2\n",
+    "rows": 10,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 10,
+        "empty": 1,
+        "distinct": 9,
+        "kind": "number",
+        "numeric": {
+          "count": 9,
+          "sum": "1102",
+          "mean": "122.444444444",
+          "median": "149",
+          "q1": "-29",
+          "q3": "232",
+          "min": "-44",
+          "max": "383",
+          "stdevPop": "147.788972007",
+          "stdevSample": "156.753876436"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n326,+7\n43,.5\n439,3.\n459,1e3\n104,1e3\n-22,1e3\n196,3.\n,.5\n374,-4e1\n-9,3.\n11,3.\n267,+7\n388,.5\n85,.5\n,-4e1\n189,-4e1\n24,2.5E-2\n",
+    "rows": 17,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 17,
+        "empty": 2,
+        "distinct": 15,
+        "kind": "number",
+        "numeric": {
+          "count": 15,
+          "sum": "2874",
+          "mean": "191.6",
+          "median": "189",
+          "q1": "33.5",
+          "q3": "350",
+          "min": "-22",
+          "max": "459",
+          "stdevPop": "166.536802739",
+          "stdevSample": "172.3819679"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 17,
+        "empty": 0,
+        "distinct": 6,
+        "kind": "number",
+        "numeric": {
+          "count": 17,
+          "sum": "2908.025",
+          "mean": "171.060294118",
+          "median": "3",
+          "q1": "0.5",
+          "q3": "7",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "384.056321607",
+          "stdevSample": "395.876195043"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0\n370.2\n666.4\n96.06\n895.347\n650.439\n-76.58\n862.25\n182.1\n212.4\n376.983\n\"\"\n603.13\n489.60\n741.06\n-70.91\n",
+    "rows": 15,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 15,
+        "empty": 1,
+        "distinct": 14,
+        "kind": "number",
+        "numeric": {
+          "count": 14,
+          "sum": "5998.479",
+          "mean": "428.462785714",
+          "median": "433.2915",
+          "q1": "189.675",
+          "q3": "662.40975",
+          "min": "-76.58",
+          "max": "895.347",
+          "stdevPop": "313.09043241",
+          "stdevSample": "324.909296707"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0\nred\nN/A\n\"\"\nx y\ngreen\n\u00e9\nx y\nx y\ngreen\nx y\n12abc\nx y\n",
+    "rows": 12,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 12,
+        "empty": 1,
+        "distinct": 6,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "x y", "count": 5 },
+            { "value": "green", "count": 2 },
+            { "value": "12abc", "count": 1 },
+            { "value": "N/A", "count": 1 },
+            { "value": "red", "count": 1 }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n,100\n307.930,458\n-37.821,222\n30.916,289\n163.79,78\n,-22\n200.8,-6\n,406\n424.3,51\n92.68,452\n311.493,-14\n818.63,357\n361.1,271\n419.868,355\n689.0,94\n,18\n57.0,378\n",
+    "rows": 17,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 17,
+        "empty": 4,
+        "distinct": 13,
+        "kind": "number",
+        "numeric": {
+          "count": 13,
+          "sum": "3839.686",
+          "mean": "295.360461538",
+          "median": "307.93",
+          "q1": "92.68",
+          "q3": "419.868",
+          "min": "-37.821",
+          "max": "818.63",
+          "stdevPop": "243.487303846",
+          "stdevSample": "253.429620859"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 17,
+        "empty": 0,
+        "distinct": 17,
+        "kind": "number",
+        "numeric": {
+          "count": 17,
+          "sum": "3487",
+          "mean": "205.117647059",
+          "median": "222",
+          "q1": "51",
+          "q3": "357",
+          "min": "-22",
+          "max": "458",
+          "stdevPop": "170.608558627",
+          "stdevSample": "175.859276963"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0\n1e3\n+7\n2.5E-2\n",
+    "rows": 3,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 3,
+        "empty": 0,
+        "distinct": 3,
+        "kind": "number",
+        "numeric": {
+          "count": 3,
+          "sum": "1007.025",
+          "mean": "335.675",
+          "median": "7",
+          "q1": "3.5125",
+          "q3": "503.5",
+          "min": "0.025",
+          "max": "1000",
+          "stdevPop": "469.757342944",
+          "stdevSample": "575.332896569"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n3.,blue\n.5,x y\n-4e1,12abc\n2.5E-2,x y\n2.5E-2,\n,green\n",
+    "rows": 6,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 6,
+        "empty": 1,
+        "distinct": 4,
+        "kind": "number",
+        "numeric": {
+          "count": 5,
+          "sum": "-36.45",
+          "mean": "-7.29",
+          "median": "0.025",
+          "q1": "0.025",
+          "q3": "0.5",
+          "min": "-40",
+          "max": "3",
+          "stdevPop": "16.392258844",
+          "stdevSample": "18.32710254"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 6,
+        "empty": 1,
+        "distinct": 4,
+        "kind": "text",
+        "text": {
+          "shortest": 3,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "x y", "count": 2 },
+            { "value": "12abc", "count": 1 },
+            { "value": "blue", "count": 1 },
+            { "value": "green", "count": 1 }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\ngreen,798.53,3.,12abc\n,239.1,.5,red\nblue,390.673,.5,N/A\n,965.06,-4e1,N/A\n\u00e9,459.072,,N/A\n12abc,133.82,+7,12abc\nx y,557.0,.5,\ngreen,-64.5,+7,N/A\nN/A,918.51,+7,N/A\n\u00e9,950.3,3.,\nx y,,2.5E-2,x y\ngreen,,.5,\u00e9\nred,802.45,2.5E-2,\n,,-4e1,N/A\nred,474.576,+7,red\n,455.814,3.,\nblue,307.43,-4e1,x y\n\u00e9,-44.970,1e3,N/A\n,636.8,-4e1,green\nx y,480.1,.5,N/A\nblue,329.147,3.,N/A\n\u00e9,292.50,,\u00e9\nred,149.5,.5,green\n",
+    "rows": 23,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 23,
+        "empty": 5,
+        "distinct": 7,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "\u00e9", "count": 4 },
+            { "value": "blue", "count": 3 },
+            { "value": "green", "count": 3 },
+            { "value": "red", "count": 3 },
+            { "value": "x y", "count": 3 }
+          ]
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 23,
+        "empty": 3,
+        "distinct": 20,
+        "kind": "number",
+        "numeric": {
+          "count": 20,
+          "sum": "9230.912",
+          "mean": "461.5456",
+          "median": "457.443",
+          "q1": "279.15",
+          "q3": "677.2325",
+          "min": "-64.5",
+          "max": "965.06",
+          "stdevPop": "302.80340089",
+          "stdevSample": "310.669734251"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 23,
+        "empty": 2,
+        "distinct": 6,
+        "kind": "number",
+        "numeric": {
+          "count": 21,
+          "sum": "883.05",
+          "mean": "42.05",
+          "median": "0.5",
+          "q1": "0.025",
+          "q3": "3",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "214.864436636",
+          "stdevSample": "220.170530357"
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 23,
+        "empty": 4,
+        "distinct": 6,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "N/A", "count": 9 },
+            { "value": "12abc", "count": 2 },
+            { "value": "green", "count": 2 },
+            { "value": "red", "count": 2 },
+            { "value": "x y", "count": 2 }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n476.6,3.,,3.\n452.89,1e3,607.760,.5\n,2.5E-2,396.73,+7\n",
+    "rows": 3,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 3,
+        "empty": 1,
+        "distinct": 2,
+        "kind": "number",
+        "numeric": {
+          "count": 2,
+          "sum": "929.49",
+          "mean": "464.745",
+          "median": "464.745",
+          "q1": "458.8175",
+          "q3": "470.6725",
+          "min": "452.89",
+          "max": "476.6",
+          "stdevPop": "11.855",
+          "stdevSample": "16.765501782"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 3,
+        "empty": 0,
+        "distinct": 3,
+        "kind": "number",
+        "numeric": {
+          "count": 3,
+          "sum": "1003.025",
+          "mean": "334.341666667",
+          "median": "3",
+          "q1": "1.5125",
+          "q3": "501.5",
+          "min": "0.025",
+          "max": "1000",
+          "stdevPop": "470.693088405",
+          "stdevSample": "576.478946023"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 3,
+        "empty": 1,
+        "distinct": 2,
+        "kind": "number",
+        "numeric": {
+          "count": 2,
+          "sum": "1004.49",
+          "mean": "502.245",
+          "median": "502.245",
+          "q1": "449.4875",
+          "q3": "555.0025",
+          "min": "396.73",
+          "max": "607.76",
+          "stdevPop": "105.515",
+          "stdevSample": "149.220744034"
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 3,
+        "empty": 0,
+        "distinct": 3,
+        "kind": "number",
+        "numeric": {
+          "count": 3,
+          "sum": "10.5",
+          "mean": "3.5",
+          "median": "3",
+          "q1": "1.75",
+          "q3": "5",
+          "min": "0.5",
+          "max": "7",
+          "stdevPop": "2.677063067",
+          "stdevSample": "3.278719262"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n",
+    "rows": 0,
+    "columns": [
+      { "name": "c0", "rows": 0, "empty": 0, "kind": "empty", "distinct": 0 },
+      { "name": "c1", "rows": 0, "empty": 0, "kind": "empty", "distinct": 0 },
+      { "name": "c2", "rows": 0, "empty": 0, "kind": "empty", "distinct": 0 },
+      { "name": "c3", "rows": 0, "empty": 0, "kind": "empty", "distinct": 0 }
+    ]
+  },
+  {
+    "csv": "c0,c1\n319,1.97\n400,186.76\n363,98.82\n",
+    "rows": 3,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 3,
+        "empty": 0,
+        "distinct": 3,
+        "kind": "number",
+        "numeric": {
+          "count": 3,
+          "sum": "1082",
+          "mean": "360.666666667",
+          "median": "363",
+          "q1": "341",
+          "q3": "381.5",
+          "min": "319",
+          "max": "400",
+          "stdevPop": "33.109246778",
+          "stdevSample": "40.550380187"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 3,
+        "empty": 0,
+        "distinct": 3,
+        "kind": "number",
+        "numeric": {
+          "count": 3,
+          "sum": "287.55",
+          "mean": "95.85",
+          "median": "98.82",
+          "q1": "50.395",
+          "q3": "142.79",
+          "min": "1.97",
+          "max": "186.76",
+          "stdevPop": "75.469427364",
+          "stdevSample": "92.430794111"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n210,243.5,113.0\n174,-42.909,-58.97\n67,425.3,453.152\n188,162.073,918.30\n491,253.3,327.25\n-16,389.94,50.652\n421,663.8,239.883\n61,223.3,285.70\n477,,683.397\n251,948.0,990.34\n395,722.56,934.8\n126,333.214,-83.44\n,597.97,753.980\n405,460.674,628.320\n,501.134,752.99\n348,851.154,463.970\n-42,159.3,46.139\n",
+    "rows": 17,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 17,
+        "empty": 2,
+        "distinct": 15,
+        "kind": "number",
+        "numeric": {
+          "count": 15,
+          "sum": "3556",
+          "mean": "237.066666667",
+          "median": "210",
+          "q1": "96.5",
+          "q3": "400",
+          "min": "-42",
+          "max": "491",
+          "stdevPop": "171.818301961",
+          "stdevSample": "177.848838972"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 17,
+        "empty": 1,
+        "distinct": 16,
+        "kind": "number",
+        "numeric": {
+          "count": 16,
+          "sum": "6892.31",
+          "mean": "430.769375",
+          "median": "407.62",
+          "q1": "238.45",
+          "q3": "614.4275",
+          "min": "-42.909",
+          "max": "948",
+          "stdevPop": "263.223362666",
+          "stdevSample": "271.855919983"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 17,
+        "empty": 0,
+        "distinct": 17,
+        "kind": "number",
+        "numeric": {
+          "count": 17,
+          "sum": "7499.463",
+          "mean": "441.144882353",
+          "median": "453.152",
+          "q1": "113",
+          "q3": "752.99",
+          "min": "-83.44",
+          "max": "990.34",
+          "stdevPop": "349.926522908",
+          "stdevSample": "360.696003788"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n569.2,76\n961.87,117\n489.11,460\n-4.44,140\n104.17,309\n611.45,129\n349.795,114\n740.65,176\n611.43,308\n-40.4,478\n256.73,465\n490.13,82\n,302\n80.725,263\n-65.93,117\n371.2,133\n,164\n187.67,238\n821.426,130\n,\n",
+    "rows": 20,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 20,
+        "empty": 3,
+        "distinct": 17,
+        "kind": "number",
+        "numeric": {
+          "count": 17,
+          "sum": "6534.786",
+          "mean": "384.399176471",
+          "median": "371.2",
+          "q1": "104.17",
+          "q3": "611.43",
+          "min": "-65.93",
+          "max": "961.87",
+          "stdevPop": "304.12225573",
+          "stdevSample": "313.482045869"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 20,
+        "empty": 1,
+        "distinct": 18,
+        "kind": "number",
+        "numeric": {
+          "count": 19,
+          "sum": "4201",
+          "mean": "221.105263158",
+          "median": "164",
+          "q1": "123",
+          "q3": "305",
+          "min": "76",
+          "max": "478",
+          "stdevPop": "129.041769956",
+          "stdevSample": "132.577815614"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n887.0,473,\u00e9\n834.7,351,\u00e9\n",
+    "rows": 2,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 2,
+        "empty": 0,
+        "distinct": 2,
+        "kind": "number",
+        "numeric": {
+          "count": 2,
+          "sum": "1721.7",
+          "mean": "860.85",
+          "median": "860.85",
+          "q1": "847.775",
+          "q3": "873.925",
+          "min": "834.7",
+          "max": "887",
+          "stdevPop": "26.15",
+          "stdevSample": "36.981684656"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 2,
+        "empty": 0,
+        "distinct": 2,
+        "kind": "number",
+        "numeric": {
+          "count": 2,
+          "sum": "824",
+          "mean": "412",
+          "median": "412",
+          "q1": "381.5",
+          "q3": "442.5",
+          "min": "351",
+          "max": "473",
+          "stdevPop": "61",
+          "stdevSample": "86.267027305"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 2,
+        "empty": 0,
+        "distinct": 1,
+        "kind": "text",
+        "text": { "shortest": 1, "longest": 1, "mostCommon": [{ "value": "\u00e9", "count": 2 }] }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\nx y,477.6\nred,802.5\nblue,\nred,948.08\ngreen,241.44\ngreen,580.29\nx y,383.02\nx y,840.330\n,69.4\n",
+    "rows": 9,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 9,
+        "empty": 1,
+        "distinct": 4,
+        "kind": "text",
+        "text": {
+          "shortest": 3,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "x y", "count": 3 },
+            { "value": "green", "count": 2 },
+            { "value": "red", "count": 2 },
+            { "value": "blue", "count": 1 }
+          ]
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 9,
+        "empty": 1,
+        "distinct": 8,
+        "kind": "number",
+        "numeric": {
+          "count": 8,
+          "sum": "4342.66",
+          "mean": "542.8325",
+          "median": "528.945",
+          "q1": "347.625",
+          "q3": "811.9575",
+          "min": "69.4",
+          "max": "948.08",
+          "stdevPop": "288.602594182",
+          "stdevSample": "308.529150961"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n.5,281\n",
+    "rows": 1,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 1,
+        "empty": 0,
+        "distinct": 1,
+        "kind": "number",
+        "numeric": {
+          "count": 1,
+          "sum": "0.5",
+          "mean": "0.5",
+          "median": "0.5",
+          "q1": "0.5",
+          "q3": "0.5",
+          "min": "0.5",
+          "max": "0.5",
+          "stdevPop": "0",
+          "stdevSample": null
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 1,
+        "empty": 0,
+        "distinct": 1,
+        "kind": "number",
+        "numeric": {
+          "count": 1,
+          "sum": "281",
+          "mean": "281",
+          "median": "281",
+          "q1": "281",
+          "q3": "281",
+          "min": "281",
+          "max": "281",
+          "stdevPop": "0",
+          "stdevSample": null
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n694.590,691.441,-4e1,627.3\n,982.190,-4e1,965.0\n364.02,478.084,2.5E-2,251.1\n,18.864,3.,74.81\n238.6,658.8,,910.21\n,,-4e1,598.175\n343.85,849.1,-4e1,849.1\n487.344,288.84,+7,728.7\n709.100,894.70,2.5E-2,575.1\n105.84,785.6,.5,657.48\n-35.87,913.3,.5,113.14\n748.92,827.838,,589.5\n503.7,503.857,.5,\n",
+    "rows": 13,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 13,
+        "empty": 3,
+        "distinct": 10,
+        "kind": "number",
+        "numeric": {
+          "count": 10,
+          "sum": "4160.094",
+          "mean": "416.0094",
+          "median": "425.682",
+          "q1": "264.9125",
+          "q3": "646.8675",
+          "min": "-35.87",
+          "max": "748.92",
+          "stdevPop": "250.379912404",
+          "stdevSample": "263.923601183"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 13,
+        "empty": 1,
+        "distinct": 12,
+        "kind": "number",
+        "numeric": {
+          "count": 12,
+          "sum": "7892.614",
+          "mean": "657.717833333",
+          "median": "738.5205",
+          "q1": "497.41375",
+          "q3": "860.5",
+          "min": "18.864",
+          "max": "982.19",
+          "stdevPop": "275.37426063",
+          "stdevSample": "287.619034806"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 13,
+        "empty": 2,
+        "distinct": 5,
+        "kind": "number",
+        "numeric": {
+          "count": 11,
+          "sum": "-148.45",
+          "mean": "-13.495454545",
+          "median": "0.025",
+          "q1": "-40",
+          "q3": "0.5",
+          "min": "-40",
+          "max": "7",
+          "stdevPop": "20.125404621",
+          "stdevSample": "21.107702439"
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 13,
+        "empty": 1,
+        "distinct": 12,
+        "kind": "number",
+        "numeric": {
+          "count": 12,
+          "sum": "6939.615",
+          "mean": "578.30125",
+          "median": "612.7375",
+          "q1": "494.1",
+          "q3": "758.8",
+          "min": "74.81",
+          "max": "965",
+          "stdevPop": "280.147424256",
+          "stdevSample": "292.604441619"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n,539.1,12abc,1e3\n156.1,12.89,blue,\n57.9,621.64,green,2.5E-2\n2.648,,12abc,+7\n,880.46,x y,+7\n379.87,,x y,\n867.33,58.9,N/A,2.5E-2\n541.231,10.34,,\n-19.389,452.085,,.5\n454.217,435.9,,.5\n697.0,256.46,green,3.\n142.7,457.9,blue,2.5E-2\n760.6,,N/A,.5\n",
+    "rows": 13,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 13,
+        "empty": 2,
+        "distinct": 11,
+        "kind": "number",
+        "numeric": {
+          "count": 11,
+          "sum": "4040.207",
+          "mean": "367.291545455",
+          "median": "379.87",
+          "q1": "100.3",
+          "q3": "619.1155",
+          "min": "-19.389",
+          "max": "867.33",
+          "stdevPop": "305.206333559",
+          "stdevSample": "320.103103154"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 13,
+        "empty": 3,
+        "distinct": 10,
+        "kind": "number",
+        "numeric": {
+          "count": 10,
+          "sum": "3725.675",
+          "mean": "372.5675",
+          "median": "443.9925",
+          "q1": "108.29",
+          "q3": "518.8",
+          "min": "10.34",
+          "max": "880.46",
+          "stdevPop": "271.622084368",
+          "stdevSample": "286.314816468"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 13,
+        "empty": 3,
+        "distinct": 5,
+        "kind": "text",
+        "text": {
+          "shortest": 3,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "12abc", "count": 2 },
+            { "value": "N/A", "count": 2 },
+            { "value": "blue", "count": 2 },
+            { "value": "green", "count": 2 },
+            { "value": "x y", "count": 2 }
+          ]
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 13,
+        "empty": 3,
+        "distinct": 5,
+        "kind": "number",
+        "numeric": {
+          "count": 10,
+          "sum": "1018.575",
+          "mean": "101.8575",
+          "median": "0.5",
+          "q1": "0.14375",
+          "q3": "6",
+          "min": "0.025",
+          "max": "1000",
+          "stdevPop": "299.392426226",
+          "stdevSample": "315.587327026"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n,\u00e9\n\u00e9,12abc\nblue,x y\n",
+    "rows": 3,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 3,
+        "empty": 1,
+        "distinct": 2,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 4,
+          "mostCommon": [
+            { "value": "blue", "count": 1 },
+            { "value": "\u00e9", "count": 1 }
+          ]
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 3,
+        "empty": 0,
+        "distinct": 3,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "12abc", "count": 1 },
+            { "value": "x y", "count": 1 },
+            { "value": "\u00e9", "count": 1 }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n+7,13.38,163\n3.,968.042,100\n3.,2.0,172\n.5,,187\n+7,631.954,488\n3.,364.7,-29\n1e3,43.57,\n2.5E-2,16.66,450\n3.,423.9,67\n2.5E-2,498.074,349\n3.,55.571,338\n1e3,1.3,459\n2.5E-2,789.931,286\n,825.96,34\n2.5E-2,,\n1e3,,298\n1e3,83.07,15\n2.5E-2,692.62,120\n-4e1,195.88,142\n",
+    "rows": 19,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 19,
+        "empty": 1,
+        "distinct": 6,
+        "kind": "number",
+        "numeric": {
+          "count": 18,
+          "sum": "3989.625",
+          "mean": "221.645833333",
+          "median": "3",
+          "q1": "0.025",
+          "q3": "7",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "416.163662739",
+          "stdevSample": "428.228876084"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 19,
+        "empty": 3,
+        "distinct": 16,
+        "kind": "number",
+        "numeric": {
+          "count": 16,
+          "sum": "5606.612",
+          "mean": "350.41325",
+          "median": "280.29",
+          "q1": "36.8425",
+          "q3": "647.1205",
+          "min": "1.3",
+          "max": "968.042",
+          "stdevPop": "332.53352932",
+          "stdevSample": "343.439152296"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 19,
+        "empty": 2,
+        "distinct": 17,
+        "kind": "number",
+        "numeric": {
+          "count": 17,
+          "sum": "3639",
+          "mean": "214.058823529",
+          "median": "172",
+          "q1": "100",
+          "q3": "338",
+          "min": "-29",
+          "max": "488",
+          "stdevPop": "157.444096741",
+          "stdevSample": "162.289660248"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n78,2.5E-2,470,\n451,,73,\n125,1e3,17,\u00e9\n348,2.5E-2,105,\u00e9\n257,3.,125,\n276,2.5E-2,,N/A\n82,+7,-21,\n377,,381,N/A\n204,-4e1,,N/A\n89,+7,203,\u00e9\n465,+7,15,N/A\n250,1e3,475,green\n,2.5E-2,-42,\u00e9\n407,,315,blue\n483,,261,\u00e9\n381,-4e1,489,x y\n76,,241,12abc\n2,3.,368,\n",
+    "rows": 18,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 18,
+        "empty": 1,
+        "distinct": 17,
+        "kind": "number",
+        "numeric": {
+          "count": 17,
+          "sum": "4351",
+          "mean": "255.941176471",
+          "median": "257",
+          "q1": "89",
+          "q3": "381",
+          "min": "2",
+          "max": "483",
+          "stdevPop": "153.744046499",
+          "stdevSample": "158.475735756"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 18,
+        "empty": 5,
+        "distinct": 5,
+        "kind": "number",
+        "numeric": {
+          "count": 13,
+          "sum": "1947.1",
+          "mean": "149.776923077",
+          "median": "3",
+          "q1": "0.025",
+          "q3": "7",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "362.866192288",
+          "stdevSample": "377.683107421"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 18,
+        "empty": 2,
+        "distinct": 16,
+        "kind": "number",
+        "numeric": {
+          "count": 16,
+          "sum": "3475",
+          "mean": "217.1875",
+          "median": "222",
+          "q1": "59",
+          "q3": "371.25",
+          "min": "-42",
+          "max": "489",
+          "stdevPop": "179.031847289",
+          "stdevSample": "184.903296798"
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 18,
+        "empty": 5,
+        "distinct": 6,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "\u00e9", "count": 5 },
+            { "value": "N/A", "count": 4 },
+            { "value": "12abc", "count": 1 },
+            { "value": "blue", "count": 1 },
+            { "value": "green", "count": 1 }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0\n468\n9\n333\n\"\"\n358\n244\n253\n247\n420\n\"\"\n110\n62\n\"\"\n435\n376\n101\n271\n131\n182\n120\n480\n244\n408\n",
+    "rows": 23,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 23,
+        "empty": 3,
+        "distinct": 19,
+        "kind": "number",
+        "numeric": {
+          "count": 20,
+          "sum": "5252",
+          "mean": "262.6",
+          "median": "250",
+          "q1": "128.25",
+          "q3": "384",
+          "min": "9",
+          "max": "480",
+          "stdevPop": "139.858642922",
+          "stdevSample": "143.49193999"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n209,\n298,992.76\n-26,79.23\n359,556.16\n149,548.509\n490,74.560\n,408.71\n",
+    "rows": 7,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 7,
+        "empty": 1,
+        "distinct": 6,
+        "kind": "number",
+        "numeric": {
+          "count": 6,
+          "sum": "1479",
+          "mean": "246.5",
+          "median": "253.5",
+          "q1": "164",
+          "q3": "343.75",
+          "min": "-26",
+          "max": "490",
+          "stdevPop": "163.181647252",
+          "stdevSample": "178.756538342"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 7,
+        "empty": 1,
+        "distinct": 6,
+        "kind": "number",
+        "numeric": {
+          "count": 6,
+          "sum": "2659.929",
+          "mean": "443.3215",
+          "median": "478.6095",
+          "q1": "161.6",
+          "q3": "554.24725",
+          "min": "74.56",
+          "max": "992.76",
+          "stdevPop": "315.019899559",
+          "stdevSample": "345.087010103"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0\nblue\ngreen\n\"\"\nN/A\ngreen\n12abc\n\"\"\n12abc\n\u00e9\n",
+    "rows": 9,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 9,
+        "empty": 2,
+        "distinct": 5,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "12abc", "count": 2 },
+            { "value": "green", "count": 2 },
+            { "value": "N/A", "count": 1 },
+            { "value": "blue", "count": 1 },
+            { "value": "\u00e9", "count": 1 }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n261.61,-4\n931.867,443\n,59\n224.1,9\n773.918,481\n206.3,122\n600.35,343\n931.3,37\n62.70,63\n833.484,-29\n29.00,73\n136.13,194\n609.8,422\n406.078,138\n947.4,190\n835.673,44\n",
+    "rows": 16,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 16,
+        "empty": 1,
+        "distinct": 15,
+        "kind": "number",
+        "numeric": {
+          "count": 15,
+          "sum": "7789.71",
+          "mean": "519.314",
+          "median": "600.35",
+          "q1": "215.2",
+          "q3": "834.5785",
+          "min": "29",
+          "max": "947.4",
+          "stdevPop": "332.831345904",
+          "stdevSample": "344.513173317"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 16,
+        "empty": 0,
+        "distinct": 16,
+        "kind": "number",
+        "numeric": {
+          "count": 16,
+          "sum": "2585",
+          "mean": "161.5625",
+          "median": "97.5",
+          "q1": "42.25",
+          "q3": "231.25",
+          "min": "-29",
+          "max": "481",
+          "stdevPop": "164.010277403",
+          "stdevSample": "169.38908613"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n,-10.425\n434,537.549\n459,965.0\n303,869.7\n286,884.3\n183,963.8\n110,\n299,154.6\n,478.882\n",
+    "rows": 9,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 9,
+        "empty": 2,
+        "distinct": 7,
+        "kind": "number",
+        "numeric": {
+          "count": 7,
+          "sum": "2074",
+          "mean": "296.285714286",
+          "median": "299",
+          "q1": "234.5",
+          "q3": "368.5",
+          "min": "110",
+          "max": "459",
+          "stdevPop": "115.347567051",
+          "stdevSample": "124.589612041"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 9,
+        "empty": 1,
+        "distinct": 8,
+        "kind": "number",
+        "numeric": {
+          "count": 8,
+          "sum": "4843.406",
+          "mean": "605.42575",
+          "median": "703.6245",
+          "q1": "397.8115",
+          "q3": "904.175",
+          "min": "-10.425",
+          "max": "965",
+          "stdevPop": "355.048244582",
+          "stdevSample": "379.562539143"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0\n393.02\n\"\"\n",
+    "rows": 2,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 2,
+        "empty": 1,
+        "distinct": 1,
+        "kind": "number",
+        "numeric": {
+          "count": 1,
+          "sum": "393.02",
+          "mean": "393.02",
+          "median": "393.02",
+          "q1": "393.02",
+          "q3": "393.02",
+          "min": "393.02",
+          "max": "393.02",
+          "stdevPop": "0",
+          "stdevSample": null
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n34.089,2.5E-2\n169.17,+7\n809.76,3.\n-24.30,\n208.26,+7\n215.46,3.\n519.634,+7\n-46.740,+7\n797.3,3.\n847.07,+7\n228.625,2.5E-2\n480.161,2.5E-2\n200.379,\n",
+    "rows": 13,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 13,
+        "empty": 0,
+        "distinct": 13,
+        "kind": "number",
+        "numeric": {
+          "count": 13,
+          "sum": "4438.868",
+          "mean": "341.451384615",
+          "median": "215.46",
+          "q1": "169.17",
+          "q3": "519.634",
+          "min": "-46.74",
+          "max": "847.07",
+          "stdevPop": "304.910406455",
+          "stdevSample": "317.360813"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 13,
+        "empty": 2,
+        "distinct": 3,
+        "kind": "number",
+        "numeric": {
+          "count": 11,
+          "sum": "44.075",
+          "mean": "4.006818182",
+          "median": "3",
+          "q1": "1.5125",
+          "q3": "7",
+          "min": "0.025",
+          "max": "7",
+          "stdevPop": "2.944970499",
+          "stdevSample": "3.088711117"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n985.22,+7,-22,N/A\n499.610,+7,470,blue\n-71.71,1e3,119,N/A\n341.724,3.,237,N/A\n737.1,,58,12abc\n330.15,1e3,33,12abc\n-64.83,2.5E-2,218,\u00e9\n217.321,,,\n868.32,3.,41,\n779.1,2.5E-2,243,blue\n635.8,2.5E-2,203,N/A\n890.6,3.,141,N/A\n931.8,-4e1,377,green\n350.4,,,blue\n314.30,+7,112,green\n711.0,2.5E-2,453,blue\n,.5,206,N/A\n614.9,.5,-28,red\n18.4,-4e1,233,\u00e9\n",
+    "rows": 19,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 19,
+        "empty": 1,
+        "distinct": 18,
+        "kind": "number",
+        "numeric": {
+          "count": 18,
+          "sum": "9089.205",
+          "mean": "504.955833333",
+          "median": "557.255",
+          "q1": "318.2625",
+          "q3": "768.6",
+          "min": "-71.71",
+          "max": "985.22",
+          "stdevPop": "332.369423191",
+          "stdevSample": "342.005314932"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 19,
+        "empty": 3,
+        "distinct": 6,
+        "kind": "number",
+        "numeric": {
+          "count": 16,
+          "sum": "1951.1",
+          "mean": "121.94375",
+          "median": "1.75",
+          "q1": "0.025",
+          "q3": "7",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "332.175598505",
+          "stdevSample": "343.06948294"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 19,
+        "empty": 2,
+        "distinct": 17,
+        "kind": "number",
+        "numeric": {
+          "count": 17,
+          "sum": "3094",
+          "mean": "182",
+          "median": "203",
+          "q1": "58",
+          "q3": "237",
+          "min": "-28",
+          "max": "470",
+          "stdevPop": "145.479733782",
+          "stdevSample": "149.957077192"
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 19,
+        "empty": 2,
+        "distinct": 6,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "N/A", "count": 6 },
+            { "value": "blue", "count": 4 },
+            { "value": "12abc", "count": 2 },
+            { "value": "green", "count": 2 },
+            { "value": "\u00e9", "count": 2 }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n121,-4e1,264.284,x y\n273,3.,437.3,x y\n",
+    "rows": 2,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 2,
+        "empty": 0,
+        "distinct": 2,
+        "kind": "number",
+        "numeric": {
+          "count": 2,
+          "sum": "394",
+          "mean": "197",
+          "median": "197",
+          "q1": "159",
+          "q3": "235",
+          "min": "121",
+          "max": "273",
+          "stdevPop": "76",
+          "stdevSample": "107.48023074"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 2,
+        "empty": 0,
+        "distinct": 2,
+        "kind": "number",
+        "numeric": {
+          "count": 2,
+          "sum": "-37",
+          "mean": "-18.5",
+          "median": "-18.5",
+          "q1": "-29.25",
+          "q3": "-7.75",
+          "min": "-40",
+          "max": "3",
+          "stdevPop": "21.5",
+          "stdevSample": "30.405591591"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 2,
+        "empty": 0,
+        "distinct": 2,
+        "kind": "number",
+        "numeric": {
+          "count": 2,
+          "sum": "701.584",
+          "mean": "350.792",
+          "median": "350.792",
+          "q1": "307.538",
+          "q3": "394.046",
+          "min": "264.284",
+          "max": "437.3",
+          "stdevPop": "86.508",
+          "stdevSample": "122.340786854"
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 2,
+        "empty": 0,
+        "distinct": 1,
+        "kind": "text",
+        "text": { "shortest": 3, "longest": 3, "mostCommon": [{ "value": "x y", "count": 2 }] }
+      }
+    ]
+  },
+  {
+    "csv": "c0\n337\n443\n333\n416\n35\n360\n\"\"\n287\n64\n334\n315\n-37\n\"\"\n416\n228\n441\n259\n277\n189\n\"\"\n347\n374\n211\n233\n204\n",
+    "rows": 25,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 25,
+        "empty": 3,
+        "distinct": 21,
+        "kind": "number",
+        "numeric": {
+          "count": 22,
+          "sum": "6066",
+          "mean": "275.727272727",
+          "median": "301",
+          "q1": "215.25",
+          "q3": "356.75",
+          "min": "-37",
+          "max": "443",
+          "stdevPop": "126.204085015",
+          "stdevSample": "129.173999233"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n1e3,-4e1,423\n,-4e1,413\n,-4e1,355\n3.,1e3,118\n2.5E-2,-4e1,\n3.,3.,\n3.,3.,395\n,+7,20\n-4e1,,457\n1e3,1e3,166\n1e3,-4e1,58\n-4e1,.5,80\n2.5E-2,3.,437\n",
+    "rows": 13,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 13,
+        "empty": 3,
+        "distinct": 4,
+        "kind": "number",
+        "numeric": {
+          "count": 10,
+          "sum": "2929.05",
+          "mean": "292.905",
+          "median": "3",
+          "q1": "0.025",
+          "q3": "750.75",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "463.173143759",
+          "stdevSample": "488.227361767"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 13,
+        "empty": 1,
+        "distinct": 5,
+        "kind": "number",
+        "numeric": {
+          "count": 12,
+          "sum": "1816.5",
+          "mean": "151.375",
+          "median": "1.75",
+          "q1": "-40",
+          "q3": "4",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "380.033283904",
+          "stdevSample": "396.931819483"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 13,
+        "empty": 2,
+        "distinct": 11,
+        "kind": "number",
+        "numeric": {
+          "count": 11,
+          "sum": "2922",
+          "mean": "265.636363636",
+          "median": "355",
+          "q1": "99",
+          "q3": "418",
+          "min": "20",
+          "max": "457",
+          "stdevPop": "167.01130758",
+          "stdevSample": "175.162937134"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n,,,-37\n194,385,,116\n-38,267,54,452\n-22,203,337,-19\n,410,299,1\n64,-3,-41,382\n352,262,154,484\n-7,,,470\n176,331,449,-36\n93,231,70,475\n259,246,320,\n0,169,332,381\n379,,-4,14\n246,416,239,\n-26,,37,36\n362,340,220,12\n495,,31,288\n462,411,296,338\n,,159,215\n156,158,263,-50\n352,42,183,97\n",
+    "rows": 21,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 21,
+        "empty": 3,
+        "distinct": 17,
+        "kind": "number",
+        "numeric": {
+          "count": 18,
+          "sum": "3497",
+          "mean": "194.277777778",
+          "median": "185",
+          "q1": "16",
+          "q3": "352",
+          "min": "-38",
+          "max": "495",
+          "stdevPop": "172.806187375",
+          "stdevSample": "177.816099832"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 21,
+        "empty": 6,
+        "distinct": 15,
+        "kind": "number",
+        "numeric": {
+          "count": 15,
+          "sum": "3868",
+          "mean": "257.866666667",
+          "median": "262",
+          "q1": "186",
+          "q3": "362.5",
+          "min": "-3",
+          "max": "416",
+          "stdevPop": "125.526022092",
+          "stdevSample": "129.93177697"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 21,
+        "empty": 3,
+        "distinct": 18,
+        "kind": "number",
+        "numeric": {
+          "count": 18,
+          "sum": "3398",
+          "mean": "188.777777778",
+          "median": "201.5",
+          "q1": "58",
+          "q3": "298.25",
+          "min": "-41",
+          "max": "449",
+          "stdevPop": "135.884573385",
+          "stdevSample": "139.824072469"
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 21,
+        "empty": 2,
+        "distinct": 19,
+        "kind": "number",
+        "numeric": {
+          "count": 19,
+          "sum": "3619",
+          "mean": "190.473684211",
+          "median": "116",
+          "q1": "6.5",
+          "q3": "381.5",
+          "min": "-50",
+          "max": "484",
+          "stdevPop": "200.037724974",
+          "stdevSample": "205.519225492"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n218,711.2\n152,120.877\n338,862.9\n,494.61\n100,674.589\n448,311.188\n158,547.205\n-22,65.28\n83,299.388\n153,28.987\n359,914.776\n463,991.8\n67,846.20\n269,869.7\n54,194.297\n385,497.796\n261,199.35\n162,226.577\n6,884.4\n58,505.654\n,118.33\n90,509.601\n215,218.5\n369,50.658\n226,517.4\n",
+    "rows": 25,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 25,
+        "empty": 2,
+        "distinct": 23,
+        "kind": "number",
+        "numeric": {
+          "count": 23,
+          "sum": "4612",
+          "mean": "200.52173913",
+          "median": "162",
+          "q1": "86.5",
+          "q3": "303.5",
+          "min": "-22",
+          "max": "463",
+          "stdevPop": "137.853693573",
+          "stdevSample": "140.951916226"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 25,
+        "empty": 0,
+        "distinct": 25,
+        "kind": "number",
+        "numeric": {
+          "count": 25,
+          "sum": "11661.263",
+          "mean": "466.45052",
+          "median": "497.796",
+          "q1": "199.35",
+          "q3": "711.2",
+          "min": "28.987",
+          "max": "991.8",
+          "stdevPop": "304.33053364",
+          "stdevSample": "310.606050236"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\ngreen,758.044\nx y,218.833\nblue,774.1\n",
+    "rows": 3,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 3,
+        "empty": 0,
+        "distinct": 3,
+        "kind": "text",
+        "text": {
+          "shortest": 3,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "blue", "count": 1 },
+            { "value": "green", "count": 1 },
+            { "value": "x y", "count": 1 }
+          ]
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 3,
+        "empty": 0,
+        "distinct": 3,
+        "kind": "number",
+        "numeric": {
+          "count": 3,
+          "sum": "1750.977",
+          "mean": "583.659",
+          "median": "758.044",
+          "q1": "488.4385",
+          "q3": "766.072",
+          "min": "218.833",
+          "max": "774.1",
+          "stdevPop": "258.054201659",
+          "stdevSample": "316.050560023"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n492.4,238,+7,101.365\n,349,-4e1,534.4\n-8.70,227,1e3,\n21.705,100,1e3,-78.8\n103.95,407,.5,855.92\n-21.7,21,2.5E-2,-4.706\n983.7,-10,2.5E-2,927.177\n293.862,214,.5,-66.1\n892.7,459,-4e1,\n607.256,113,-4e1,\n684.828,380,2.5E-2,635.23\n277.4,209,+7,\n666.00,60,+7,142.56\n266.60,178,+7,491.3\n689.544,230,3.,-77.91\n901.55,219,+7,177.0\n,-32,-4e1,705.11\n,321,+7,106.137\n221.22,485,-4e1,836.9\n,344,-4e1,938.854\n713.03,,3.,-78.812\n729.4,315,.5,446.1\n733.048,29,-4e1,\n652.64,,3.,422.64\n",
+    "rows": 24,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 24,
+        "empty": 4,
+        "distinct": 20,
+        "kind": "number",
+        "numeric": {
+          "count": 20,
+          "sum": "9900.433",
+          "mean": "495.02165",
+          "median": "629.948",
+          "q1": "255.255",
+          "q3": "717.1225",
+          "min": "-21.7",
+          "max": "983.7",
+          "stdevPop": "314.209634158",
+          "stdevSample": "322.372282663"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 24,
+        "empty": 2,
+        "distinct": 22,
+        "kind": "number",
+        "numeric": {
+          "count": 22,
+          "sum": "4856",
+          "mean": "220.727272727",
+          "median": "223",
+          "q1": "103.25",
+          "q3": "338.25",
+          "min": "-32",
+          "max": "485",
+          "stdevPop": "148.550016621",
+          "stdevSample": "152.045789412"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 24,
+        "empty": 0,
+        "distinct": 6,
+        "kind": "number",
+        "numeric": {
+          "count": 24,
+          "sum": "1772.575",
+          "mean": "73.857291667",
+          "median": "0.5",
+          "q1": "-40",
+          "q3": "7",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "279.925895186",
+          "stdevSample": "285.946495687"
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 24,
+        "empty": 5,
+        "distinct": 19,
+        "kind": "number",
+        "numeric": {
+          "count": 19,
+          "sum": "7014.365",
+          "mean": "369.177105263",
+          "median": "422.64",
+          "q1": "48.3295",
+          "q3": "670.17",
+          "min": "-78.812",
+          "max": "938.854",
+          "stdevPop": "361.715371031",
+          "stdevSample": "371.627216379"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n-99.54,80.4\n142.26,-15.265\n521.0,431.56\n894.03,281.70\n794.32,177.79\n,662.528\n228.802,30.6\n156.7,\n130.33,192.27\n848.794,652.0\n37.308,948.79\n163.553,142.09\n816.053,110.76\n201.9,\n745.696,136.769\n913.14,789.7\n429.5,890.71\n540.0,671.63\n85.17,277.890\n147.9,660.54\n773.88,-8.311\n425.029,436.2\n966.0,532.548\n",
+    "rows": 23,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 23,
+        "empty": 1,
+        "distinct": 22,
+        "kind": "number",
+        "numeric": {
+          "count": 22,
+          "sum": "9861.825",
+          "mean": "448.264772727",
+          "median": "427.2645",
+          "q1": "150.1",
+          "q3": "789.21",
+          "min": "-99.54",
+          "max": "966",
+          "stdevPop": "334.941239513",
+          "stdevSample": "342.823288256"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 23,
+        "empty": 2,
+        "distinct": 21,
+        "kind": "number",
+        "numeric": {
+          "count": 21,
+          "sum": "8082.899",
+          "mean": "384.899952381",
+          "median": "281.7",
+          "q1": "136.769",
+          "q3": "660.54",
+          "min": "-15.265",
+          "max": "948.79",
+          "stdevPop": "300.925165535",
+          "stdevSample": "308.356535547"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0\ngreen\nred\nblue\n\u00e9\nN/A\nN/A\n\"\"\n",
+    "rows": 7,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 7,
+        "empty": 1,
+        "distinct": 5,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "N/A", "count": 2 },
+            { "value": "blue", "count": 1 },
+            { "value": "green", "count": 1 },
+            { "value": "red", "count": 1 },
+            { "value": "\u00e9", "count": 1 }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n110,553.297,-54.43\n151,157.70,-72.5\n-21,369.332,13.6\n102,758.385,661.330\n,-9.1,658.20\n270,339.718,38.3\n203,766.09,463.8\n82,546.1,635.521\n465,336.2,-91.008\n347,810.54,\n477,438.8,\n339,,663.1\n441,-15.24,263.2\n471,,\n110,299.300,-62.08\n51,12.7,312.64\n109,3.3,961.65\n294,151.487,488.283\n346,99.518,223.12\n249,43.578,470.87\n",
+    "rows": 20,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 20,
+        "empty": 1,
+        "distinct": 18,
+        "kind": "number",
+        "numeric": {
+          "count": 19,
+          "sum": "4596",
+          "mean": "241.894736842",
+          "median": "249",
+          "q1": "109.5",
+          "q3": "346.5",
+          "min": "-21",
+          "max": "477",
+          "stdevPop": "153.034531616",
+          "stdevSample": "157.228034939"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 20,
+        "empty": 2,
+        "distinct": 18,
+        "kind": "number",
+        "numeric": {
+          "count": 18,
+          "sum": "5661.705",
+          "mean": "314.539166667",
+          "median": "317.75",
+          "q1": "57.563",
+          "q3": "519.275",
+          "min": "-15.24",
+          "max": "810.54",
+          "stdevPop": "273.823760681",
+          "stdevSample": "281.762325212"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 20,
+        "empty": 3,
+        "distinct": 17,
+        "kind": "number",
+        "numeric": {
+          "count": 17,
+          "sum": "5573.596",
+          "mean": "327.858588235",
+          "median": "312.64",
+          "q1": "13.6",
+          "q3": "635.521",
+          "min": "-91.008",
+          "max": "961.65",
+          "stdevPop": "318.604448036",
+          "stdevSample": "328.409948011"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n",
+    "rows": 0,
+    "columns": [
+      { "name": "c0", "rows": 0, "empty": 0, "kind": "empty", "distinct": 0 },
+      { "name": "c1", "rows": 0, "empty": 0, "kind": "empty", "distinct": 0 },
+      { "name": "c2", "rows": 0, "empty": 0, "kind": "empty", "distinct": 0 }
+    ]
+  },
+  {
+    "csv": "c0\n-74.4\n107.51\n548.2\n-57.9\n684.792\n835.19\n564.335\n66.14\n\"\"\n276.4\n\"\"\n200.9\n530.667\n952.5\n-45.82\n",
+    "rows": 15,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 15,
+        "empty": 2,
+        "distinct": 13,
+        "kind": "number",
+        "numeric": {
+          "count": 13,
+          "sum": "4588.514",
+          "mean": "352.962615385",
+          "median": "276.4",
+          "q1": "66.14",
+          "q3": "564.335",
+          "min": "-74.4",
+          "max": "952.5",
+          "stdevPop": "339.507264724",
+          "stdevSample": "353.370364774"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n961.6,1e3\n",
+    "rows": 1,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 1,
+        "empty": 0,
+        "distinct": 1,
+        "kind": "number",
+        "numeric": {
+          "count": 1,
+          "sum": "961.6",
+          "mean": "961.6",
+          "median": "961.6",
+          "q1": "961.6",
+          "q3": "961.6",
+          "min": "961.6",
+          "max": "961.6",
+          "stdevPop": "0",
+          "stdevSample": null
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 1,
+        "empty": 0,
+        "distinct": 1,
+        "kind": "number",
+        "numeric": {
+          "count": 1,
+          "sum": "1000",
+          "mean": "1000",
+          "median": "1000",
+          "q1": "1000",
+          "q3": "1000",
+          "min": "1000",
+          "max": "1000",
+          "stdevPop": "0",
+          "stdevSample": null
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n1e3,454\n3.,131\n1e3,-50\n-4e1,363\n,450\n3.,\n1e3,204\n-4e1,134\n+7,6\n3.,338\n.5,\n3.,274\n2.5E-2,-31\n3.,142\n2.5E-2,371\n-4e1,\n1e3,493\n2.5E-2,71\n1e3,460\n3.,357\n",
+    "rows": 20,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 20,
+        "empty": 1,
+        "distinct": 6,
+        "kind": "number",
+        "numeric": {
+          "count": 19,
+          "sum": "4905.575",
+          "mean": "258.188157895",
+          "median": "3",
+          "q1": "0.025",
+          "q3": "503.5",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "443.570553292",
+          "stdevSample": "455.72542167"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 20,
+        "empty": 3,
+        "distinct": 17,
+        "kind": "number",
+        "numeric": {
+          "count": 17,
+          "sum": "4167",
+          "mean": "245.117647059",
+          "median": "274",
+          "q1": "131",
+          "q3": "371",
+          "min": "-50",
+          "max": "493",
+          "stdevPop": "177.146294595",
+          "stdevSample": "182.59822095"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n,271,-50.5,42\n13,,130.767,378\n484,479,475.4,\n41,468,979.141,412\n70,446,737.291,104\n365,105,-85.9,248\n498,144,30.87,311\n343,-2,35.5,120\n324,140,,479\n499,356,499.61,120\n363,,769.2,348\n26,244,899.08,443\n412,-11,,97\n",
+    "rows": 13,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 13,
+        "empty": 1,
+        "distinct": 12,
+        "kind": "number",
+        "numeric": {
+          "count": 12,
+          "sum": "3438",
+          "mean": "286.5",
+          "median": "353",
+          "q1": "62.75",
+          "q3": "430",
+          "min": "13",
+          "max": "499",
+          "stdevPop": "185.081738699",
+          "stdevSample": "193.311571398"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 13,
+        "empty": 2,
+        "distinct": 11,
+        "kind": "number",
+        "numeric": {
+          "count": 11,
+          "sum": "2640",
+          "mean": "240",
+          "median": "244",
+          "q1": "122.5",
+          "q3": "401",
+          "min": "-11",
+          "max": "479",
+          "stdevPop": "171.882623798",
+          "stdevSample": "180.272016686"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 13,
+        "empty": 2,
+        "distinct": 11,
+        "kind": "number",
+        "numeric": {
+          "count": 11,
+          "sum": "4420.459",
+          "mean": "401.859909091",
+          "median": "475.4",
+          "q1": "33.185",
+          "q3": "753.2455",
+          "min": "-85.9",
+          "max": "979.141",
+          "stdevPop": "385.036118538",
+          "stdevSample": "403.829287988"
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 13,
+        "empty": 1,
+        "distinct": 11,
+        "kind": "number",
+        "numeric": {
+          "count": 12,
+          "sum": "3102",
+          "mean": "258.5",
+          "median": "279.5",
+          "q1": "116",
+          "q3": "386.5",
+          "min": "42",
+          "max": "479",
+          "stdevPop": "149.043897337",
+          "stdevSample": "155.671273697"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n,green,12abc\n805.38,blue,x y\n803.49,red,\n683.11,,\u00e9\n81.893,,blue\n101.08,\u00e9,green\n452.993,blue,x y\n,,12abc\n732.448,x y,12abc\n-32.389,blue,\n878.2,red,green\n923.07,red,x y\n,x y,\u00e9\n487.60,\u00e9,green\n",
+    "rows": 14,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 14,
+        "empty": 3,
+        "distinct": 11,
+        "kind": "number",
+        "numeric": {
+          "count": 11,
+          "sum": "5916.875",
+          "mean": "537.897727273",
+          "median": "683.11",
+          "q1": "277.0365",
+          "q3": "804.435",
+          "min": "-32.389",
+          "max": "923.07",
+          "stdevPop": "330.137907047",
+          "stdevSample": "346.251558028"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 14,
+        "empty": 3,
+        "distinct": 5,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "blue", "count": 3 },
+            { "value": "red", "count": 3 },
+            { "value": "x y", "count": 2 },
+            { "value": "\u00e9", "count": 2 },
+            { "value": "green", "count": 1 }
+          ]
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 14,
+        "empty": 2,
+        "distinct": 5,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "12abc", "count": 3 },
+            { "value": "green", "count": 3 },
+            { "value": "x y", "count": 3 },
+            { "value": "\u00e9", "count": 2 },
+            { "value": "blue", "count": 1 }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n,N/A,green\n\u00e9,12abc,red\n,,blue\nblue,12abc,x y\ngreen,x y,\n,,12abc\n,red,green\nx y,N/A,red\n,red,blue\nx y,x y,N/A\nx y,\u00e9,\u00e9\n\u00e9,green,green\nN/A,12abc,x y\n12abc,blue,\u00e9\nN/A,x y,\ngreen,red,N/A\nblue,12abc,green\ngreen,red,blue\nN/A,blue,green\nx y,12abc,x y\n",
+    "rows": 20,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 20,
+        "empty": 5,
+        "distinct": 6,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "x y", "count": 4 },
+            { "value": "N/A", "count": 3 },
+            { "value": "green", "count": 3 },
+            { "value": "blue", "count": 2 },
+            { "value": "\u00e9", "count": 2 }
+          ]
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 20,
+        "empty": 2,
+        "distinct": 7,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "12abc", "count": 5 },
+            { "value": "red", "count": 4 },
+            { "value": "x y", "count": 3 },
+            { "value": "N/A", "count": 2 },
+            { "value": "blue", "count": 2 }
+          ]
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 20,
+        "empty": 2,
+        "distinct": 7,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "green", "count": 5 },
+            { "value": "blue", "count": 3 },
+            { "value": "x y", "count": 3 },
+            { "value": "N/A", "count": 2 },
+            { "value": "red", "count": 2 }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n82,-36,3.,12abc\n273,416,1e3,blue\n118,485,3.,N/A\n313,442,1e3,N/A\n280,6,3.,\n105,418,.5,\u00e9\n429,111,1e3,N/A\n288,20,.5,N/A\n88,172,3.,\u00e9\n84,,+7,red\n93,393,,green\n160,117,2.5E-2,\n62,417,1e3,green\n495,32,2.5E-2,12abc\n329,250,3.,blue\n388,492,3.,\u00e9\n411,46,-4e1,\n474,348,3.,red\n57,,1e3,red\n",
+    "rows": 19,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 19,
+        "empty": 0,
+        "distinct": 19,
+        "kind": "number",
+        "numeric": {
+          "count": 19,
+          "sum": "4529",
+          "mean": "238.368421053",
+          "median": "273",
+          "q1": "90.5",
+          "q3": "358.5",
+          "min": "57",
+          "max": "495",
+          "stdevPop": "149.302663468",
+          "stdevSample": "153.393904894"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 19,
+        "empty": 2,
+        "distinct": 17,
+        "kind": "number",
+        "numeric": {
+          "count": 17,
+          "sum": "4129",
+          "mean": "242.882352941",
+          "median": "250",
+          "q1": "46",
+          "q3": "417",
+          "min": "-36",
+          "max": "492",
+          "stdevPop": "186.291953776",
+          "stdevSample": "192.025350655"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 19,
+        "empty": 1,
+        "distinct": 6,
+        "kind": "number",
+        "numeric": {
+          "count": 18,
+          "sum": "4989.05",
+          "mean": "277.169444444",
+          "median": "3",
+          "q1": "1.125",
+          "q3": "751.75",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "448.38601205",
+          "stdevSample": "461.385399986"
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 19,
+        "empty": 3,
+        "distinct": 6,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "N/A", "count": 4 },
+            { "value": "red", "count": 3 },
+            { "value": "\u00e9", "count": 3 },
+            { "value": "12abc", "count": 2 },
+            { "value": "blue", "count": 2 }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n,N/A\n,\nblue,N/A\n,12abc\nred,x y\n\u00e9,\n,green\n12abc,green\nN/A,green\n,\n,\nblue,\u00e9\nblue,\n",
+    "rows": 13,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 13,
+        "empty": 6,
+        "distinct": 5,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "blue", "count": 3 },
+            { "value": "12abc", "count": 1 },
+            { "value": "N/A", "count": 1 },
+            { "value": "red", "count": 1 },
+            { "value": "\u00e9", "count": 1 }
+          ]
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 13,
+        "empty": 5,
+        "distinct": 5,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "green", "count": 3 },
+            { "value": "N/A", "count": 2 },
+            { "value": "12abc", "count": 1 },
+            { "value": "x y", "count": 1 },
+            { "value": "\u00e9", "count": 1 }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n115.35,2.5E-2,452,365\n,3.,270,-45\n210.24,2.5E-2,262,-23\n,-4e1,,198\n581.458,3.,62,151\n580.759,+7,,448\n503.492,.5,145,264\n87.52,1e3,118,223\n848.456,.5,67,466\n628.892,.5,120,-7\n544.53,+7,483,189\n957.23,2.5E-2,361,408\n473.0,3.,10,355\n739.05,-4e1,427,95\n395.56,.5,395,418\n986.4,3.,480,-14\n",
+    "rows": 16,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 16,
+        "empty": 2,
+        "distinct": 14,
+        "kind": "number",
+        "numeric": {
+          "count": 14,
+          "sum": "7651.937",
+          "mean": "546.566928571",
+          "median": "562.6445",
+          "q1": "414.92",
+          "q3": "711.5105",
+          "min": "87.52",
+          "max": "986.4",
+          "stdevPop": "272.46371242",
+          "stdevSample": "282.748956904"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 16,
+        "empty": 0,
+        "distinct": 6,
+        "kind": "number",
+        "numeric": {
+          "count": 16,
+          "sum": "948.075",
+          "mean": "59.2546875",
+          "median": "0.5",
+          "q1": "0.025",
+          "q3": "3",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "243.304993016",
+          "stdevSample": "251.284316267"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 16,
+        "empty": 2,
+        "distinct": 14,
+        "kind": "number",
+        "numeric": {
+          "count": 14,
+          "sum": "3652",
+          "mean": "260.857142857",
+          "median": "266",
+          "q1": "118.5",
+          "q3": "419",
+          "min": "10",
+          "max": "483",
+          "stdevPop": "165.474148668",
+          "stdevSample": "171.720639476"
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 16,
+        "empty": 0,
+        "distinct": 16,
+        "kind": "number",
+        "numeric": {
+          "count": 16,
+          "sum": "3491",
+          "mean": "218.1875",
+          "median": "210.5",
+          "q1": "69.5",
+          "q3": "375.75",
+          "min": "-45",
+          "max": "466",
+          "stdevPop": "174.209004772",
+          "stdevSample": "179.922286465"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n133.0,43.9,485.621\n920.62,665.9,422.35\n260.5,827.8,445.4\n650.49,-73.4,284.42\n",
+    "rows": 4,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 4,
+        "empty": 0,
+        "distinct": 4,
+        "kind": "number",
+        "numeric": {
+          "count": 4,
+          "sum": "1964.61",
+          "mean": "491.1525",
+          "median": "455.495",
+          "q1": "228.625",
+          "q3": "718.0225",
+          "min": "133",
+          "max": "920.62",
+          "stdevPop": "312.771706471",
+          "stdevSample": "361.157657852"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 4,
+        "empty": 0,
+        "distinct": 4,
+        "kind": "number",
+        "numeric": {
+          "count": 4,
+          "sum": "1464.2",
+          "mean": "366.05",
+          "median": "354.9",
+          "q1": "14.575",
+          "q3": "706.375",
+          "min": "-73.4",
+          "max": "827.8",
+          "stdevPop": "387.304792767",
+          "stdevSample": "447.221052724"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 4,
+        "empty": 0,
+        "distinct": 4,
+        "kind": "number",
+        "numeric": {
+          "count": 4,
+          "sum": "1637.791",
+          "mean": "409.44775",
+          "median": "433.875",
+          "q1": "387.8675",
+          "q3": "455.45525",
+          "min": "284.42",
+          "max": "485.621",
+          "stdevPop": "75.652717434",
+          "stdevSample": "87.356233551"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n268,136,\n265,279,\u00e9\n408,-15,\u00e9\n,61,\n89,-7,red\n344,-31,red\n375,443,green\n354,157,green\n398,367,\u00e9\n264,470,\n264,,blue\n366,295,x y\n,300,\n337,108,\u00e9\n155,76,\n492,171,red\n178,111,x y\n410,,green\n496,355,\n1,91,green\n15,262,red\n101,,blue\n",
+    "rows": 22,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 22,
+        "empty": 2,
+        "distinct": 19,
+        "kind": "number",
+        "numeric": {
+          "count": 20,
+          "sum": "5580",
+          "mean": "279",
+          "median": "302.5",
+          "q1": "172.25",
+          "q3": "380.75",
+          "min": "1",
+          "max": "496",
+          "stdevPop": "143.444762888",
+          "stdevSample": "147.171221443"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 22,
+        "empty": 3,
+        "distinct": 19,
+        "kind": "number",
+        "numeric": {
+          "count": 19,
+          "sum": "3629",
+          "mean": "191",
+          "median": "157",
+          "q1": "83.5",
+          "q3": "297.5",
+          "min": "-31",
+          "max": "470",
+          "stdevPop": "149.317394199",
+          "stdevSample": "153.409039282"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 22,
+        "empty": 6,
+        "distinct": 5,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "green", "count": 4 },
+            { "value": "red", "count": 4 },
+            { "value": "\u00e9", "count": 4 },
+            { "value": "blue", "count": 2 },
+            { "value": "x y", "count": 2 }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n\u00e9,408,blue,455\n,-6,x y,95\nx y,374,,440\n,-50,12abc,47\n",
+    "rows": 4,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 4,
+        "empty": 2,
+        "distinct": 2,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 3,
+          "mostCommon": [
+            { "value": "x y", "count": 1 },
+            { "value": "\u00e9", "count": 1 }
+          ]
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 4,
+        "empty": 0,
+        "distinct": 4,
+        "kind": "number",
+        "numeric": {
+          "count": 4,
+          "sum": "726",
+          "mean": "181.5",
+          "median": "184",
+          "q1": "-17",
+          "q3": "382.5",
+          "min": "-50",
+          "max": "408",
+          "stdevPop": "210.420412508",
+          "stdevSample": "242.972563609"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 4,
+        "empty": 1,
+        "distinct": 3,
+        "kind": "text",
+        "text": {
+          "shortest": 3,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "12abc", "count": 1 },
+            { "value": "blue", "count": 1 },
+            { "value": "x y", "count": 1 }
+          ]
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 4,
+        "empty": 0,
+        "distinct": 4,
+        "kind": "number",
+        "numeric": {
+          "count": 4,
+          "sum": "1037",
+          "mean": "259.25",
+          "median": "267.5",
+          "q1": "83",
+          "q3": "443.75",
+          "min": "47",
+          "max": "455",
+          "stdevPop": "189.087777236",
+          "stdevSample": "218.339758175"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n273,blue\n0,\n483,x y\n297,\n312,red\n417,x y\n247,green\n455,\u00e9\n28,\u00e9\n61,\n402,green\n19,x y\n288,green\n297,blue\n247,x y\n15,x y\n",
+    "rows": 16,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 16,
+        "empty": 0,
+        "distinct": 14,
+        "kind": "number",
+        "numeric": {
+          "count": 16,
+          "sum": "3841",
+          "mean": "240.0625",
+          "median": "280.5",
+          "q1": "52.75",
+          "q3": "334.5",
+          "min": "0",
+          "max": "483",
+          "stdevPop": "160.481879331",
+          "stdevSample": "165.744972272"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 16,
+        "empty": 3,
+        "distinct": 5,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "x y", "count": 5 },
+            { "value": "green", "count": 3 },
+            { "value": "blue", "count": 2 },
+            { "value": "\u00e9", "count": 2 },
+            { "value": "red", "count": 1 }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n,136,459.695\nblue,0,453.4\n12abc,31,812.30\n12abc,167,49.30\n12abc,426,723.664\n\u00e9,404,961.1\n\u00e9,212,488.18\n,246,348.999\n12abc,245,808.5\n\u00e9,47,581.538\nblue,20,410.18\nx y,152,449.027\n\u00e9,500,214.4\nblue,132,-9.21\ngreen,231,-32.871\n,,38.767\ngreen,253,247.376\nx y,339,-56.0\n",
+    "rows": 18,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 18,
+        "empty": 3,
+        "distinct": 5,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "12abc", "count": 4 },
+            { "value": "\u00e9", "count": 4 },
+            { "value": "blue", "count": 3 },
+            { "value": "green", "count": 2 },
+            { "value": "x y", "count": 2 }
+          ]
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 18,
+        "empty": 1,
+        "distinct": 17,
+        "kind": "number",
+        "numeric": {
+          "count": 17,
+          "sum": "3541",
+          "mean": "208.294117647",
+          "median": "212",
+          "q1": "132",
+          "q3": "253",
+          "min": "0",
+          "max": "500",
+          "stdevPop": "142.53617279",
+          "stdevSample": "146.922923971"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 18,
+        "empty": 0,
+        "distinct": 18,
+        "kind": "number",
+        "numeric": {
+          "count": 18,
+          "sum": "6948.345",
+          "mean": "386.019166667",
+          "median": "429.6035",
+          "q1": "90.575",
+          "q3": "558.1985",
+          "min": "-56",
+          "max": "961.1",
+          "stdevPop": "305.430417852",
+          "stdevSample": "314.285307127"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n199.796,+7\n624.2,+7\n737.1,+7\n804.15,.5\n892.2,.5\n155.114,3.\n665.68,+7\n573.391,1e3\n551.006,\n997.52,-4e1\n331.34,2.5E-2\n202.058,3.\n682.2,.5\n415.557,1e3\n229.54,2.5E-2\n117.010,2.5E-2\n819.85,-4e1\n535.4,\n",
+    "rows": 18,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 18,
+        "empty": 0,
+        "distinct": 18,
+        "kind": "number",
+        "numeric": {
+          "count": 18,
+          "sum": "9533.112",
+          "mean": "529.617333333",
+          "median": "562.1985",
+          "q1": "254.99",
+          "q3": "723.375",
+          "min": "117.01",
+          "max": "997.52",
+          "stdevPop": "266.160315144",
+          "stdevSample": "273.876704809"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 18,
+        "empty": 2,
+        "distinct": 6,
+        "kind": "number",
+        "numeric": {
+          "count": 16,
+          "sum": "1955.575",
+          "mean": "122.2234375",
+          "median": "1.75",
+          "q1": "0.025",
+          "q3": "7",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "332.076577491",
+          "stdevSample": "342.967214476"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n",
+    "rows": 0,
+    "columns": [
+      { "name": "c0", "rows": 0, "empty": 0, "kind": "empty", "distinct": 0 },
+      { "name": "c1", "rows": 0, "empty": 0, "kind": "empty", "distinct": 0 },
+      { "name": "c2", "rows": 0, "empty": 0, "kind": "empty", "distinct": 0 }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n459.716,374.8,266\n372.098,-62.50,276\n345.0,658.98,497\n902.09,311.6,394\n659.94,946.7,455\n-91.36,557.70,445\n280.5,-55.9,61\n129.349,,339\n-73.62,368.581,337\n459.7,674.657,336\n",
+    "rows": 10,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 10,
+        "empty": 0,
+        "distinct": 10,
+        "kind": "number",
+        "numeric": {
+          "count": 10,
+          "sum": "3443.413",
+          "mean": "344.3413",
+          "median": "358.549",
+          "q1": "167.13675",
+          "q3": "459.712",
+          "min": "-91.36",
+          "max": "902.09",
+          "stdevPop": "292.044627224",
+          "stdevSample": "307.842066814"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 10,
+        "empty": 1,
+        "distinct": 9,
+        "kind": "number",
+        "numeric": {
+          "count": 9,
+          "sum": "3774.618",
+          "mean": "419.402",
+          "median": "374.8",
+          "q1": "311.6",
+          "q3": "658.98",
+          "min": "-62.5",
+          "max": "946.7",
+          "stdevPop": "315.18198679",
+          "stdevSample": "334.300980251"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 10,
+        "empty": 0,
+        "distinct": 10,
+        "kind": "number",
+        "numeric": {
+          "count": 10,
+          "sum": "3406",
+          "mean": "340.6",
+          "median": "338",
+          "q1": "291",
+          "q3": "432.25",
+          "min": "61",
+          "max": "497",
+          "stdevPop": "118.004406697",
+          "stdevSample": "124.387566367"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n,.5,,301\n353.3,+7,\u00e9,233\n917.81,-4e1,red,291\n122.1,2.5E-2,blue,464\n,3.,N/A,437\n664.694,-4e1,green,\n81.294,.5,x y,64\n201.0,3.,12abc,178\n835.539,+7,,67\n559.777,,red,109\n92.815,+7,,414\n609.6,.5,N/A,\n312.964,1e3,red,13\n155.1,3.,x y,176\n366.55,-4e1,red,12\n175.9,+7,,371\n993.90,1e3,12abc,430\n142.019,3.,,202\n-27.94,2.5E-2,12abc,\n928.56,.5,\u00e9,304\n146.386,1e3,12abc,26\n-47.930,1e3,,230\n322.688,,\u00e9,418\n",
+    "rows": 23,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 23,
+        "empty": 2,
+        "distinct": 21,
+        "kind": "number",
+        "numeric": {
+          "count": 21,
+          "sum": "7906.126",
+          "mean": "376.482190476",
+          "median": "312.964",
+          "q1": "142.019",
+          "q3": "609.6",
+          "min": "-47.93",
+          "max": "993.9",
+          "stdevPop": "321.624299202",
+          "stdevSample": "329.566835906"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 23,
+        "empty": 2,
+        "distinct": 6,
+        "kind": "number",
+        "numeric": {
+          "count": 21,
+          "sum": "3922.05",
+          "mean": "186.764285714",
+          "median": "3",
+          "q1": "0.5",
+          "q3": "7",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "394.759368203",
+          "stdevSample": "404.507981038"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 23,
+        "empty": 6,
+        "distinct": 7,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "12abc", "count": 4 },
+            { "value": "red", "count": 4 },
+            { "value": "\u00e9", "count": 3 },
+            { "value": "N/A", "count": 2 },
+            { "value": "x y", "count": 2 }
+          ]
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 23,
+        "empty": 3,
+        "distinct": 20,
+        "kind": "number",
+        "numeric": {
+          "count": 20,
+          "sum": "4740",
+          "mean": "237",
+          "median": "231.5",
+          "q1": "98.5",
+          "q3": "381.75",
+          "min": "12",
+          "max": "464",
+          "stdevPop": "150.225164337",
+          "stdevSample": "154.127766548"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n",
+    "rows": 0,
+    "columns": [
+      { "name": "c0", "rows": 0, "empty": 0, "kind": "empty", "distinct": 0 },
+      { "name": "c1", "rows": 0, "empty": 0, "kind": "empty", "distinct": 0 },
+      { "name": "c2", "rows": 0, "empty": 0, "kind": "empty", "distinct": 0 },
+      { "name": "c3", "rows": 0, "empty": 0, "kind": "empty", "distinct": 0 }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n",
+    "rows": 0,
+    "columns": [
+      { "name": "c0", "rows": 0, "empty": 0, "kind": "empty", "distinct": 0 },
+      { "name": "c1", "rows": 0, "empty": 0, "kind": "empty", "distinct": 0 },
+      { "name": "c2", "rows": 0, "empty": 0, "kind": "empty", "distinct": 0 }
+    ]
+  },
+  {
+    "csv": "c0,c1\ngreen,287\ngreen,296\nblue,442\ngreen,358\nblue,235\nblue,158\n,280\n,455\n\u00e9,205\nN/A,457\nblue,491\nblue,\n\u00e9,312\n\u00e9,168\n,371\nx y,240\nred,\ngreen,194\nblue,239\nblue,\nN/A,174\n",
+    "rows": 21,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 21,
+        "empty": 3,
+        "distinct": 6,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "blue", "count": 7 },
+            { "value": "green", "count": 4 },
+            { "value": "\u00e9", "count": 3 },
+            { "value": "N/A", "count": 2 },
+            { "value": "red", "count": 1 }
+          ]
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 21,
+        "empty": 3,
+        "distinct": 18,
+        "kind": "number",
+        "numeric": {
+          "count": 18,
+          "sum": "5362",
+          "mean": "297.888888889",
+          "median": "283.5",
+          "q1": "212.5",
+          "q3": "367.75",
+          "min": "158",
+          "max": "491",
+          "stdevPop": "105.315340704",
+          "stdevSample": "108.368591547"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n12abc,+7,green,-28\n,+7,N/A,474\nx y,1e3,,254\nx y,1e3,green,24\nblue,+7,,189\nN/A,-4e1,blue,227\n\u00e9,.5,red,396\ngreen,3.,12abc,422\n\u00e9,+7,N/A,159\nblue,3.,green,73\n\u00e9,3.,,126\n,1e3,x y,178\n12abc,.5,,418\nx y,2.5E-2,blue,\nred,,,236\n",
+    "rows": 15,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 15,
+        "empty": 2,
+        "distinct": 7,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "x y", "count": 3 },
+            { "value": "\u00e9", "count": 3 },
+            { "value": "12abc", "count": 2 },
+            { "value": "blue", "count": 2 },
+            { "value": "N/A", "count": 1 }
+          ]
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 15,
+        "empty": 1,
+        "distinct": 6,
+        "kind": "number",
+        "numeric": {
+          "count": 14,
+          "sum": "2998.025",
+          "mean": "214.144642857",
+          "median": "5",
+          "q1": "1.125",
+          "q3": "7",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "410.558200827",
+          "stdevSample": "426.056380137"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 15,
+        "empty": 5,
+        "distinct": 6,
+        "kind": "text",
+        "text": {
+          "shortest": 3,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "green", "count": 3 },
+            { "value": "N/A", "count": 2 },
+            { "value": "blue", "count": 2 },
+            { "value": "12abc", "count": 1 },
+            { "value": "red", "count": 1 }
+          ]
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 15,
+        "empty": 1,
+        "distinct": 14,
+        "kind": "number",
+        "numeric": {
+          "count": 14,
+          "sum": "3148",
+          "mean": "224.857142857",
+          "median": "208",
+          "q1": "134.25",
+          "q3": "360.5",
+          "min": "-28",
+          "max": "474",
+          "stdevPop": "149.6285196",
+          "stdevSample": "155.276853069"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n396.7,174\n137.81,30\n15.103,364\n533.185,147\n",
+    "rows": 4,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 4,
+        "empty": 0,
+        "distinct": 4,
+        "kind": "number",
+        "numeric": {
+          "count": 4,
+          "sum": "1082.798",
+          "mean": "270.6995",
+          "median": "267.255",
+          "q1": "107.13325",
+          "q3": "430.82125",
+          "min": "15.103",
+          "max": "533.185",
+          "stdevPop": "204.794991231",
+          "stdevSample": "236.476886632"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 4,
+        "empty": 0,
+        "distinct": 4,
+        "kind": "number",
+        "numeric": {
+          "count": 4,
+          "sum": "715",
+          "mean": "178.75",
+          "median": "160.5",
+          "q1": "117.75",
+          "q3": "221.5",
+          "min": "30",
+          "max": "364",
+          "stdevPop": "119.869460247",
+          "stdevSample": "138.413330283"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n181,338,-39.1\n32,412,658.792\n492,127,\n473,-5,\n,469,846.18\n-8,234,\n476,100,668.81\n216,17,371.9\n195,-33,812.21\n222,466,63.933\n290,70,216.85\n139,446,420.020\n,442,264.878\n474,,725.94\n229,459,-36.603\n-37,322,609.77\n453,362,215.71\n357,437,227.49\n-10,88,40.1\n454,141,227.4\n199,-48,695.23\n321,199,419.59\n",
+    "rows": 22,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 22,
+        "empty": 2,
+        "distinct": 20,
+        "kind": "number",
+        "numeric": {
+          "count": 20,
+          "sum": "5148",
+          "mean": "257.4",
+          "median": "225.5",
+          "q1": "170.5",
+          "q3": "453.25",
+          "min": "-37",
+          "max": "492",
+          "stdevPop": "172.989999711",
+          "stdevSample": "177.483994831"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 22,
+        "empty": 1,
+        "distinct": 21,
+        "kind": "number",
+        "numeric": {
+          "count": 21,
+          "sum": "5043",
+          "mean": "240.142857143",
+          "median": "234",
+          "q1": "88",
+          "q3": "437",
+          "min": "-48",
+          "max": "469",
+          "stdevPop": "182.240104758",
+          "stdevSample": "186.740538104"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 22,
+        "empty": 3,
+        "distinct": 19,
+        "kind": "number",
+        "numeric": {
+          "count": 19,
+          "sum": "7409.1",
+          "mean": "389.952631579",
+          "median": "371.9",
+          "q1": "216.28",
+          "q3": "663.801",
+          "min": "-39.1",
+          "max": "846.18",
+          "stdevPop": "282.516714626",
+          "stdevSample": "290.258331952"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0\n.5\n+7\n-4e1\n.5\n3.\n+7\n.5\n.5\n2.5E-2\n2.5E-2\n+7\n",
+    "rows": 11,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 11,
+        "empty": 0,
+        "distinct": 5,
+        "kind": "number",
+        "numeric": {
+          "count": 11,
+          "sum": "-13.95",
+          "mean": "-1.268181818",
+          "median": "0.5",
+          "q1": "0.2625",
+          "q3": "5",
+          "min": "-40",
+          "max": "7",
+          "stdevPop": "12.57454179",
+          "stdevSample": "13.188290692"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n1e3,240,43\n1e3,,37\n1e3,143,263\n2.5E-2,197,72\n1e3,,320\n.5,159,382\n1e3,198,\n",
+    "rows": 7,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 7,
+        "empty": 0,
+        "distinct": 3,
+        "kind": "number",
+        "numeric": {
+          "count": 7,
+          "sum": "5000.525",
+          "mean": "714.360714286",
+          "median": "1000",
+          "q1": "500.25",
+          "q3": "1000",
+          "min": "0.025",
+          "max": "1000",
+          "stdevPop": "451.635383882",
+          "stdevSample": "487.821968861"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 7,
+        "empty": 2,
+        "distinct": 5,
+        "kind": "number",
+        "numeric": {
+          "count": 5,
+          "sum": "937",
+          "mean": "187.4",
+          "median": "197",
+          "q1": "159",
+          "q3": "198",
+          "min": "143",
+          "max": "240",
+          "stdevPop": "33.909290762",
+          "stdevSample": "37.911739607"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 7,
+        "empty": 1,
+        "distinct": 6,
+        "kind": "number",
+        "numeric": {
+          "count": 6,
+          "sum": "1117",
+          "mean": "186.166666667",
+          "median": "167.5",
+          "q1": "50.25",
+          "q3": "305.75",
+          "min": "37",
+          "max": "382",
+          "stdevPop": "140.206296419",
+          "stdevSample": "153.588302506"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n314,328.3,,-43.49\n27,874.561,286.42,779.965\n105,169.106,704.072,262.99\n224,422.399,692.536,461.496\n95,,-29.64,924.0\n170,988.16,180.14,510.9\n195,388.02,631.0,374.0\n219,755.55,957.089,378.02\n449,,186.10,819.1\n,-49.3,428.7,917.922\n447,-15.4,535.65,62.59\n254,-31.8,568.641,-94.48\n95,510.35,418.25,380.81\n50,133.82,260.0,817.0\n",
+    "rows": 14,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 14,
+        "empty": 1,
+        "distinct": 12,
+        "kind": "number",
+        "numeric": {
+          "count": 13,
+          "sum": "2644",
+          "mean": "203.384615385",
+          "median": "195",
+          "q1": "95",
+          "q3": "254",
+          "min": "27",
+          "max": "449",
+          "stdevPop": "131.306768507",
+          "stdevSample": "136.66841775"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 14,
+        "empty": 2,
+        "distinct": 12,
+        "kind": "number",
+        "numeric": {
+          "count": 12,
+          "sum": "4473.766",
+          "mean": "372.813833333",
+          "median": "358.16",
+          "q1": "96.515",
+          "q3": "571.65",
+          "min": "-49.3",
+          "max": "988.16",
+          "stdevPop": "340.550173575",
+          "stdevSample": "355.693055707"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 14,
+        "empty": 1,
+        "distinct": 13,
+        "kind": "number",
+        "numeric": {
+          "count": 13,
+          "sum": "5818.958",
+          "mean": "447.612153846",
+          "median": "428.7",
+          "q1": "260",
+          "q3": "631",
+          "min": "-29.64",
+          "max": "957.089",
+          "stdevPop": "258.911383765",
+          "stdevSample": "269.483512229"
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 14,
+        "empty": 0,
+        "distinct": 14,
+        "kind": "number",
+        "numeric": {
+          "count": 14,
+          "sum": "6550.823",
+          "mean": "467.915928571",
+          "median": "421.153",
+          "q1": "290.7425",
+          "q3": "807.74125",
+          "min": "-94.48",
+          "max": "924",
+          "stdevPop": "334.190859238",
+          "stdevSample": "346.806244462"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n229,,750.05\n138,967.12,641.4\n",
+    "rows": 2,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 2,
+        "empty": 0,
+        "distinct": 2,
+        "kind": "number",
+        "numeric": {
+          "count": 2,
+          "sum": "367",
+          "mean": "183.5",
+          "median": "183.5",
+          "q1": "160.75",
+          "q3": "206.25",
+          "min": "138",
+          "max": "229",
+          "stdevPop": "45.5",
+          "stdevSample": "64.346717088"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 2,
+        "empty": 1,
+        "distinct": 1,
+        "kind": "number",
+        "numeric": {
+          "count": 1,
+          "sum": "967.12",
+          "mean": "967.12",
+          "median": "967.12",
+          "q1": "967.12",
+          "q3": "967.12",
+          "min": "967.12",
+          "max": "967.12",
+          "stdevPop": "0",
+          "stdevSample": null
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 2,
+        "empty": 0,
+        "distinct": 2,
+        "kind": "number",
+        "numeric": {
+          "count": 2,
+          "sum": "1391.45",
+          "mean": "695.725",
+          "median": "695.725",
+          "q1": "668.5625",
+          "q3": "722.8875",
+          "min": "641.4",
+          "max": "750.05",
+          "stdevPop": "54.325",
+          "stdevSample": "76.827151776"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0\n130\n\"\"\n426\n43\n175\n332\n131\n375\n164\n365\n102\n422\n264\n209\n493\n448\n251\n314\n",
+    "rows": 18,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 18,
+        "empty": 1,
+        "distinct": 17,
+        "kind": "number",
+        "numeric": {
+          "count": 17,
+          "sum": "4644",
+          "mean": "273.176470588",
+          "median": "264",
+          "q1": "164",
+          "q3": "375",
+          "min": "43",
+          "max": "493",
+          "stdevPop": "132.301898654",
+          "stdevSample": "136.373675655"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n478,red,402,.5\n-38,N/A,345,-4e1\n123,x y,199,2.5E-2\n495,green,426,-4e1\n455,\u00e9,12,3.\n489,,167,3.\n385,12abc,166,1e3\n-14,\u00e9,176,3.\n186,,418,-4e1\n155,,475,\n442,,105,2.5E-2\n170,,66,2.5E-2\n167,\u00e9,,-4e1\n",
+    "rows": 13,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 13,
+        "empty": 0,
+        "distinct": 13,
+        "kind": "number",
+        "numeric": {
+          "count": 13,
+          "sum": "3493",
+          "mean": "268.692307692",
+          "median": "186",
+          "q1": "155",
+          "q3": "455",
+          "min": "-38",
+          "max": "495",
+          "stdevPop": "187.469129609",
+          "stdevSample": "195.124056528"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 13,
+        "empty": 5,
+        "distinct": 6,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "\u00e9", "count": 3 },
+            { "value": "12abc", "count": 1 },
+            { "value": "N/A", "count": 1 },
+            { "value": "green", "count": 1 },
+            { "value": "red", "count": 1 }
+          ]
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 13,
+        "empty": 1,
+        "distinct": 12,
+        "kind": "number",
+        "numeric": {
+          "count": 12,
+          "sum": "2957",
+          "mean": "246.416666667",
+          "median": "187.5",
+          "q1": "150.75",
+          "q3": "406",
+          "min": "12",
+          "max": "475",
+          "stdevPop": "151.47797328",
+          "stdevSample": "158.213583105"
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 13,
+        "empty": 1,
+        "distinct": 5,
+        "kind": "number",
+        "numeric": {
+          "count": 12,
+          "sum": "849.575",
+          "mean": "70.797916667",
+          "median": "0.025",
+          "q1": "-40",
+          "q3": "3",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "280.814160348",
+          "stdevSample": "293.300824755"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n132,3.\n309,2.5E-2\n229,-4e1\n20,\n397,+7\n,1e3\n,+7\n425,+7\n445,3.\n-7,2.5E-2\n-8,\n490,+7\n",
+    "rows": 12,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 12,
+        "empty": 2,
+        "distinct": 10,
+        "kind": "number",
+        "numeric": {
+          "count": 10,
+          "sum": "2432",
+          "mean": "243.2",
+          "median": "269",
+          "q1": "48",
+          "q3": "418",
+          "min": "-8",
+          "max": "490",
+          "stdevPop": "187.284703059",
+          "stdevSample": "197.415410859"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 12,
+        "empty": 2,
+        "distinct": 5,
+        "kind": "number",
+        "numeric": {
+          "count": 10,
+          "sum": "994.05",
+          "mean": "99.405",
+          "median": "5",
+          "q1": "0.76875",
+          "q3": "7",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "300.499660732",
+          "stdevSample": "316.754454674"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n-4e1,67,763.297\n+7,-49,830.672\n1e3,290,195.484\n2.5E-2,,779.70\n1e3,390,393.0\n,170,850.7\n1e3,98,83.71\n-4e1,209,44.2\n2.5E-2,177,\n-4e1,451,862.225\n.5,246,\n+7,432,92.955\n2.5E-2,,794.781\n,-14,-95.04\n+7,275,284.45\n1e3,234,\n-4e1,334,147.6\n3.,451,427.291\n,49,812.58\n-4e1,216,241.7\n",
+    "rows": 20,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 20,
+        "empty": 3,
+        "distinct": 6,
+        "kind": "number",
+        "numeric": {
+          "count": 17,
+          "sum": "3824.575",
+          "mean": "224.975",
+          "median": "0.5",
+          "q1": "-40",
+          "q3": "7",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "430.302389657",
+          "stdevSample": "443.545550877"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 20,
+        "empty": 2,
+        "distinct": 17,
+        "kind": "number",
+        "numeric": {
+          "count": 18,
+          "sum": "4026",
+          "mean": "223.666666667",
+          "median": "225",
+          "q1": "116",
+          "q3": "323",
+          "min": "-49",
+          "max": "451",
+          "stdevPop": "149.304684752",
+          "stdevSample": "153.633253141"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 20,
+        "empty": 3,
+        "distinct": 17,
+        "kind": "number",
+        "numeric": {
+          "count": 17,
+          "sum": "7509.305",
+          "mean": "441.723823529",
+          "median": "393",
+          "q1": "147.6",
+          "q3": "794.781",
+          "min": "-95.04",
+          "max": "862.225",
+          "stdevPop": "333.043741456",
+          "stdevSample": "343.293630994"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n490,415.399,1e3\n,849.054,1e3\n127,572.32,3.\n85,228.25,3.\n237,,.5\n-43,,+7\n",
+    "rows": 6,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 6,
+        "empty": 1,
+        "distinct": 5,
+        "kind": "number",
+        "numeric": {
+          "count": 5,
+          "sum": "896",
+          "mean": "179.2",
+          "median": "127",
+          "q1": "85",
+          "q3": "237",
+          "min": "-43",
+          "max": "490",
+          "stdevPop": "179.392753477",
+          "stdevSample": "200.567195723"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 6,
+        "empty": 2,
+        "distinct": 4,
+        "kind": "number",
+        "numeric": {
+          "count": 4,
+          "sum": "2065.023",
+          "mean": "516.25575",
+          "median": "493.8595",
+          "q1": "368.61175",
+          "q3": "641.5035",
+          "min": "228.25",
+          "max": "849.054",
+          "stdevPop": "227.495753468",
+          "stdevSample": "262.689469009"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 6,
+        "empty": 0,
+        "distinct": 4,
+        "kind": "number",
+        "numeric": {
+          "count": 6,
+          "sum": "2013.5",
+          "mean": "335.583333333",
+          "median": "5",
+          "q1": "3",
+          "q3": "751.75",
+          "min": "0.5",
+          "max": "1000",
+          "stdevPop": "469.817377345",
+          "stdevSample": "514.65915096"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\nx y,86,265,3.\n,25,429,+7\n,84,26,1e3\n\u00e9,454,57,\n",
+    "rows": 4,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 4,
+        "empty": 2,
+        "distinct": 2,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 3,
+          "mostCommon": [
+            { "value": "x y", "count": 1 },
+            { "value": "\u00e9", "count": 1 }
+          ]
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 4,
+        "empty": 0,
+        "distinct": 4,
+        "kind": "number",
+        "numeric": {
+          "count": 4,
+          "sum": "649",
+          "mean": "162.25",
+          "median": "85",
+          "q1": "69.25",
+          "q3": "178",
+          "min": "25",
+          "max": "454",
+          "stdevPop": "170.215121244",
+          "stdevSample": "196.54749214"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 4,
+        "empty": 0,
+        "distinct": 4,
+        "kind": "number",
+        "numeric": {
+          "count": 4,
+          "sum": "777",
+          "mean": "194.25",
+          "median": "161",
+          "q1": "49.25",
+          "q3": "306",
+          "min": "26",
+          "max": "429",
+          "stdevPop": "163.751908386",
+          "stdevSample": "189.084416774"
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 4,
+        "empty": 1,
+        "distinct": 3,
+        "kind": "number",
+        "numeric": {
+          "count": 3,
+          "sum": "1010",
+          "mean": "336.666666667",
+          "median": "7",
+          "q1": "5",
+          "q3": "503.5",
+          "min": "3",
+          "max": "1000",
+          "stdevPop": "469.050340819",
+          "stdevSample": "574.466999342"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n,\nred,403\n12abc,\nblue,\n,283\nN/A,392\ngreen,393\n12abc,\ngreen,387\n\u00e9,416\nN/A,\nred,485\nx y,73\nx y,32\n\u00e9,316\n,334\n\u00e9,250\n12abc,108\nblue,452\n,\nx y,\nx y,54\nx y,6\n",
+    "rows": 23,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 23,
+        "empty": 4,
+        "distinct": 7,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "x y", "count": 5 },
+            { "value": "12abc", "count": 3 },
+            { "value": "\u00e9", "count": 3 },
+            { "value": "N/A", "count": 2 },
+            { "value": "blue", "count": 2 }
+          ]
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 23,
+        "empty": 7,
+        "distinct": 16,
+        "kind": "number",
+        "numeric": {
+          "count": 16,
+          "sum": "4384",
+          "mean": "274",
+          "median": "325",
+          "q1": "99.25",
+          "q3": "395.5",
+          "min": "6",
+          "max": "485",
+          "stdevPop": "159.418866512",
+          "stdevSample": "164.647097353"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n3.,,481.652,836.2\n",
+    "rows": 1,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 1,
+        "empty": 0,
+        "distinct": 1,
+        "kind": "number",
+        "numeric": {
+          "count": 1,
+          "sum": "3",
+          "mean": "3",
+          "median": "3",
+          "q1": "3",
+          "q3": "3",
+          "min": "3",
+          "max": "3",
+          "stdevPop": "0",
+          "stdevSample": null
+        }
+      },
+      { "name": "c1", "rows": 1, "empty": 1, "kind": "empty", "distinct": 0 },
+      {
+        "name": "c2",
+        "rows": 1,
+        "empty": 0,
+        "distinct": 1,
+        "kind": "number",
+        "numeric": {
+          "count": 1,
+          "sum": "481.652",
+          "mean": "481.652",
+          "median": "481.652",
+          "q1": "481.652",
+          "q3": "481.652",
+          "min": "481.652",
+          "max": "481.652",
+          "stdevPop": "0",
+          "stdevSample": null
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 1,
+        "empty": 0,
+        "distinct": 1,
+        "kind": "number",
+        "numeric": {
+          "count": 1,
+          "sum": "836.2",
+          "mean": "836.2",
+          "median": "836.2",
+          "q1": "836.2",
+          "q3": "836.2",
+          "min": "836.2",
+          "max": "836.2",
+          "stdevPop": "0",
+          "stdevSample": null
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n193.027,\u00e9\n-30.15,\n447.62,\n214.04,blue\n876.38,\n929.7,blue\n788.25,\u00e9\n341.55,12abc\n639.36,\u00e9\n,blue\n467.289,\n538.1,\n117.0,N/A\n589.8,red\n147.60,12abc\n307.116,red\n-18.213,\n126.5,\n317.45,red\n",
+    "rows": 19,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 19,
+        "empty": 1,
+        "distinct": 18,
+        "kind": "number",
+        "numeric": {
+          "count": 18,
+          "sum": "6992.419",
+          "mean": "388.467722222",
+          "median": "329.5",
+          "q1": "158.95675",
+          "q3": "576.875",
+          "min": "-30.15",
+          "max": "929.7",
+          "stdevPop": "283.808810971",
+          "stdevSample": "292.036857195"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 19,
+        "empty": 7,
+        "distinct": 5,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "blue", "count": 3 },
+            { "value": "red", "count": 3 },
+            { "value": "\u00e9", "count": 3 },
+            { "value": "12abc", "count": 2 },
+            { "value": "N/A", "count": 1 }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0\n-12\n291\n21\n279\n356\n",
+    "rows": 5,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 5,
+        "empty": 0,
+        "distinct": 5,
+        "kind": "number",
+        "numeric": {
+          "count": 5,
+          "sum": "935",
+          "mean": "187",
+          "median": "279",
+          "q1": "21",
+          "q3": "291",
+          "min": "-12",
+          "max": "356",
+          "stdevPop": "151.656190114",
+          "stdevSample": "169.556775152"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n-17,123,N/A,266\n344,408,N/A,161\n402,303,,373\n27,96,red,\n29,53,,32\n197,97,,442\n250,-45,,258\n",
+    "rows": 7,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 7,
+        "empty": 0,
+        "distinct": 7,
+        "kind": "number",
+        "numeric": {
+          "count": 7,
+          "sum": "1232",
+          "mean": "176",
+          "median": "197",
+          "q1": "28",
+          "q3": "297",
+          "min": "-17",
+          "max": "402",
+          "stdevPop": "154.122400337",
+          "stdevSample": "166.471218734"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 7,
+        "empty": 0,
+        "distinct": 7,
+        "kind": "number",
+        "numeric": {
+          "count": 7,
+          "sum": "1035",
+          "mean": "147.857142857",
+          "median": "97",
+          "q1": "74.5",
+          "q3": "213",
+          "min": "-45",
+          "max": "408",
+          "stdevPop": "143.342176598",
+          "stdevSample": "154.827246279"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 7,
+        "empty": 4,
+        "distinct": 2,
+        "kind": "text",
+        "text": {
+          "shortest": 3,
+          "longest": 3,
+          "mostCommon": [
+            { "value": "N/A", "count": 2 },
+            { "value": "red", "count": 1 }
+          ]
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 7,
+        "empty": 1,
+        "distinct": 6,
+        "kind": "number",
+        "numeric": {
+          "count": 6,
+          "sum": "1532",
+          "mean": "255.333333333",
+          "median": "262",
+          "q1": "185.25",
+          "q3": "346.25",
+          "min": "32",
+          "max": "442",
+          "stdevPop": "133.907513688",
+          "stdevSample": "146.688331733"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n471,315\n-7,82\n259,462\n281,111\n287,59\n349,410\n335,178\n,124\n238,73\n-3,204\n257,108\n383,35\n65,415\n172,248\n73,391\n,\n-3,65\n247,455\n361,208\n252,347\n461,465\n256,-38\n",
+    "rows": 22,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 22,
+        "empty": 2,
+        "distinct": 19,
+        "kind": "number",
+        "numeric": {
+          "count": 20,
+          "sum": "4734",
+          "mean": "236.7",
+          "median": "256.5",
+          "q1": "147.25",
+          "q3": "338.5",
+          "min": "-7",
+          "max": "471",
+          "stdevPop": "142.340823378",
+          "stdevSample": "146.038603404"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 22,
+        "empty": 1,
+        "distinct": 21,
+        "kind": "number",
+        "numeric": {
+          "count": 21,
+          "sum": "4717",
+          "mean": "224.619047619",
+          "median": "204",
+          "q1": "82",
+          "q3": "391",
+          "min": "-38",
+          "max": "465",
+          "stdevPop": "158.844481053",
+          "stdevSample": "162.767157679"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\ngreen,449\nblue,255\ngreen,190\n\u00e9,22\n\u00e9,-22\n,487\nblue,101\nblue,327\nN/A,215\n12abc,483\nblue,\n",
+    "rows": 11,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 11,
+        "empty": 1,
+        "distinct": 5,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "blue", "count": 4 },
+            { "value": "green", "count": 2 },
+            { "value": "\u00e9", "count": 2 },
+            { "value": "12abc", "count": 1 },
+            { "value": "N/A", "count": 1 }
+          ]
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 11,
+        "empty": 1,
+        "distinct": 10,
+        "kind": "number",
+        "numeric": {
+          "count": 10,
+          "sum": "2507",
+          "mean": "250.7",
+          "median": "235",
+          "q1": "123.25",
+          "q3": "418.5",
+          "min": "-22",
+          "max": "487",
+          "stdevPop": "175.784555636",
+          "stdevSample": "185.293191096"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n162.72,\n348.29,\u00e9\n507.93,12abc\n",
+    "rows": 3,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 3,
+        "empty": 0,
+        "distinct": 3,
+        "kind": "number",
+        "numeric": {
+          "count": 3,
+          "sum": "1018.94",
+          "mean": "339.646666667",
+          "median": "348.29",
+          "q1": "255.505",
+          "q3": "428.11",
+          "min": "162.72",
+          "max": "507.93",
+          "stdevPop": "141.063854178",
+          "stdevSample": "172.767231943"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 3,
+        "empty": 1,
+        "distinct": 2,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "12abc", "count": 1 },
+            { "value": "\u00e9", "count": 1 }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0\n\"\"\nblue\n\"\"\nN/A\nx y\n\"\"\n\"\"\n\"\"\n\"\"\nN/A\nN/A\n",
+    "rows": 11,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 11,
+        "empty": 6,
+        "distinct": 3,
+        "kind": "text",
+        "text": {
+          "shortest": 3,
+          "longest": 4,
+          "mostCommon": [
+            { "value": "N/A", "count": 3 },
+            { "value": "blue", "count": 1 },
+            { "value": "x y", "count": 1 }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n480,3.,168\n450,3.,345\n396,,108\n309,1e3,312\n20,2.5E-2,480\n235,1e3,359\n396,2.5E-2,\n,1e3,266\n358,.5,386\n417,+7,330\n271,1e3,443\n424,+7,495\n327,.5,110\n-31,.5,97\n282,1e3,371\n485,2.5E-2,134\n119,.5,19\n",
+    "rows": 17,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 17,
+        "empty": 1,
+        "distinct": 15,
+        "kind": "number",
+        "numeric": {
+          "count": 16,
+          "sum": "4938",
+          "mean": "308.625",
+          "median": "342.5",
+          "q1": "262",
+          "q3": "418.75",
+          "min": "-31",
+          "max": "485",
+          "stdevPop": "151.186505268",
+          "stdevSample": "156.144751219"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 17,
+        "empty": 1,
+        "distinct": 5,
+        "kind": "number",
+        "numeric": {
+          "count": 16,
+          "sum": "5022.075",
+          "mean": "313.8796875",
+          "median": "3",
+          "q1": "0.5",
+          "q3": "1000",
+          "min": "0.025",
+          "max": "1000",
+          "stdevPop": "462.587131676",
+          "stdevSample": "477.75793524"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 17,
+        "empty": 1,
+        "distinct": 16,
+        "kind": "number",
+        "numeric": {
+          "count": 16,
+          "sum": "4423",
+          "mean": "276.4375",
+          "median": "321",
+          "q1": "128",
+          "q3": "374.75",
+          "min": "19",
+          "max": "495",
+          "stdevPop": "145.826938848",
+          "stdevSample": "150.609414823"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n484.166,red,+7,.5\n458.7,blue,1e3,3.\n825.77,N/A,.5,1e3\n303.20,\u00e9,-4e1,3.\n-56.143,blue,.5,2.5E-2\n259.606,x y,1e3,.5\n726.133,\u00e9,.5,\n,red,2.5E-2,+7\n461.4,,2.5E-2,1e3\n316.4,N/A,-4e1,+7\n243.47,red,1e3,1e3\n-26.670,N/A,,+7\n924.58,,3.,.5\n,blue,+7,1e3\n265.67,blue,,1e3\n502.46,,-4e1,2.5E-2\n",
+    "rows": 16,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 16,
+        "empty": 2,
+        "distinct": 14,
+        "kind": "number",
+        "numeric": {
+          "count": 14,
+          "sum": "5688.742",
+          "mean": "406.338714286",
+          "median": "387.55",
+          "q1": "261.122",
+          "q3": "497.8865",
+          "min": "-56.143",
+          "max": "924.58",
+          "stdevPop": "274.61553649",
+          "stdevSample": "284.982010275"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 16,
+        "empty": 3,
+        "distinct": 5,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 4,
+          "mostCommon": [
+            { "value": "blue", "count": 4 },
+            { "value": "N/A", "count": 3 },
+            { "value": "red", "count": 3 },
+            { "value": "\u00e9", "count": 2 },
+            { "value": "x y", "count": 1 }
+          ]
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 16,
+        "empty": 2,
+        "distinct": 6,
+        "kind": "number",
+        "numeric": {
+          "count": 14,
+          "sum": "2898.55",
+          "mean": "207.039285714",
+          "median": "0.5",
+          "q1": "0.025",
+          "q3": "7",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "414.45265365",
+          "stdevSample": "430.097844829"
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 16,
+        "empty": 1,
+        "distinct": 5,
+        "kind": "number",
+        "numeric": {
+          "count": 15,
+          "sum": "5028.55",
+          "mean": "335.236666667",
+          "median": "7",
+          "q1": "0.5",
+          "q3": "1000",
+          "min": "0.025",
+          "max": "1000",
+          "stdevPop": "470.06463464",
+          "stdevSample": "486.563122544"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n2.5E-2,258,829.36,2.5E-2\n+7,,31.97,2.5E-2\n1e3,213,841.954,-4e1\n,274,361.114,.5\n-4e1,472,197.55,-4e1\n.5,95,436.23,.5\n1e3,278,641.67,-4e1\n.5,120,-11.5,-4e1\n,204,-31.273,3.\n.5,,413.30,2.5E-2\n2.5E-2,354,774.864,3.\n1e3,114,747.10,.5\n3.,301,124.833,.5\n2.5E-2,335,742.5,+7\n+7,63,970.17,2.5E-2\n+7,,446.5,+7\n+7,247,908.1,-4e1\n1e3,111,13.63,2.5E-2\n1e3,359,659.88,\n",
+    "rows": 19,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 19,
+        "empty": 2,
+        "distinct": 6,
+        "kind": "number",
+        "numeric": {
+          "count": 17,
+          "sum": "4992.575",
+          "mean": "293.680882353",
+          "median": "7",
+          "q1": "0.5",
+          "q3": "1000",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "456.04320749",
+          "stdevSample": "470.078578582"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 19,
+        "empty": 3,
+        "distinct": 16,
+        "kind": "number",
+        "numeric": {
+          "count": 16,
+          "sum": "3798",
+          "mean": "237.375",
+          "median": "252.5",
+          "q1": "118.5",
+          "q3": "309.5",
+          "min": "63",
+          "max": "472",
+          "stdevPop": "111.210877953",
+          "stdevSample": "114.858100861"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 19,
+        "empty": 0,
+        "distinct": 19,
+        "kind": "number",
+        "numeric": {
+          "count": 19,
+          "sum": "9097.952",
+          "mean": "478.839578947",
+          "median": "446.5",
+          "q1": "161.1915",
+          "q3": "760.982",
+          "min": "-31.273",
+          "max": "970.17",
+          "stdevPop": "333.325179151",
+          "stdevSample": "342.459066983"
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 19,
+        "empty": 1,
+        "distinct": 5,
+        "kind": "number",
+        "numeric": {
+          "count": 18,
+          "sum": "-177.875",
+          "mean": "-9.881944444",
+          "median": "0.025",
+          "q1": "-29.99375",
+          "q3": "0.5",
+          "min": "-40",
+          "max": "7",
+          "stdevPop": "18.796057886",
+          "stdevSample": "19.340984002"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n.5,.5,369\n+7,2.5E-2,447\n-4e1,2.5E-2,283\n1e3,.5,9\n3.,,\n2.5E-2,3.,396\n1e3,2.5E-2,345\n-4e1,.5,447\n3.,3.,-12\n+7,2.5E-2,359\n+7,.5,70\n-4e1,-4e1,68\n+7,1e3,243\n+7,2.5E-2,241\n1e3,-4e1,156\n-4e1,.5,196\n-4e1,-4e1,491\n1e3,-4e1,120\n3.,1e3,9\n-4e1,2.5E-2,139\n1e3,2.5E-2,169\n+7,.5,189\n2.5E-2,-4e1,166\n",
+    "rows": 23,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 23,
+        "empty": 0,
+        "distinct": 6,
+        "kind": "number",
+        "numeric": {
+          "count": 23,
+          "sum": "4811.55",
+          "mean": "209.197826087",
+          "median": "3",
+          "q1": "-19.9875",
+          "q3": "7",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "417.203706429",
+          "stdevSample": "426.580241367"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 23,
+        "empty": 1,
+        "distinct": 5,
+        "kind": "number",
+        "numeric": {
+          "count": 22,
+          "sum": "1809.175",
+          "mean": "82.235227273",
+          "median": "0.025",
+          "q1": "0.025",
+          "q3": "0.5",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "290.707724752",
+          "stdevSample": "297.548842495"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 23,
+        "empty": 1,
+        "distinct": 20,
+        "kind": "number",
+        "numeric": {
+          "count": 22,
+          "sum": "4900",
+          "mean": "222.727272727",
+          "median": "192.5",
+          "q1": "124.75",
+          "q3": "355.5",
+          "min": "-12",
+          "max": "491",
+          "stdevPop": "148.565621197",
+          "stdevSample": "152.061761205"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0\n396\n369\n469\n113\n11\n219\n196\n-46\n102\n\"\"\n\"\"\n-37\n169\n219\n322\n410\n430\n492\n458\n214\n66\n4\n",
+    "rows": 22,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 22,
+        "empty": 2,
+        "distinct": 19,
+        "kind": "number",
+        "numeric": {
+          "count": 20,
+          "sum": "4576",
+          "mean": "228.8",
+          "median": "216.5",
+          "q1": "93",
+          "q3": "399.5",
+          "min": "-46",
+          "max": "492",
+          "stdevPop": "175.257981273",
+          "stdevSample": "179.810894817"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n371,271\n281,-18\n427,394\n211,369\n391,3\n-13,65\n467,469\n493,277\n-34,494\n474,92\n326,485\n54,454\n427,-6\n424,260\n346,381\n-33,114\n,\n-46,268\n277,75\n474,\n28,352\n,16\n204,258\n310,21\n143,58\n",
+    "rows": 25,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 25,
+        "empty": 2,
+        "distinct": 21,
+        "kind": "number",
+        "numeric": {
+          "count": 23,
+          "sum": "6002",
+          "mean": "260.956521739",
+          "median": "310",
+          "q1": "98.5",
+          "q3": "425.5",
+          "min": "-46",
+          "max": "493",
+          "stdevPop": "183.182370108",
+          "stdevSample": "187.299341906"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 25,
+        "empty": 2,
+        "distinct": 23,
+        "kind": "number",
+        "numeric": {
+          "count": 23,
+          "sum": "5152",
+          "mean": "224",
+          "median": "260",
+          "q1": "61.5",
+          "q3": "375",
+          "min": "-18",
+          "max": "494",
+          "stdevPop": "174.909914701",
+          "stdevSample": "178.840965411"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n988.9,208\n-72.5,434\n575.5,11\n792.285,245\n921.65,215\n665.8,329\n538.3,471\n-19.0,84\n432.38,\n731.704,250\n169.036,123\n433.981,\n883.88,479\n479.0,321\n-40.62,224\n,351\n260.343,253\n445.113,494\n979.46,-30\n996.332,165\n,345\n74.398,376\n230.21,274\n385.405,392\n-65.01,19\n",
+    "rows": 25,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 25,
+        "empty": 2,
+        "distinct": 23,
+        "kind": "number",
+        "numeric": {
+          "count": 23,
+          "sum": "10786.547",
+          "mean": "468.980304348",
+          "median": "445.113",
+          "q1": "199.623",
+          "q3": "761.9945",
+          "min": "-72.5",
+          "max": "996.332",
+          "stdevPop": "351.832626966",
+          "stdevSample": "359.739965439"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 25,
+        "empty": 2,
+        "distinct": 23,
+        "kind": "number",
+        "numeric": {
+          "count": 23,
+          "sum": "6033",
+          "mean": "262.304347826",
+          "median": "253",
+          "q1": "186.5",
+          "q3": "363.5",
+          "min": "-30",
+          "max": "494",
+          "stdevPop": "147.708124289",
+          "stdevSample": "151.027822477"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n-78.761,,315\n906.5,152.9,76\n225.74,165.978,371\n406.835,795.060,309\n926.7,,\n69.926,,35\n288.61,300.784,394\n294.1,812.8,315\n",
+    "rows": 8,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 8,
+        "empty": 0,
+        "distinct": 8,
+        "kind": "number",
+        "numeric": {
+          "count": 8,
+          "sum": "3039.65",
+          "mean": "379.95625",
+          "median": "291.355",
+          "q1": "186.7865",
+          "q3": "531.75125",
+          "min": "-78.761",
+          "max": "926.7",
+          "stdevPop": "339.657524613",
+          "stdevSample": "363.109167412"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 8,
+        "empty": 3,
+        "distinct": 5,
+        "kind": "number",
+        "numeric": {
+          "count": 5,
+          "sum": "2227.522",
+          "mean": "445.5044",
+          "median": "300.784",
+          "q1": "165.978",
+          "q3": "795.06",
+          "min": "152.9",
+          "max": "812.8",
+          "stdevPop": "297.251244789",
+          "stdevSample": "332.336994872"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 8,
+        "empty": 1,
+        "distinct": 6,
+        "kind": "number",
+        "numeric": {
+          "count": 7,
+          "sum": "1815",
+          "mean": "259.285714286",
+          "median": "315",
+          "q1": "192.5",
+          "q3": "343",
+          "min": "35",
+          "max": "394",
+          "stdevPop": "132.667914396",
+          "stdevSample": "143.297725367"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0\n-12\n78\n16\n109\n27\n404\n27\n210\n20\n137\n431\n365\n134\n417\n260\n486\n231\n226\n231\n-43\n27\n",
+    "rows": 21,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 21,
+        "empty": 0,
+        "distinct": 18,
+        "kind": "number",
+        "numeric": {
+          "count": 21,
+          "sum": "3781",
+          "mean": "180.047619048",
+          "median": "137",
+          "q1": "27",
+          "q3": "260",
+          "min": "-43",
+          "max": "486",
+          "stdevPop": "160.438528857",
+          "stdevSample": "164.400570617"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n+7,12abc,296\n-4e1,red,20\n+7,green,139\n1e3,,398\n.5,red,134\n",
+    "rows": 5,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 5,
+        "empty": 0,
+        "distinct": 4,
+        "kind": "number",
+        "numeric": {
+          "count": 5,
+          "sum": "974.5",
+          "mean": "194.9",
+          "median": "7",
+          "q1": "0.5",
+          "q3": "7",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "402.931309282",
+          "stdevSample": "450.490898909"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 5,
+        "empty": 1,
+        "distinct": 3,
+        "kind": "text",
+        "text": {
+          "shortest": 3,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "red", "count": 2 },
+            { "value": "12abc", "count": 1 },
+            { "value": "green", "count": 1 }
+          ]
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 5,
+        "empty": 0,
+        "distinct": 5,
+        "kind": "number",
+        "numeric": {
+          "count": 5,
+          "sum": "987",
+          "mean": "197.4",
+          "median": "139",
+          "q1": "134",
+          "q3": "296",
+          "min": "20",
+          "max": "398",
+          "stdevPop": "133.314065274",
+          "stdevSample": "149.049656155"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n2.5E-2,\u00e9\n2.5E-2,x y\n+7,x y\n3.,x y\n+7,12abc\n-4e1,12abc\n3.,red\n,x y\n,blue\n+7,\n.5,\n3.,\u00e9\n-4e1,N/A\n,x y\n",
+    "rows": 14,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 14,
+        "empty": 3,
+        "distinct": 5,
+        "kind": "number",
+        "numeric": {
+          "count": 11,
+          "sum": "-49.45",
+          "mean": "-4.495454545",
+          "median": "3",
+          "q1": "0.025",
+          "q3": "5",
+          "min": "-40",
+          "max": "7",
+          "stdevPop": "16.92752203",
+          "stdevSample": "17.753734882"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 14,
+        "empty": 2,
+        "distinct": 6,
+        "kind": "text",
+        "text": {
+          "shortest": 1,
+          "longest": 5,
+          "mostCommon": [
+            { "value": "x y", "count": 5 },
+            { "value": "12abc", "count": 2 },
+            { "value": "\u00e9", "count": 2 },
+            { "value": "N/A", "count": 1 },
+            { "value": "blue", "count": 1 }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n,143\n211,\n479,199\n295,499\n",
+    "rows": 4,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 4,
+        "empty": 1,
+        "distinct": 3,
+        "kind": "number",
+        "numeric": {
+          "count": 3,
+          "sum": "985",
+          "mean": "328.333333333",
+          "median": "295",
+          "q1": "253",
+          "q3": "387",
+          "min": "211",
+          "max": "479",
+          "stdevPop": "111.920606781",
+          "stdevSample": "137.074189158"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 4,
+        "empty": 1,
+        "distinct": 3,
+        "kind": "number",
+        "numeric": {
+          "count": 3,
+          "sum": "841",
+          "mean": "280.333333333",
+          "median": "199",
+          "q1": "171",
+          "q3": "349",
+          "min": "143",
+          "max": "499",
+          "stdevPop": "156.301702557",
+          "stdevSample": "191.429708596"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0\n119\n374\n61\n306\n233\n346\n219\n166\n425\n364\n153\n278\n\"\"\n140\n56\n50\n43\n464\n444\n",
+    "rows": 19,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 19,
+        "empty": 1,
+        "distinct": 18,
+        "kind": "number",
+        "numeric": {
+          "count": 18,
+          "sum": "4241",
+          "mean": "235.611111111",
+          "median": "226",
+          "q1": "124.25",
+          "q3": "359.5",
+          "min": "43",
+          "max": "464",
+          "stdevPop": "140.439840378",
+          "stdevSample": "144.511403535"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0\n480.560\n-76.7\n39.06\n881.6\n589.478\n816.717\n592.0\n\"\"\n\"\"\n746.8\n339.86\n296.6\n-80.74\n898.880\n240.56\n10.50\n330.0\n361.328\n774.48\n227.6\n964.3\n96.1\n",
+    "rows": 22,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 22,
+        "empty": 2,
+        "distinct": 20,
+        "kind": "number",
+        "numeric": {
+          "count": 20,
+          "sum": "8528.983",
+          "mean": "426.44915",
+          "median": "350.594",
+          "q1": "194.725",
+          "q3": "753.72",
+          "min": "-80.74",
+          "max": "964.3",
+          "stdevPop": "332.20635953",
+          "stdevSample": "340.836533303"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n.5,2.5E-2,369\n3.,1e3,8\n3.,2.5E-2,\n1e3,.5,210\n.5,,149\n1e3,+7,246\n1e3,+7,449\n3.,,16\n+7,+7,90\n3.,3.,141\n.5,1e3,392\n2.5E-2,3.,238\n2.5E-2,3.,36\n,2.5E-2,51\n2.5E-2,3.,39\n1e3,1e3,225\n",
+    "rows": 16,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 16,
+        "empty": 1,
+        "distinct": 5,
+        "kind": "number",
+        "numeric": {
+          "count": 15,
+          "sum": "4020.575",
+          "mean": "268.038333333",
+          "median": "3",
+          "q1": "0.5",
+          "q3": "503.5",
+          "min": "0.025",
+          "max": "1000",
+          "stdevPop": "441.393062159",
+          "stdevSample": "456.885225493"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 16,
+        "empty": 2,
+        "distinct": 5,
+        "kind": "number",
+        "numeric": {
+          "count": 14,
+          "sum": "3033.575",
+          "mean": "216.683928571",
+          "median": "3",
+          "q1": "1.125",
+          "q3": "7",
+          "min": "0.025",
+          "max": "1000",
+          "stdevPop": "409.080528508",
+          "stdevSample": "424.522927102"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 16,
+        "empty": 1,
+        "distinct": 15,
+        "kind": "number",
+        "numeric": {
+          "count": 15,
+          "sum": "2659",
+          "mean": "177.266666667",
+          "median": "149",
+          "q1": "45",
+          "q3": "242",
+          "min": "8",
+          "max": "449",
+          "stdevPop": "138.534937431",
+          "stdevSample": "143.39728363"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0\n.5\n\"\"\n1e3\n+7\n3.\n2.5E-2\n1e3\n3.\n-4e1\n\"\"\n1e3\n-4e1\n+7\n.5\n1e3\n2.5E-2\n-4e1\n+7\n2.5E-2\n.5\n-4e1\n1e3\n3.\n1e3\n2.5E-2\n",
+    "rows": 25,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 25,
+        "empty": 2,
+        "distinct": 6,
+        "kind": "number",
+        "numeric": {
+          "count": 23,
+          "sum": "5871.6",
+          "mean": "255.286956522",
+          "median": "3",
+          "q1": "0.025",
+          "q3": "503.5",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "442.700794953",
+          "stdevSample": "452.650369721"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n,62,\n457.5,166,632.670\n461.427,69,\n-76.742,323,861.16\n734.680,197,661.4\n110.0,55,960.78\n766.20,419,865.830\n114.396,415,319.769\n325.781,421,26.5\n993.6,180,163.347\n269.539,-2,798.74\n5.474,64,\n349.55,431,399.95\n949.1,77,316.76\n,487,289.00\n289.967,334,\n28.1,,158.888\n",
+    "rows": 17,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 17,
+        "empty": 2,
+        "distinct": 15,
+        "kind": "number",
+        "numeric": {
+          "count": 15,
+          "sum": "5778.572",
+          "mean": "385.238133333",
+          "median": "325.781",
+          "q1": "112.198",
+          "q3": "598.0535",
+          "min": "-76.742",
+          "max": "993.6",
+          "stdevPop": "329.432815431",
+          "stdevSample": "340.995360069"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 17,
+        "empty": 1,
+        "distinct": 16,
+        "kind": "number",
+        "numeric": {
+          "count": 16,
+          "sum": "3698",
+          "mean": "231.125",
+          "median": "188.5",
+          "q1": "67.75",
+          "q3": "416",
+          "min": "-2",
+          "max": "487",
+          "stdevPop": "163.853164068",
+          "stdevSample": "169.226820175"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 17,
+        "empty": 4,
+        "distinct": 13,
+        "kind": "number",
+        "numeric": {
+          "count": 13,
+          "sum": "6454.794",
+          "mean": "496.522615385",
+          "median": "399.95",
+          "q1": "289",
+          "q3": "798.74",
+          "min": "26.5",
+          "max": "960.78",
+          "stdevPop": "301.765576765",
+          "stdevSample": "314.087570481"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n494,908.9,-45,952.68\n,925.87,261,256.5\n439,576.825,273,\n",
+    "rows": 3,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 3,
+        "empty": 1,
+        "distinct": 2,
+        "kind": "number",
+        "numeric": {
+          "count": 2,
+          "sum": "933",
+          "mean": "466.5",
+          "median": "466.5",
+          "q1": "452.75",
+          "q3": "480.25",
+          "min": "439",
+          "max": "494",
+          "stdevPop": "27.5",
+          "stdevSample": "38.890872965"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 3,
+        "empty": 0,
+        "distinct": 3,
+        "kind": "number",
+        "numeric": {
+          "count": 3,
+          "sum": "2411.595",
+          "mean": "803.865",
+          "median": "908.9",
+          "q1": "742.8625",
+          "q3": "917.385",
+          "min": "576.825",
+          "max": "925.87",
+          "stdevPop": "160.690938191",
+          "stdevSample": "196.805402428"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 3,
+        "empty": 0,
+        "distinct": 3,
+        "kind": "number",
+        "numeric": {
+          "count": 3,
+          "sum": "489",
+          "mean": "163",
+          "median": "261",
+          "q1": "108",
+          "q3": "267",
+          "min": "-45",
+          "max": "273",
+          "stdevPop": "147.159777113",
+          "stdevSample": "180.233182294"
+        }
+      },
+      {
+        "name": "c3",
+        "rows": 3,
+        "empty": 1,
+        "distinct": 2,
+        "kind": "number",
+        "numeric": {
+          "count": 2,
+          "sum": "1209.18",
+          "mean": "604.59",
+          "median": "604.59",
+          "q1": "430.545",
+          "q3": "778.635",
+          "min": "256.5",
+          "max": "952.68",
+          "stdevPop": "348.09",
+          "stdevSample": "492.273598926"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0\n292.8\n",
+    "rows": 1,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 1,
+        "empty": 0,
+        "distinct": 1,
+        "kind": "number",
+        "numeric": {
+          "count": 1,
+          "sum": "292.8",
+          "mean": "292.8",
+          "median": "292.8",
+          "q1": "292.8",
+          "q3": "292.8",
+          "min": "292.8",
+          "max": "292.8",
+          "stdevPop": "0",
+          "stdevSample": null
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2,c3\n.5,112,\u00e9,green\n",
+    "rows": 1,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 1,
+        "empty": 0,
+        "distinct": 1,
+        "kind": "number",
+        "numeric": {
+          "count": 1,
+          "sum": "0.5",
+          "mean": "0.5",
+          "median": "0.5",
+          "q1": "0.5",
+          "q3": "0.5",
+          "min": "0.5",
+          "max": "0.5",
+          "stdevPop": "0",
+          "stdevSample": null
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 1,
+        "empty": 0,
+        "distinct": 1,
+        "kind": "number",
+        "numeric": {
+          "count": 1,
+          "sum": "112",
+          "mean": "112",
+          "median": "112",
+          "q1": "112",
+          "q3": "112",
+          "min": "112",
+          "max": "112",
+          "stdevPop": "0",
+          "stdevSample": null
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 1,
+        "empty": 0,
+        "distinct": 1,
+        "kind": "text",
+        "text": { "shortest": 1, "longest": 1, "mostCommon": [{ "value": "\u00e9", "count": 1 }] }
+      },
+      {
+        "name": "c3",
+        "rows": 1,
+        "empty": 0,
+        "distinct": 1,
+        "kind": "text",
+        "text": { "shortest": 5, "longest": 5, "mostCommon": [{ "value": "green", "count": 1 }] }
+      }
+    ]
+  },
+  {
+    "csv": "c0\n3.\n.5\n-4e1\n+7\n",
+    "rows": 4,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 4,
+        "empty": 0,
+        "distinct": 4,
+        "kind": "number",
+        "numeric": {
+          "count": 4,
+          "sum": "-29.5",
+          "mean": "-7.375",
+          "median": "1.75",
+          "q1": "-9.625",
+          "q3": "4",
+          "min": "-40",
+          "max": "7",
+          "stdevPop": "18.978194724",
+          "stdevSample": "21.914131666"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1,c2\n1e3,140,-98.656\n.5,,\n+7,124,221.6\n2.5E-2,-29,863.989\n.5,78,220.1\n3.,,405.2\n1e3,370,730.009\n.5,122,176.3\n.5,401,99.479\n2.5E-2,-5,-70.069\n1e3,397,59.01\n,486,342.145\n2.5E-2,319,\n",
+    "rows": 13,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 13,
+        "empty": 1,
+        "distinct": 5,
+        "kind": "number",
+        "numeric": {
+          "count": 12,
+          "sum": "3012.075",
+          "mean": "251.00625",
+          "median": "0.5",
+          "q1": "0.38125",
+          "q3": "255.25",
+          "min": "0.025",
+          "max": "1000",
+          "stdevPop": "432.43586725",
+          "stdevSample": "451.664532732"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 13,
+        "empty": 2,
+        "distinct": 11,
+        "kind": "number",
+        "numeric": {
+          "count": 11,
+          "sum": "2403",
+          "mean": "218.454545455",
+          "median": "140",
+          "q1": "100",
+          "q3": "383.5",
+          "min": "-29",
+          "max": "486",
+          "stdevPop": "171.922479167",
+          "stdevSample": "180.31381735"
+        }
+      },
+      {
+        "name": "c2",
+        "rows": 13,
+        "empty": 2,
+        "distinct": 11,
+        "kind": "number",
+        "numeric": {
+          "count": 11,
+          "sum": "2949.107",
+          "mean": "268.100636364",
+          "median": "220.1",
+          "q1": "79.2445",
+          "q3": "373.6725",
+          "min": "-98.656",
+          "max": "863.989",
+          "stdevPop": "290.24066698",
+          "stdevSample": "304.406979628"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n253,2.5E-2\n441,-4e1\n294,\n,3.\n162,.5\n,2.5E-2\n494,2.5E-2\n-18,\n168,1e3\n405,.5\n282,\n,.5\n-21,.5\n256,3.\n-28,3.\n161,-4e1\n194,2.5E-2\n,.5\n144,.5\n113,+7\n225,1e3\n45,+7\n,.5\n126,3.\n310,.5\n",
+    "rows": 25,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 25,
+        "empty": 5,
+        "distinct": 20,
+        "kind": "number",
+        "numeric": {
+          "count": 20,
+          "sum": "4006",
+          "mean": "200.3",
+          "median": "181",
+          "q1": "122.75",
+          "q3": "285",
+          "min": "-28",
+          "max": "494",
+          "stdevPop": "143.761990804",
+          "stdevSample": "147.496690418"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 25,
+        "empty": 3,
+        "distinct": 6,
+        "kind": "number",
+        "numeric": {
+          "count": 22,
+          "sum": "1950.1",
+          "mean": "88.640909091",
+          "median": "0.5",
+          "q1": "0.14375",
+          "q3": "3",
+          "min": "-40",
+          "max": "1000",
+          "stdevPop": "288.450197819",
+          "stdevSample": "295.238190013"
+        }
+      }
+    ]
+  },
+  {
+    "csv": "c0,c1\n219.3,449\n843.313,244\n551.2,284\n271.0,6\n845.9,485\n137.435,\n211.76,172\n750.806,\n-83.17,120\n168.0,289\n564.6,230\n868.902,338\n",
+    "rows": 12,
+    "columns": [
+      {
+        "name": "c0",
+        "rows": 12,
+        "empty": 0,
+        "distinct": 12,
+        "kind": "number",
+        "numeric": {
+          "count": 12,
+          "sum": "5349.046",
+          "mean": "445.753833333",
+          "median": "411.1",
+          "q1": "200.82",
+          "q3": "773.93275",
+          "min": "-83.17",
+          "max": "868.902",
+          "stdevPop": "316.763084149",
+          "stdevSample": "330.848251092"
+        }
+      },
+      {
+        "name": "c1",
+        "rows": 12,
+        "empty": 2,
+        "distinct": 10,
+        "kind": "number",
+        "numeric": {
+          "count": 10,
+          "sum": "2617",
+          "mean": "261.7",
+          "median": "264",
+          "q1": "186.5",
+          "q3": "325.75",
+          "min": "6",
+          "max": "485",
+          "stdevPop": "136.687270805",
+          "stdevSample": "144.081034298"
+        }
+      }
+    ]
+  }
+]

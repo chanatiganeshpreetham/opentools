@@ -156,9 +156,11 @@ export default function XlsxToCsv() {
       {result && <ResultPanel result={result} onReset={reset} />}
       <p className="text-sm text-slate-700">
         Values only: formulas are not recalculated, so you get the last value Excel saved. Numbers
-        keep the exact digits stored in the file; cell formats such as percent or currency are not
-        applied. Dates are written as YYYY-MM-DD (with the time when there is one). Hidden sheets
-        are included. Password-protected and old .xls files are not supported.
+        keep the exact text stored in the file (a spreadsheet stores numbers as doubles, so digits
+        beyond about 15 may already be gone in the file itself, and a stored negative zero appears
+        as -0); cell formats such as percent or currency are not applied. Dates are written as
+        YYYY-MM-DD (with the time when there is one). Hidden sheets are included. Password-protected
+        and old .xls files are not supported.
       </p>
     </div>
   )

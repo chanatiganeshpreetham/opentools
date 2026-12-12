@@ -99,3 +99,22 @@ maintainer legal decision.
   stdlib-only brute-force reference (`frontend/scripts/gen_cron_fixtures.py`).
 - Python `pypdf` (already a backend dev dependency) is used for the PDF text and PDF metadata cross-checks.
 - GNU `diff --minimal` (diffutils 3.12, run locally, not shipped) checks that the line diff is minimal.
+
+## Phase 6 additions (2026-12-12)
+- `marked` 18.4.1: MIT, no dependencies (Markdown parser).
+- `dompurify` 3.5.1: licence expression `MPL-2.0 OR Apache-2.0`; the project elects Apache-2.0 (owner decision). No runtime dependencies.
+  The Markdown preview sanitises with an allowlist (no SVG/MathML, forms, styles, event handlers, remote images, unsafe URL schemes).
+- Dev-only oracle: Python `markdown-it-py` 3.0.0 (MIT) was used locally to generate Markdown reference HTML; it is not in any requirements file.
+- Licence texts for runtime dependencies are generated into `DEPENDENCY_LICENSES/` (`npm run licence-texts`; CI runs `--check`). One package
+  (qrcode-generator) ships no licence file, so its text is kept in `THIRD_PARTY_NOTICES.md`.
+
+## Dev-only oracles used for batch C (2026-12-12; not shipped, not in requirements files)
+- Pillow 13.0.0 (MIT-CMU): rotate/flip pixel oracle and ICO writer reference.
+- jsonpath-rfc9535 2.2.0 (MIT): JSONPath reference. jsonpatch 1.48 and jsonpointer 3.12 (BSD-3-Clause): RFC 6902 reference.
+- markdown-it-py 3.0.0 (MIT): Markdown reference.
+No new runtime dependencies were added for the PDF crop/split, image rotate/flip, favicon, JSON and CSV statistics tools.
+
+Batch D (HTML entities, Unicode inspector, file checksum, PDF watermark, loan calculator, image watermark, EXIF viewer, palette): no new
+runtime dependencies. Shipped data assets: `entities.table.json` and `charrefs.json` (WHATWG named character references, generated from
+Python `html.entities`; no code). Dev-only oracles used: Python standard library (`html`, `unicodedata`, `decimal`, `fractions`,
+`hashlib`) and Pillow 13.0.0 (MIT-CMU, already listed); none in requirements files.

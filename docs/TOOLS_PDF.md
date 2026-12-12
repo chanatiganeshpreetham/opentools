@@ -118,3 +118,26 @@ with pypdf on 6 generated PDFs (plain, blank page between, 15-line page, symbols
 0 mismatches. Word sets are compared because the two extractors order lines differently. A real image-only PDF (an embedded
 PNG, no text objects) is now reported as "no text". Still unverified: scans from real scanners and unusual fonts; only
 generated PDFs were used.
+
+## Batch C additions (2026-12-12, browser, nothing uploaded)
+- **Split PDF, "by size" mode** (`src/lib/pdf/sizeSplit.ts`): consecutive pages are grouped so each saved part is at most the
+  limit (measured by actually saving, found by doubling then bisection). Page order is kept and no page is lost or repeated;
+  tests check every part's real size, that parts are maximal (the next page would not have fitted) and the page identity
+  sequence. A single page larger than the limit is written alone and reported. Parts can total more than the original because
+  shared fonts/images are copied into each part.
+- **Crop PDF**: sets the CropBox (visible area) from margins in mm, inches or points, as seen on screen; page rotation is
+  accounted for. Content outside the box stays in the file and is recoverable, which the tool says. Verified with pypdf
+  (`scripts/verify_crop_pypdf.py`): displayed margins equal the requested ones for /Rotate 0, 90, 180 and 270.
+
+## Known difference: bytes before the PDF header
+Browser tools accept a PDF that has a few junk bytes before `%PDF-` (the PDF library tolerates it). The server-side optimizer
+checks the file signature at byte 0 and answers 415 for such a file; this is deliberate (the signature check is a security
+control) and not relaxed. Open and re-save the file in a PDF viewer, or run it through any browser tool such as Merge or Rotate,
+to get a clean file first.
+
+## PDF watermark
+Stamps text on all or chosen pages: angle 0, 45 or -45 degrees, opacity, size, grey level. Uses the standard Helvetica font only, so
+text must be in the WinAnsi (Latin-1 style) character set; other characters (for example Chinese, Arabic, emoji) are refused with the
+offending characters named, because embedding a font was ruled out. Page rotation and crop boxes are respected (checked with pdf.js
+for rotations 0/90/180/270). Text is limited to 60 characters; a mark wider than the page is reported. The mark is real page content,
+not removable metadata, but it can be removed by editing the PDF; it does not make the document secure.

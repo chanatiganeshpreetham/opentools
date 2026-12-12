@@ -64,6 +64,11 @@ class BusyError(OpenToolsError):
     code = "busy"
 
 
+class ClientBusyError(OpenToolsError):
+    status_code = 429
+    code = "client_busy"
+
+
 def _respond(request: Request, status: int, code: str, message: str) -> JSONResponse:
     rid = getattr(request.state, "request_id", None)
     body = ErrorResponse(error=ErrorBody(code=code, message=message, request_id=rid))

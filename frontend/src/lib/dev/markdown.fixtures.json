@@ -1,0 +1,92 @@
+[
+  {
+    "md": "# Title\n\nSome *emphasis*, **strong**, ***both*** and `code`.",
+    "html": "<h1>Title</h1>\n<p>Some <em>emphasis</em>, <strong>strong</strong>, <em><strong>both</strong></em> and <code>code</code>.</p>\n"
+  },
+  { "md": "Setext\n======\n\nSub\n---", "html": "<h1>Setext</h1>\n<h2>Sub</h2>\n" },
+  {
+    "md": "## H2 ##\n### H3\n#### H4\n##### H5\n###### H6",
+    "html": "<h2>H2</h2>\n<h3>H3</h3>\n<h4>H4</h4>\n<h5>H5</h5>\n<h6>H6</h6>\n"
+  },
+  {
+    "md": "- a\n- b\n  - nested\n  - nested 2\n- c",
+    "html": "<ul>\n<li>a</li>\n<li>b\n<ul>\n<li>nested</li>\n<li>nested 2</li>\n</ul>\n</li>\n<li>c</li>\n</ul>\n"
+  },
+  {
+    "md": "1. one\n2. two\n3. three",
+    "html": "<ol>\n<li>one</li>\n<li>two</li>\n<li>three</li>\n</ol>\n"
+  },
+  {
+    "md": "3. start at three\n4. four",
+    "html": "<ol start=\"3\">\n<li>start at three</li>\n<li>four</li>\n</ol>\n"
+  },
+  {
+    "md": "> quote\n> continues\n>\n> > nested",
+    "html": "<blockquote>\n<p>quote\ncontinues</p>\n<blockquote>\n<p>nested</p>\n</blockquote>\n</blockquote>\n"
+  },
+  {
+    "md": "```js\nconst a = 1 < 2 && 3 > 2;\n```",
+    "html": "<pre><code class=\"language-js\">const a = 1 &lt; 2 &amp;&amp; 3 &gt; 2;\n</code></pre>\n"
+  },
+  {
+    "md": "    indented code\n    second line",
+    "html": "<pre><code>indented code\nsecond line\n</code></pre>\n"
+  },
+  {
+    "md": "Line one  \nLine two (hard break)\n\nNew paragraph",
+    "html": "<p>Line one<br />\nLine two (hard break)</p>\n<p>New paragraph</p>\n"
+  },
+  { "md": "---\n\n***\n\n___", "html": "<hr />\n<hr />\n<hr />\n" },
+  {
+    "md": "[link](https://example.com \"Title\") and <https://example.org/auto>",
+    "html": "<p><a href=\"https://example.com\" title=\"Title\">link</a> and <a href=\"https://example.org/auto\">https://example.org/auto</a></p>\n"
+  },
+  {
+    "md": "![alt text](https://example.com/a.png)",
+    "html": "<p><img src=\"https://example.com/a.png\" alt=\"alt text\" /></p>\n"
+  },
+  {
+    "md": "| a | b |\n|---|:-:|\n| 1 | 2 |\n| 3 | 4 |",
+    "html": "<table>\n<thead>\n<tr>\n<th>a</th>\n<th style=\"text-align:center\">b</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1</td>\n<td style=\"text-align:center\">2</td>\n</tr>\n<tr>\n<td>3</td>\n<td style=\"text-align:center\">4</td>\n</tr>\n</tbody>\n</table>\n"
+  },
+  { "md": "~~gone~~ and more", "html": "<p><s>gone</s> and more</p>\n" },
+  {
+    "md": "Escapes: \\*not em\\* \\# \\[x\\] & < >",
+    "html": "<p>Escapes: *not em* # [x] &amp; &lt; &gt;</p>\n"
+  },
+  { "md": "Entities: &copy; &amp; &#35; &#x41;", "html": "<p>Entities: \u00a9 &amp; # A</p>\n" },
+  {
+    "md": "* * *\n\n+ plus list\n+ again",
+    "html": "<hr />\n<ul>\n<li>plus list</li>\n<li>again</li>\n</ul>\n"
+  },
+  {
+    "md": "Term with `inline `` code` and **bold *nested* inside**",
+    "html": "<p>Term with <code>inline `` code</code> and <strong>bold <em>nested</em> inside</strong></p>\n"
+  },
+  {
+    "md": "[ref link][1]\n\n[1]: https://example.com/ref \"Ref\"",
+    "html": "<p><a href=\"https://example.com/ref\" title=\"Ref\">ref link</a></p>\n"
+  },
+  {
+    "md": "Text\n\n<div>raw *block*</div>\n\nmore",
+    "html": "<p>Text</p>\n<div>raw *block*</div>\n<p>more</p>\n"
+  },
+  {
+    "md": "- item\n\n  second paragraph in item\n- next",
+    "html": "<ul>\n<li>\n<p>item</p>\n<p>second paragraph in item</p>\n</li>\n<li>\n<p>next</p>\n</li>\n</ul>\n"
+  },
+  { "md": "a\\\nb", "html": "<p>a<br />\nb</p>\n" },
+  {
+    "md": "Unicode: caf\u00e9 \u4f60\u597d \ud83d\ude00 and `\u00fc`",
+    "html": "<p>Unicode: caf\u00e9 \u4f60\u597d \ud83d\ude00 and <code>\u00fc</code></p>\n"
+  },
+  { "md": "1. a\n1. b\n1. c", "html": "<ol>\n<li>a</li>\n<li>b</li>\n<li>c</li>\n</ol>\n" },
+  {
+    "md": "Hello<br>world and <b>bold</b> text",
+    "html": "<p>Hello<br>world and <b>bold</b> text</p>\n"
+  },
+  {
+    "md": "Autolink-ish: <http://example.com> and <b>x</b>",
+    "html": "<p>Autolink-ish: <a href=\"http://example.com\">http://example.com</a> and <b>x</b></p>\n"
+  }
+]

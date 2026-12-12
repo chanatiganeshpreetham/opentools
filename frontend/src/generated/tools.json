@@ -348,6 +348,37 @@
   {
     "availability": "available",
     "category": "developer",
+    "description": "Count, sum, mean, median, quartiles and spread for every column of a CSV file.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "csv-statistics",
+    "input_formats": [
+      "text/csv"
+    ],
+    "keywords": [
+      "csv",
+      "statistics",
+      "summary",
+      "average",
+      "mean",
+      "median",
+      "describe"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "CSV statistics",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
     "description": "Convert CSV or TSV to JSON with optional type detection.",
     "docs_ref": "docs/TOOLS_DEVELOPER.md",
     "id": "csv-to-json",
@@ -405,6 +436,63 @@
       "application/yaml",
       "application/toml",
       "application/xml"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Days between dates, add or subtract time, age and business days.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "date-calculator",
+    "input_formats": [],
+    "keywords": [
+      "date difference",
+      "days between",
+      "age",
+      "business days",
+      "add days",
+      "weekday"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "Date calculator",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Check a downloaded file against its published SHA-256, SHA-512 or SHA-1 checksum.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "file-checksum",
+    "input_formats": [
+      "application/octet-stream"
+    ],
+    "keywords": [
+      "checksum",
+      "verify download",
+      "sha256sum",
+      "integrity",
+      "hash file"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "File checksum verifier",
+    "output_formats": [
+      "text/plain"
     ],
     "privacy": "Runs entirely in your browser. Your files are not uploaded.",
     "processing_mode": "browser"
@@ -500,6 +588,65 @@
   {
     "availability": "available",
     "category": "developer",
+    "description": "Convert text to and from HTML character references such as &amp; and &#x1F600;.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "html-entities",
+    "input_formats": [
+      "text/plain",
+      "text/html"
+    ],
+    "keywords": [
+      "html",
+      "entities",
+      "escape",
+      "unescape",
+      "amp",
+      "character reference"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "HTML entities encoder and decoder",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Compare two JSON documents as an RFC 6902 patch, or apply a patch.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "json-diff-patch",
+    "input_formats": [
+      "application/json"
+    ],
+    "keywords": [
+      "json diff",
+      "json patch",
+      "compare json",
+      "rfc 6902"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "JSON diff and patch",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
     "description": "Validate, pretty-print, minify and sort JSON, with error locations.",
     "docs_ref": "docs/TOOLS_DEVELOPER.md",
     "id": "json-formatter",
@@ -522,6 +669,35 @@
     "name": "JSON Formatter & Validator",
     "output_formats": [
       "application/json"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Pull values out of JSON with JSONPath and see where each one was found.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "json-path-query",
+    "input_formats": [
+      "application/json"
+    ],
+    "keywords": [
+      "jsonpath",
+      "query",
+      "extract",
+      "select",
+      "jq"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "JSON path query",
+    "output_formats": [
+      "text/plain"
     ],
     "privacy": "Runs entirely in your browser. Your files are not uploaded.",
     "processing_mode": "browser"
@@ -615,6 +791,64 @@
   {
     "availability": "available",
     "category": "developer",
+    "description": "Monthly payment, total interest and a payment schedule for a loan, as CSV too.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "loan-calculator",
+    "input_formats": [],
+    "keywords": [
+      "loan",
+      "emi",
+      "mortgage",
+      "amortisation",
+      "payment",
+      "interest",
+      "repayment"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "Loan and EMI calculator",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Write Markdown, see a safe live preview, and copy or download the HTML.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "markdown-preview",
+    "input_formats": [
+      "text/markdown"
+    ],
+    "keywords": [
+      "markdown",
+      "md",
+      "html",
+      "preview",
+      "readme"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "Markdown preview",
+    "output_formats": [
+      "text/html"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
     "description": "Convert whole numbers between binary, octal, decimal, hex and any base up to 36.",
     "docs_ref": "docs/TOOLS_DEVELOPER.md",
     "id": "number-base-converter",
@@ -663,6 +897,34 @@
     },
     "multi_file": false,
     "name": "Password generator",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "X% of Y, percent change, increase and decrease, with exact arithmetic.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "percentage-calculator",
+    "input_formats": [],
+    "keywords": [
+      "percent",
+      "percentage",
+      "discount",
+      "markup",
+      "change",
+      "increase"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "Percentage calculator",
     "output_formats": [
       "text/plain"
     ],
@@ -846,6 +1108,68 @@
     },
     "multi_file": false,
     "name": "Unix timestamp converter",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "See code points, categories, UTF-8 and UTF-16 bytes and escapes for any text.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "unicode-inspector",
+    "input_formats": [
+      "text/plain"
+    ],
+    "keywords": [
+      "unicode",
+      "code point",
+      "utf-8",
+      "utf-16",
+      "emoji",
+      "normalize",
+      "nfc",
+      "grapheme"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "Unicode inspector",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Convert length, mass, volume, temperature, data size and more, with exact arithmetic.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "unit-converter",
+    "input_formats": [],
+    "keywords": [
+      "length",
+      "weight",
+      "temperature",
+      "celsius",
+      "fahrenheit",
+      "bytes",
+      "inches",
+      "miles"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "Unit converter",
     "output_formats": [
       "text/plain"
     ],
@@ -1042,6 +1366,107 @@
   {
     "availability": "available",
     "category": "image",
+    "description": "See camera, date and GPS information stored in a photo.",
+    "docs_ref": "docs/TOOLS_IMAGES.md",
+    "id": "exif-viewer",
+    "input_formats": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "image/gif"
+    ],
+    "keywords": [
+      "exif",
+      "metadata",
+      "gps",
+      "camera",
+      "photo info"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": 50,
+      "notes": "Up to 100 megapixels per image. Limits depend on your device memory."
+    },
+    "multi_file": false,
+    "name": "EXIF viewer",
+    "output_formats": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "image",
+    "description": "Make favicon.ico and PNG icons for a website from one picture.",
+    "docs_ref": "docs/TOOLS_IMAGES.md",
+    "id": "favicon-maker",
+    "input_formats": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "image/gif"
+    ],
+    "keywords": [
+      "favicon",
+      "ico",
+      "icon",
+      "apple touch icon",
+      "website icon"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": 50,
+      "notes": "Up to 100 megapixels per image. Limits depend on your device memory."
+    },
+    "multi_file": false,
+    "name": "Favicon and ICO maker",
+    "output_formats": [
+      "application/zip",
+      "image/x-icon"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "image",
+    "description": "Find the dominant colours of a picture as HEX codes with a contrast check.",
+    "docs_ref": "docs/TOOLS_IMAGES.md",
+    "id": "image-palette",
+    "input_formats": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "image/gif"
+    ],
+    "keywords": [
+      "palette",
+      "dominant colors",
+      "hex",
+      "colour picker",
+      "contrast"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": 50,
+      "notes": "Up to 100 megapixels per image. Limits depend on your device memory."
+    },
+    "multi_file": false,
+    "name": "Colour palette from image",
+    "output_formats": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "image",
     "description": "Strip EXIF, GPS location and other hidden data without re-encoding.",
     "docs_ref": "docs/TOOLS_IMAGES.md",
     "id": "remove-image-metadata",
@@ -1103,6 +1528,103 @@
       "image/jpeg",
       "image/png",
       "image/webp"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "image",
+    "description": "Rotate by 90, 180 or 270 degrees and mirror an image.",
+    "docs_ref": "docs/TOOLS_IMAGES.md",
+    "id": "rotate-flip-image",
+    "input_formats": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "image/gif"
+    ],
+    "keywords": [
+      "rotate",
+      "flip",
+      "mirror",
+      "turn",
+      "sideways",
+      "orientation"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": 50,
+      "notes": "Up to 100 megapixels per image. Limits depend on your device memory."
+    },
+    "multi_file": false,
+    "name": "Rotate and flip image",
+    "output_formats": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "image",
+    "description": "Add a text or logo watermark to photos, with position, size and opacity.",
+    "docs_ref": "docs/TOOLS_IMAGES.md",
+    "id": "watermark-image",
+    "input_formats": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "image/gif"
+    ],
+    "keywords": [
+      "watermark",
+      "logo",
+      "copyright",
+      "stamp",
+      "photo"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": 50,
+      "notes": "Up to 100 megapixels per image. Limits depend on your device memory."
+    },
+    "multi_file": true,
+    "name": "Image watermark",
+    "output_formats": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "pdf",
+    "description": "Cut margins off PDF pages by changing the visible area, in mm, inches or points.",
+    "docs_ref": "docs/TOOLS_PDF.md",
+    "id": "crop-pdf",
+    "input_formats": [
+      "application/pdf"
+    ],
+    "keywords": [
+      "trim",
+      "margins",
+      "cut",
+      "resize page"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": null,
+      "notes": "Limits depend on your device memory; very large files may fail in the browser."
+    },
+    "multi_file": false,
+    "name": "Crop PDF",
+    "output_formats": [
+      "application/pdf"
     ],
     "privacy": "Runs entirely in your browser. Your files are not uploaded.",
     "processing_mode": "browser"
@@ -1341,6 +1863,35 @@
   {
     "availability": "available",
     "category": "pdf",
+    "description": "Stamp text such as DRAFT across PDF pages with adjustable opacity and angle.",
+    "docs_ref": "docs/TOOLS_PDF.md",
+    "id": "pdf-watermark",
+    "input_formats": [
+      "application/pdf"
+    ],
+    "keywords": [
+      "watermark",
+      "stamp",
+      "draft",
+      "confidential",
+      "overlay text"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": null,
+      "notes": "Limits depend on your device memory; very large files may fail in the browser."
+    },
+    "multi_file": false,
+    "name": "PDF watermark",
+    "output_formats": [
+      "application/pdf"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "pdf",
     "description": "Set a new page order.",
     "docs_ref": "docs/TOOLS_PDF.md",
     "id": "reorder-pdf",
@@ -1396,7 +1947,7 @@
   {
     "availability": "available",
     "category": "pdf",
-    "description": "Extract page ranges (for example 1-3, 5, 8-10) into separate PDFs.",
+    "description": "Extract page ranges (like 1-3, 5, 8-10) or split into parts under a size limit.",
     "docs_ref": "docs/TOOLS_PDF.md",
     "id": "split-pdf",
     "input_formats": [
@@ -1405,7 +1956,9 @@
     "keywords": [
       "extract pages",
       "separate",
-      "divide"
+      "divide",
+      "split by size",
+      "email limit"
     ],
     "limits": {
       "max_file_mb": 100,

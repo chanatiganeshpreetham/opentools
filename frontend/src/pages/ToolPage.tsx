@@ -13,7 +13,13 @@ export default function ToolPage() {
   return (
     <ToolShell tool={tool}>
       {Tool && (
-        <Suspense fallback={<p>Loading tool…</p>}>
+        <Suspense
+          fallback={
+            <div className="tool-skeleton" role="status" aria-label="Loading tool">
+              <span className="sr-only">Loading tool…</span>
+            </div>
+          }
+        >
           <Tool />
         </Suspense>
       )}

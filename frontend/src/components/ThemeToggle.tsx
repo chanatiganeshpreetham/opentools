@@ -9,10 +9,10 @@ const OPTIONS: [ThemeChoice, string][] = [
 export default function ThemeToggle() {
   const theme = useTheme()
   return (
-    <label className="flex items-center gap-2 text-sm">
+    <label className="flex min-h-11 items-center gap-2 text-sm">
       <span>Theme</span>
       <select
-        className="rounded border border-slate-500 bg-white px-2 py-1.5"
+        className="min-h-11 rounded-md border border-slate-500 bg-white px-2 py-1.5"
         value={theme}
         onChange={(e) => setTheme(e.target.value as ThemeChoice)}
       >
