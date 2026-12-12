@@ -1,21 +1,37 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { useDropGuard } from '../lib/useDropGuard'
 import { isTypingTarget } from '../pages/Home'
 import { LogoMark } from './Icons'
 import ShortcutsDialog from './ShortcutsDialog'
 import ThemeToggle from './ThemeToggle'
 
+/** Header links. `cat` links open Home filtered to one category; "Tools" is the full catalogue. */
 const links = [
-  { to: '/', label: 'Tools', end: true },
-  { to: '/privacy', label: 'Privacy', end: false },
-]
+  { to: '/', label: 'Tools', cat: null },
+  { to: '/?cat=pdf', label: 'PDF', cat: 'pdf' },
+  { to: '/?cat=image', label: 'Images', cat: 'image' },
+  { to: '/?cat=data', label: 'Data', cat: 'data' },
+  { to: '/?cat=text', label: 'Text', cat: 'text' },
+  { to: '/?cat=developer', label: 'Developer', cat: 'developer' },
+  { to: '/help', label: 'Help', cat: null },
+] as const
+
+function isActive(l: (typeof links)[number], pathname: string, search: string): boolean {
+  if (l.to === '/help') return pathname === '/help'
+  if (pathname !== '/') return false
+  const cat = new URLSearchParams(search).get('cat')
+  return l.cat === null ? !cat : cat === l.cat
+}
 
 export default function Layout() {
-  const { pathname } = useLocation()
+  useDropGuard()
+  const { pathname, search } = useLocation()
   // The menu is open only for the route it was opened on, so navigating closes it.
   const [openAt, setOpenAt] = useState<string | null>(null)
-  const open = openAt === pathname
-  const setOpen = useCallback((o: boolean) => setOpenAt(o ? pathname : null), [pathname])
+  const here = pathname + search // category links only change the query string
+  const open = openAt === here
+  const setOpen = useCallback((o: boolean) => setOpenAt(o ? here : null), [here])
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
@@ -67,7 +83,7 @@ export default function Layout() {
           </Link>
           <button
             type="button"
-            className="min-h-11 rounded-md border border-slate-400 px-4 py-1 text-sm font-medium sm:hidden"
+            className="min-h-11 rounded-md border border-slate-400 px-4 py-1 text-sm font-medium lg:hidden"
             aria-expanded={open}
             aria-controls="primary-nav"
             onClick={() => setOpen(!open)}
@@ -77,22 +93,23 @@ export default function Layout() {
           <nav
             id="primary-nav"
             aria-label="Primary"
-            className={`${open ? 'block' : 'hidden'} absolute left-0 right-0 top-full z-10 border-b border-slate-300 bg-white p-4 shadow-md sm:static sm:shadow-none sm:block sm:border-0 sm:p-0`}
+            className={`${open ? 'block' : 'hidden'} absolute left-0 right-0 top-full z-10 border-b border-slate-300 bg-white p-4 shadow-md lg:static lg:block lg:border-0 lg:p-0 lg:shadow-none`}
           >
-            <ul className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-              {links.map((l) => (
-                <li key={l.to}>
-                  <NavLink
-                    to={l.to}
-                    end={l.end}
-                    className={({ isActive }) =>
-                      `inline-block min-h-11 py-2.5 ${isActive ? 'font-semibold underline underline-offset-4' : 'hover:underline underline-offset-4'}`
-                    }
-                  >
-                    {l.label}
-                  </NavLink>
-                </li>
-              ))}
+            <ul className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-5">
+              {links.map((l) => {
+                const active = isActive(l, pathname, search)
+                return (
+                  <li key={l.to}>
+                    <Link
+                      to={l.to}
+                      aria-current={active ? 'page' : undefined}
+                      className={`inline-block min-h-11 py-2.5 underline-offset-4 ${active ? 'font-semibold underline' : 'hover:underline'}`}
+                    >
+                      {l.label}
+                    </Link>
+                  </li>
+                )
+              })}
               <li>
                 <ThemeToggle />
               </li>
@@ -110,19 +127,64 @@ export default function Layout() {
       </main>
       <footer className="mt-8 border-t border-slate-300 bg-white">
         <div className="mx-auto max-w-5xl px-4 py-6 text-sm text-slate-600">
-          <p>
-            Open source (MIT). Hosting has real costs; core features need no account or API key.
-          </p>
-          <p className="mt-1 flex flex-wrap gap-x-4">
-            <Link to="/privacy" className="inline-block min-h-11 py-2 underline">
-              Privacy
-            </Link>
-            <Link to="/about" className="inline-block min-h-11 py-2 underline">
-              About and licences
-            </Link>
-            <button type="button" className="min-h-11 underline" onClick={() => setHelp(true)}>
-              Keyboard shortcuts
-            </button>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3 sm:gap-x-8">
+            <nav aria-label="Footer: tools">
+              <p className="font-semibold text-slate-900">Tools</p>
+              <ul className="mt-1">
+                {links
+                  .filter((l) => l.cat)
+                  .map((l) => (
+                    <li key={l.to}>
+                      <Link to={l.to} className="inline-block min-h-11 py-2 underline">
+                        {l.label === 'Data' ? 'Spreadsheets and data' : l.label}
+                      </Link>
+                    </li>
+                  ))}
+              </ul>
+            </nav>
+            <nav aria-label="Footer: help">
+              <p className="font-semibold text-slate-900">Help</p>
+              <ul className="mt-1">
+                <li>
+                  <Link to="/help" className="inline-block min-h-11 py-2 underline">
+                    Help and FAQ
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/help#report" className="inline-block min-h-11 py-2 underline">
+                    Report a problem
+                  </Link>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    className="min-h-11 py-2 underline"
+                    onClick={() => setHelp(true)}
+                  >
+                    Keyboard shortcuts
+                  </button>
+                </li>
+              </ul>
+            </nav>
+            <nav aria-label="Footer: about">
+              <p className="font-semibold text-slate-900">About</p>
+              <ul className="mt-1">
+                <li>
+                  <Link to="/privacy" className="inline-block min-h-11 py-2 underline">
+                    Privacy
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/about" className="inline-block min-h-11 py-2 underline">
+                    About and licences
+                  </Link>
+                </li>
+              </ul>
+            </nav>
+          </div>
+          <p className="mt-4">
+            Free to use, no account needed. The code is MIT licensed. Hosting has real costs; core
+            features need no account or API key.
           </p>
         </div>
       </footer>

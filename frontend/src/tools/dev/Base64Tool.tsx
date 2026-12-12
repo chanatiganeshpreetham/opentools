@@ -86,8 +86,10 @@ export default function Base64Tool() {
         </>
       )}
       <p className="text-sm text-slate-700">
-        Base64 is an encoding, not encryption: anyone can decode it. Decoding accepts both
-        alphabets, line breaks, a data: prefix and missing padding.
+        Base64 is an encoding, not encryption: anyone can decode it. Output is standard Base64 (RFC
+        4648 section 4: + and /, with = padding) unless you choose the URL-safe alphabet or turn
+        padding off. Decoding accepts both alphabets, line breaks, a data: prefix and missing
+        padding.
       </p>
     </div>
   )

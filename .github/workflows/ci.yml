@@ -44,6 +44,8 @@ jobs:
         run: npm run gen:api && git diff --exit-code src/api/schema.d.ts
       - run: npm test
       - run: npm run build
+      - name: Bundle budget (home entry and typical tool routes)
+        run: node scripts/check-bundle-budget.mjs
       - run: npm run licenses
       - name: npm licence texts are up to date
         run: node scripts/generate-licence-texts.mjs --check
@@ -77,6 +79,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker compose up -d --build --wait
+        env: { SITE_URL: 'https://ci.example.test' }   # a placeholder origin: only used to check sitemap generation
       - run: curl -fsS localhost:8080/api/v1/health && curl -fsS localhost:8080/api/v1/tools
       - name: Nginx config is valid
         run: docker compose exec -T web nginx -t
@@ -90,6 +93,38 @@ jobs:
           a=$(curl -sI localhost:8080/api/v1/tools)
           echo "$a" | grep -qi "x-content-type-options: nosniff"
           echo "$a" | grep -qi "cache-control: no-store"
+      - name: Static routes, real 404s, compression and MIME types (real Nginx image)
+        run: |
+          code() { curl -s -o /dev/null -w '%{http_code}' "localhost:8080$1"; }
+          for p in / /tools/merge-pdf /tools/json-formatter /about /privacy /robots.txt /sitemap.xml; do
+            [ "$(code $p)" = 200 ] || { echo "expected 200 for $p, got $(code $p)"; exit 1; }
+          done
+          for p in /nope /tools/xyz /.git/config /docs /tools /assets/missing.js; do
+            [ "$(code $p)" = 404 ] || { echo "expected 404 for $p, got $(code $p)"; exit 1; }
+          done
+          # the 404 body is the app shell and must carry noindex
+          # (bodies go through variables: `curl | grep -q` can fail under pipefail when grep exits early)
+          body=$(curl -s localhost:8080/nope); grep -q 'name="robots" content="noindex"' <<<"$body"
+          # deep links return the per-route head, not the generic shell
+          body=$(curl -s localhost:8080/tools/merge-pdf)
+          grep -q '<link rel="canonical" href="https://ci.example.test/tools/merge-pdf"' <<<"$body"
+          grep -q 'application/ld+json' <<<"$body"
+          body=$(curl -s localhost:8080/sitemap.xml); grep -q '<loc>https://ci.example.test/tools/merge-pdf</loc>' <<<"$body"
+          body=$(curl -s localhost:8080/robots.txt); grep -q '^Sitemap: https://ci.example.test/sitemap.xml' <<<"$body"
+          # trailing slash redirects (relative) to the clean URL
+          h=$(curl -sI localhost:8080/about/); grep -qi '^location: /about' <<<"$h"
+          # compression: asked for gzip over HTTP/1.0 (as a host proxy without proxy_http_version 1.1 would), the JS is gzipped
+          js=$(curl -s localhost:8080/ | grep -o '/assets/index-[^"]*\.js' | head -1)
+          h=$(curl -s --http1.0 -o /dev/null -D - -H 'Accept-Encoding: gzip' "localhost:8080$js")
+          grep -qi '^content-encoding: gzip' <<<"$h" || { echo "$h"; echo "JS is not gzip-compressed"; exit 1; }
+          grep -qi '^vary: .*accept-encoding' <<<"$h"
+          [ "$(grep -ci '^cache-control:' <<<"$h")" = 1 ] || { echo "$h"; echo "expected one Cache-Control header"; exit 1; }
+          h=$(curl -s -o /dev/null -D - -H 'Accept-Encoding: gzip' localhost:8080/api/v1/tools); grep -qi '^content-encoding: gzip' <<<"$h"
+          # MIME types the browser is strict about
+          h=$(curl -sI localhost:8080/manifest.webmanifest); grep -qi '^content-type: application/manifest+json' <<<"$h"
+          h=$(curl -sI localhost:8080/pdfjs/wasm/openjpeg.wasm)
+          grep -qi '^content-type: application/wasm' <<<"$h"
+          grep -qi '^cache-control: public, max-age=86400' <<<"$h"
       - name: API rate limit answers 429 with the error envelope
         run: |
           codes=$(for i in $(seq 1 80); do curl -s -o /dev/null -w '%{http_code}\n' localhost:8080/api/v1/tools; done | sort | uniq -c)

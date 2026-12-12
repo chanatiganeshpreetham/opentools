@@ -302,6 +302,197 @@ LOCK_TOOLS_NOTICE = (
 )
 
 
+_NUM_LIMIT = ToolLimits(
+    max_file_mb=None,
+    max_files=None,
+    notes="Runs on small inputs; nothing is uploaded, so limits come from your device.",
+)
+
+
+def _quick_win_tools() -> list[ToolDefinition]:
+    """Small browser-only utilities (images, PDF comparison, calculators, converters)."""
+
+    def dev(
+        tool_id: str,
+        name: str,
+        description: str,
+        keywords: list[str],
+        *,
+        inputs: list[str] | None = None,
+        limits: ToolLimits | None = None,
+    ) -> ToolDefinition:
+        return _dev_tool(
+            tool_id,
+            name,
+            description,
+            inputs=inputs if inputs is not None else ["text/plain"],
+            outputs=["text/plain"],
+            limits=limits or _NUM_LIMIT,
+            keywords=keywords,
+        )
+
+    return [
+        ToolDefinition(
+            id="image-to-base64",
+            name="Image to Base64 / data URI",
+            category=Category.IMAGE,
+            description=(
+                "Turn an image into Base64 text or a data URI for CSS, HTML or Markdown, "
+                "or turn Base64 text back into an image you can download."
+            ),
+            input_formats=[*_IMAGES, "image/bmp", "image/avif", "image/svg+xml", "text/plain"],
+            output_formats=["text/plain", *_IMAGES, "image/svg+xml"],
+            processing_mode=ProcessingMode.BROWSER,
+            limits=ToolLimits(
+                max_file_mb=20,
+                max_files=1,
+                notes="Base64 text is about one third larger than the image.",
+            ),
+            multi_file=False,
+            privacy=_LOCAL,
+            availability=Availability.AVAILABLE,
+            docs_ref="docs/TOOLS_IMAGES.md",
+            keywords=["base64", "data uri", "data url", "inline image", "embed image", "encode"],
+        ),
+        ToolDefinition(
+            id="svg-to-png",
+            name="SVG to PNG",
+            category=Category.IMAGE,
+            description=(
+                "Draw an SVG as a PNG at the size you choose, with a transparent, white or "
+                "coloured background. Scripts in the SVG never run and files that point to "
+                "outside addresses are refused."
+            ),
+            input_formats=["image/svg+xml", "text/plain"],
+            output_formats=["image/png"],
+            processing_mode=ProcessingMode.BROWSER,
+            limits=ToolLimits(
+                max_file_mb=5,
+                max_files=1,
+                notes="Up to 16384 pixels per side and 36 million pixels in total.",
+            ),
+            multi_file=False,
+            privacy=_LOCAL,
+            availability=Availability.AVAILABLE,
+            docs_ref="docs/TOOLS_IMAGES.md",
+            keywords=["svg", "png", "rasterize", "vector to png", "convert svg", "export svg"],
+        ),
+        ToolDefinition(
+            id="compare-pdfs",
+            name="Compare two PDFs",
+            category=Category.PDF,
+            description=(
+                "Find the text differences between two PDFs, line by line, with the page of "
+                "each change. Compares text only: not images, fonts or layout, and scanned "
+                "PDFs have no text to compare."
+            ),
+            input_formats=["application/pdf"],
+            output_formats=["text/plain"],
+            processing_mode=ProcessingMode.BROWSER,
+            limits=ToolLimits(
+                max_file_mb=100,
+                max_files=2,
+                notes=(
+                    "Limits depend on your device memory. Up to 2000 changed lines are "
+                    "compared at once."
+                ),
+            ),
+            multi_file=True,
+            privacy=_LOCAL,
+            availability=Availability.AVAILABLE,
+            docs_ref="docs/TOOLS_PDF.md",
+            keywords=["compare pdf", "pdf diff", "difference", "changes", "redline", "contract"],
+        ),
+        dev(
+            "timezone-converter",
+            "Time zone converter",
+            "Convert a date and time between time zones, with daylight saving shown "
+            "and warnings when a local time does not exist or happens twice.",
+            ["time zone", "timezone", "world clock", "meeting planner", "dst", "utc", "gmt"],
+            inputs=[],
+        ),
+        dev(
+            "bmi-calculator",
+            "BMI calculator",
+            "Work out body mass index in metric or imperial units and see the WHO adult "
+            "category. A screening number, not medical advice.",
+            ["body mass index", "weight", "height", "health", "who"],
+            inputs=[],
+        ),
+        dev(
+            "discount-calculator",
+            "Discount and sale price calculator",
+            "Find a sale price after one or two percentage discounts and optional tax, "
+            "or work back to the original price.",
+            ["sale", "percent off", "price", "markdown", "vat", "tax", "coupon"],
+            inputs=[],
+        ),
+        dev(
+            "tip-calculator",
+            "Tip and split bill calculator",
+            "Add a tip to a bill and split the total between people, to the cent, "
+            "so the shares add up exactly.",
+            ["tip", "gratuity", "split bill", "restaurant", "share"],
+            inputs=[],
+        ),
+        dev(
+            "text-hex-binary",
+            "Text to hex and binary",
+            "Convert text to hexadecimal or binary bytes (UTF-8) and back.",
+            ["hex", "hexadecimal", "binary", "bytes", "utf-8", "ascii", "encode"],
+        ),
+        dev(
+            "morse-code",
+            "Morse code translator",
+            "Translate text to international Morse code and back, using the ITU table.",
+            ["morse", "dots and dashes", "sos", "telegraph", "itu"],
+        ),
+        dev(
+            "caesar-cipher",
+            "Caesar cipher and ROT13",
+            "Shift letters by any amount (ROT13 included) to encode or decode a message. "
+            "A puzzle, not encryption.",
+            ["rot13", "caesar", "shift cipher", "cipher", "decode"],
+        ),
+        dev(
+            "roman-numerals",
+            "Roman numeral converter",
+            "Convert numbers from 1 to 3999 to Roman numerals and back, "
+            "with strict standard-form checking.",
+            ["roman", "numerals", "mcmxciv", "xiv"],
+        ),
+        dev(
+            "number-to-words",
+            "Number to words",
+            "Write a whole number in English words, as a cardinal or ordinal, "
+            "in American or British style.",
+            ["number to text", "spell number", "cheque", "ordinal", "cardinal"],
+        ),
+        dev(
+            "slug-generator",
+            "Slug generator",
+            "Turn titles into clean URL slugs: accents removed, spaces and symbols "
+            "replaced with hyphens, optional length limit.",
+            ["slug", "url slug", "permalink", "kebab", "seo url", "friendly url"],
+        ),
+        dev(
+            "string-escape",
+            "String escape and unescape",
+            "Escape or unescape text for JSON, JavaScript, CSV fields and SQL text "
+            "literals (formatting only).",
+            ["escape", "unescape", "backslash", "quote", "json string", "csv field", "sql"],
+        ),
+        dev(
+            "lorem-ipsum",
+            "Lorem ipsum generator",
+            "Generate repeatable placeholder text by paragraphs, sentences or words; "
+            "the same seed always gives the same text.",
+            ["lorem", "placeholder", "dummy text", "filler", "mock text"],
+            inputs=[],
+        ),
+    ]
+
+
 def build_default_registry() -> ToolRegistry:
     registry = ToolRegistry()
     registry.register(
@@ -349,10 +540,19 @@ def build_default_registry() -> ToolRegistry:
     registry.register(
         _pdf_tool(
             "pdf-to-images",
-            "PDF to images",
-            "Render PDF pages as PNG or JPEG images.",
+            "PDF to JPG / PNG",
+            "Turn each page of a PDF into a JPG or PNG picture.",
             outputs=["image/png", "image/jpeg", "application/zip"],
-            keywords=["pdf to png", "pdf to jpg", "pdf to jpeg", "convert pdf", "render"],
+            keywords=[
+                "pdf to png",
+                "pdf to jpg",
+                "pdf to jpeg",
+                "pdf to image",
+                "pdf to images",
+                "pdf to picture",
+                "convert pdf",
+                "render",
+            ],
         )
     )
     registry.register(
@@ -383,11 +583,19 @@ def build_default_registry() -> ToolRegistry:
     registry.register(
         _pdf_tool(
             "images-to-pdf",
-            "Images to PDF",
-            "Combine JPEG, PNG or WebP images into one PDF.",
+            "JPG / PNG to PDF",
+            "Put one or more pictures (JPG, PNG or WebP) into a single PDF.",
             multi_file=True,
             inputs=["image/jpeg", "image/png", "image/webp"],
-            keywords=["jpg to pdf", "png to pdf", "photo to pdf", "picture to pdf"],
+            keywords=[
+                "jpg to pdf",
+                "jpeg to pdf",
+                "png to pdf",
+                "image to pdf",
+                "images to pdf",
+                "photo to pdf",
+                "picture to pdf",
+            ],
         )
     )
     registry.register(
@@ -771,7 +979,8 @@ def build_default_registry() -> ToolRegistry:
         _dev_tool(
             "qr-generator",
             "QR code generator",
-            "Make a QR code for text, a link or a Wi-Fi network; download it as SVG or PNG.",
+            "Make a QR code for a link, text, Wi-Fi network, contact card, email, phone number, "
+            "SMS or map location; download it as SVG or PNG.",
             inputs=["text/plain"],
             outputs=["image/svg+xml", "image/png"],
             keywords=["qr", "qrcode", "barcode", "wifi", "link", "scan"],
@@ -846,9 +1055,22 @@ def build_default_registry() -> ToolRegistry:
     registry.register(
         _image_tool(
             "convert-image",
-            "Convert image format",
-            "Convert between JPEG, PNG and WebP.",
-            keywords=["jpg to png", "png to jpg", "webp", "jpeg", "change format"],
+            "Convert image (JPG, PNG, WebP)",
+            "Change a picture to JPG, PNG or WebP.",
+            keywords=[
+                "jpg to png",
+                "png to jpg",
+                "jpeg to png",
+                "png to jpeg",
+                "webp to jpg",
+                "webp to png",
+                "jpg",
+                "jpeg",
+                "png",
+                "webp",
+                "change format",
+                "convert image format",
+            ],
         )
     )
     registry.register(
@@ -864,11 +1086,11 @@ def build_default_registry() -> ToolRegistry:
     registry.register(
         ToolDefinition(
             id="optimize-pdf",
-            name="Optimize PDF (lossless)",
+            name="Compress PDF",
             category=Category.PDF,
             description=(
-                "Structural optimization: recompresses content streams and removes duplicate or "
-                "unused objects. Images are never recompressed, so image-heavy PDFs may not shrink."
+                "Make a PDF smaller without losing quality. Photo-heavy or scanned files may "
+                "stay about the same size."
             ),
             input_formats=["application/pdf"],
             output_formats=["application/pdf"],
@@ -886,19 +1108,26 @@ def build_default_registry() -> ToolRegistry:
             ),
             availability=Availability.AVAILABLE,
             docs_ref="docs/TOOLS_PDF.md",
-            keywords=["compress pdf", "reduce pdf size", "shrink pdf", "lossless"],
+            keywords=[
+                "compress pdf",
+                "reduce pdf size",
+                "make pdf smaller",
+                "shrink pdf",
+                "optimize pdf",
+                "optimise pdf",
+                "lossless",
+                "email size",
+            ],
         )
     )
     registry.register(
         ToolDefinition(
             id="protect-pdf",
-            name="Protect PDF (add password)",
+            name="Protect PDF",
             category=Category.PDF,
             description=(
-                "Adds a password that is required to open the PDF, using AES-256 encryption. "
-                "Optional print, copy and edit restrictions are requests that some PDF programs "
-                "ignore; only the open password protects the contents. A forgotten password "
-                "cannot be recovered."
+                "Lock a PDF with a password. Anyone who opens it will need the password; "
+                "we cannot recover it if you forget it."
             ),
             input_formats=["application/pdf"],
             output_formats=["application/pdf"],
@@ -920,12 +1149,11 @@ def build_default_registry() -> ToolRegistry:
     registry.register(
         ToolDefinition(
             id="unlock-pdf",
-            name="Unlock PDF (remove password)",
+            name="Unlock PDF",
             category=Category.PDF,
             description=(
-                "Saves a copy of a PDF without its password. You must know the current password; "
-                "this tool cannot find, guess or recover passwords. Files that open without a "
-                "password but have usage restrictions can be saved without those restrictions."
+                "Remove the password from a PDF you already have the password for. "
+                "This tool cannot guess or recover passwords."
             ),
             input_formats=["application/pdf"],
             output_formats=["application/pdf"],
@@ -945,4 +1173,6 @@ def build_default_registry() -> ToolRegistry:
             keywords=["remove pdf password", "decrypt pdf", "unlock pdf", "unprotect pdf"],
         )
     )
+    for tool in _quick_win_tools():
+        registry.register(tool)
     return registry

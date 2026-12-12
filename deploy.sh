@@ -4,7 +4,8 @@
 # Per-server settings (port, domain) can live in .deploy.env (see below), so no environment variables are needed.
 # Optional environment: OPENTOOLS_PORT (default 8080), OPENTOOLS_BIND (default 127.0.0.1; 0.0.0.0 to expose
 # directly), DEPLOY_ENV_FILE (default .env.production, optional), DEPLOY_COMPOSE_FILE, DEPLOY_APP_NAME,
-# DEPLOY_HEALTHCHECK_URL, DEPLOY_KEEP_VERSIONS (default 3).
+# DEPLOY_HEALTHCHECK_URL, DEPLOY_KEEP_VERSIONS (default 3), SITE_URL (public origin for the sitemap; defaults to
+# https://$DEPLOY_DOMAIN when DEPLOY_DOMAIN is set).
 set -Eeuo pipefail
 { # whole script is one compound command: bash reads it fully before running, so `git pull` replacing this file mid-run is safe
 
@@ -35,7 +36,7 @@ cd "$repo_root"
 if [[ -f .deploy.env ]]; then
   while IFS='=' read -r key value; do
     case "$key" in
-      OPENTOOLS_PORT|OPENTOOLS_BIND|DEPLOY_DOMAIN|DEPLOY_KEEP_VERSIONS|DEPLOY_APP_NAME|DEPLOY_COMPOSE_FILE|DEPLOY_HEALTHCHECK_URL|DEPLOY_ENV_FILE)
+      OPENTOOLS_PORT|OPENTOOLS_BIND|DEPLOY_DOMAIN|SITE_URL|DEPLOY_KEEP_VERSIONS|DEPLOY_APP_NAME|DEPLOY_COMPOSE_FILE|DEPLOY_HEALTHCHECK_URL|DEPLOY_ENV_FILE)
         [[ -n "${!key:-}" ]] || export "$key=${value}" ;;
     esac
   done < <(grep -E '^[A-Z_]+=' .deploy.env || true)
@@ -48,6 +49,14 @@ keep="${DEPLOY_KEEP_VERSIONS:-3}"
 health_url="${DEPLOY_HEALTHCHECK_URL:-http://127.0.0.1:${port}/api/v1/health}"
 [[ "$port" =~ ^[0-9]+$ && "$port" -ge 1 && "$port" -le 65535 ]] || { echo "Invalid OPENTOOLS_PORT: $port" >&2; exit 2; }
 [[ "$keep" =~ ^[0-9]+$ && "$keep" -ge 1 ]] || { echo "DEPLOY_KEEP_VERSIONS must be a positive integer" >&2; exit 2; }
+
+# The public origin is baked into the web image at build time (sitemap.xml, canonical and Open Graph URLs). With
+# DEPLOY_DOMAIN set it defaults to https://<domain>; an explicit SITE_URL in the environment wins. Without either,
+# the build emits robots.txt without a Sitemap line and no sitemap.xml (no domain is invented).
+if [[ -n "${DEPLOY_DOMAIN:-}" ]]; then
+  [[ "$DEPLOY_DOMAIN" =~ ^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$ ]] || { echo "Invalid DEPLOY_DOMAIN: $DEPLOY_DOMAIN" >&2; exit 2; }
+  export SITE_URL="${SITE_URL:-https://${DEPLOY_DOMAIN}}"
+fi
 
 [[ -f "$compose_file" ]] || { echo "Compose file not found: $compose_file" >&2; exit 1; }
 command -v docker >/dev/null || { echo "docker is not installed" >&2; exit 1; }

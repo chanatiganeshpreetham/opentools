@@ -72,3 +72,16 @@ formats or colour handling the browser cannot provide (CMYK output, 16-bit, TIFF
   as text and a warning; no map is loaded. Verified against 40 Pillow-written files and against Remove image metadata (nothing left).
 - **Colour palette**: dominant colours by median cut refined with nearest-colour averaging on at most 60,000 evenly spaced pixels;
   transparent pixels ignored; shares are of counted pixels; WCAG 2.x contrast against white and black. Deterministic.
+
+## Image to Base64 and SVG to PNG (2026-12-12): IMPLEMENTED locally, awaiting review
+
+- **Image to Base64 / data URI** (`image-to-base64`, `lib/image/dataUri.ts`): both directions. The type is read from the file's
+  magic bytes (PNG, JPEG, GIF, WebP, BMP, ICO, AVIF, SVG), never the name; a wrong declared type in pasted text is corrected with
+  a warning. Accepts data URIs (Base64 or percent-encoded), CSS `url()`, `<img>` and Markdown wrappers. Limit 20 MB. Oracle:
+  Python `base64` and `urllib.parse.quote_from_bytes`, 60 cases. SVG is only previewed through `<img>`.
+- **SVG to PNG** (`svg-to-png`, `lib/image/svg.ts`): the SVG is drawn through an `<img>` Blob onto a canvas, so scripts never
+  run and the browser blocks outside loads. Before drawing: DOCTYPE entities, `xml-stylesheet`, `foreignObject`, `@import` and any
+  reference to outside files or addresses are refused; scripts and `on*` handlers are removed; root width/height/viewBox are
+  normalised. Limits: 5 MB SVG, 16384 px per side, 36 megapixels. Fonts not installed are substituted; rendering differs slightly
+  between browsers. Tests: 17 unit cases and Playwright checks of the downloaded PNG's size and pixels, a script that does not
+  run, and no request to a tracker URL.

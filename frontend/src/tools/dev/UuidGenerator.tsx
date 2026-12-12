@@ -64,8 +64,9 @@ export default function UuidGenerator() {
       )}
       <p className="text-sm text-slate-700">
         Generated in your browser with its cryptographically secure random source. v7 puts the
-        current time in the first 48 bits so values sort by creation time; values made in the same
-        millisecond are not ordered. UUIDs are identifiers, not secrets or passwords.
+        current time in the first 48 bits, followed by a 12-bit counter (RFC 9562 method 1), so
+        values sort by creation order even when made in the same millisecond. UUIDs are identifiers,
+        not secrets or passwords.
       </p>
     </div>
   )

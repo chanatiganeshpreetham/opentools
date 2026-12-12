@@ -1,5 +1,13 @@
 # Local/self-hosted setup. No API keys or external services required.
 # Usage: docker compose up --build   → http://localhost:8080
+
+# Rotate container logs: Docker's default json-file driver grows without limit.
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   backend:
     build: ./backend
@@ -15,16 +23,42 @@ services:
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     restart: unless-stopped
+    # Resource limits, sized for a small shared host (about 3.8 GB RAM) so one noisy job cannot starve its neighbours.
+    # Memory: up to OPENTOOLS_MAX_CONCURRENT_JOBS (2) jobs, each capped at 1024 MB address space (RLIMIT_AS, an upper
+    # bound on resident memory) for a 50 MB PDF plus qpdf, and the /jobs (512 MB) and /tmp (64 MB) tmpfs pages are
+    # charged to this cgroup too. 1.5 GB covers realistic peaks (a 50 MB PDF is a few hundred MB resident) with room
+    # for uvicorn (~100 MB); the theoretical worst case is deliberately not reserved. memswap_limit equal to
+    # mem_limit disables swap: a runaway job is killed quickly instead of thrashing the host.
+    # pids: uvicorn threads, one spawned worker and one qpdf process per job, with headroom.
+    # cpus: leaves the rest of the host to its other tenants; the 120 s job timeout is generous for 50 MB at 2 CPUs.
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    pids_limit: 128
+    cpus: 2.0
+    logging: *default-logging
     # no ports published: reachable only from the web service
   web:
-    build: ./frontend
+    build:
+      context: ./frontend
+      args:
+        # Public origin baked into sitemap.xml and canonical URLs (deploy.sh sets it from DEPLOY_DOMAIN). Optional.
+        SITE_URL: ${SITE_URL:-}
     ports:
       - "8080:8080"
     depends_on:
       backend:
         condition: service_healthy
     read_only: true
-    tmpfs: [/tmp]
+    tmpfs:
+      - /tmp:size=192m
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     restart: unless-stopped
+    # Nginx itself needs little. The memory budget is dominated by request-body buffering: uploads (up to 55 MB) are
+    # written to /tmp, a tmpfs counted against this cgroup, so /tmp is capped (3 concurrent maximum-size uploads) and
+    # mem_limit covers that cap plus the Nginx processes.
+    mem_limit: 320m
+    memswap_limit: 320m
+    pids_limit: 64
+    cpus: 1.0
+    logging: *default-logging

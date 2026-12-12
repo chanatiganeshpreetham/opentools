@@ -299,9 +299,9 @@ test('optimize (server): reduces a redundant PDF, keeps pages; rejects encrypted
     )
   }
   await open(page, 'optimize-pdf')
-  await expect(page.getByText('Server tool.')).toBeVisible()
+  await expect(page.getByRole('heading', { name: /Your PDF is uploaded/ })).toBeVisible()
   await upload(page, [file('big.pdf', Buffer.from(await d.save({ useObjectStreams: false })))])
-  await page.getByRole('button', { name: 'Upload and optimize' }).click()
+  await page.getByRole('button', { name: 'Upload and compress' }).click()
   await expect(page.getByText(/% smaller/)).toBeVisible()
   expect(await widths(await download(page))).toEqual([200, 201, 202])
 
@@ -310,15 +310,15 @@ test('optimize (server): reduces a redundant PDF, keeps pages; rejects encrypted
   enc.addPage([100, 100])
   enc.encrypt({ userPassword: 'x', ownerPassword: 'y' })
   await upload(page, [file('locked.pdf', Buffer.from(await enc.save()))])
-  await page.getByRole('button', { name: 'Upload and optimize' }).click()
+  await page.getByRole('button', { name: 'Upload and compress' }).click()
   await expect(page.getByRole('alert')).toContainText('password-protected')
 })
 
 test('every PDF tool shows its processing mode and privacy statement', async ({ page }) => {
   for (const [id, mode] of [
-    ['merge-pdf', 'Local'],
-    ['pdf-to-images', 'Local'],
-    ['optimize-pdf', 'Server'],
+    ['merge-pdf', 'On your device'],
+    ['pdf-to-images', 'On your device'],
+    ['optimize-pdf', 'Uploads to our server'],
   ] as const) {
     await page.goto(`/tools/${id}`)
     await expect(page.getByText(`Processing mode: ${mode}`)).toBeVisible()

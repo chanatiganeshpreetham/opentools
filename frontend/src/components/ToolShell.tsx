@@ -1,7 +1,8 @@
 import { useEffect, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import type { ToolDefinition } from '../api/client'
-import { catalog, groupLabel, groupOf, relatedTools } from '../lib/site/catalog'
+import { relatedFor } from '../lib/related'
+import { catalog, groupLabel, groupOf } from '../lib/site/catalog'
 import { toolDescription, toolTitle } from '../lib/site/meta'
 import { recordRecent } from '../lib/site/saved'
 import FavoriteButton from './FavoriteButton'
@@ -11,9 +12,22 @@ import { useDocumentMeta } from './useDocumentMeta'
 const KNOWN: ReadonlySet<string> = new Set(catalog.map((t) => t.id))
 
 export const MODE_EXPLANATION: Record<ToolDefinition['processing_mode'], string> = {
-  browser: 'Your files stay on this device. Nothing is uploaded.',
-  backend: 'Your file is uploaded to the server and deleted after processing.',
-  hybrid: 'Runs locally unless you choose server processing.',
+  browser: 'Your files stay on your device. Nothing is uploaded.',
+  backend: 'Your file is uploaded to our server and deleted after processing.',
+  hybrid: 'Runs on your device unless you choose server processing.',
+}
+
+/** Tools that work on typed or pasted text, where "files" would be the wrong word. */
+function isTextTool(tool: ToolDefinition): boolean {
+  if (tool.processing_mode !== 'browser') return false
+  if (tool.category !== 'developer') return false
+  return !tool.input_formats.some((f) => f.startsWith('image/') || f === 'application/octet-stream')
+}
+
+export function modeExplanation(tool: ToolDefinition): string {
+  return isTextTool(tool)
+    ? 'Your text stays in this browser tab. Nothing is uploaded.'
+    : MODE_EXPLANATION[tool.processing_mode]
 }
 
 /** Consistent layout for every tool page: heading, mode, the tool, limits, privacy, related tools. */
@@ -28,7 +42,7 @@ export default function ToolShell({
   useEffect(() => {
     if (tool.availability === 'available') recordRecent(tool.id, KNOWN)
   }, [tool.id, tool.availability])
-  const related = relatedTools(tool)
+  const related = relatedFor(tool, 4)
   return (
     <article>
       <nav aria-label="Breadcrumb" className="text-sm text-slate-700">
@@ -57,7 +71,7 @@ export default function ToolShell({
       >
         <ModeBadge mode={tool.processing_mode} />
         <span className="min-w-0 flex-1 basis-56 text-sm text-slate-700">
-          {MODE_EXPLANATION[tool.processing_mode]}
+          {modeExplanation(tool)}
         </span>
       </p>
       {tool.availability === 'planned' && (

@@ -165,3 +165,11 @@ rejected with a message that points to Unlock PDF.
 
 Tests: `backend/tests/test_lock.py` (stand-in qpdf built on pypdf and `cryptography`; error paths, secrecy, cleanup, limits),
 `test_attempts.py`, and `test_lock_qpdf.py` (real qpdf with qpdf and pypdf as oracles; skipped if the binary is missing, fails in CI if missing).
+
+## Compare two PDFs (2026-12-12): IMPLEMENTED locally, awaiting review
+
+`compare-pdfs` (`lib/pdf/compare.ts`) extracts text with the existing pdf.js text extractor and diffs lines with the existing
+Myers diff, keeping the page of each line. Blank lines are ignored. It flags layout-only differences (same words after removing
+spaces and line breaks), different page counts, and PDFs with no text (scans; no OCR). It does not compare images, fonts or
+layout. Oracle: Python dynamic-programming LCS length on 120 random pairs (unchanged = LCS, both sides reconstructed, pages
+tracked). Up to 2000 changed lines (the diff library's limit). Playwright covers changed, identical, scanned and damaged inputs.

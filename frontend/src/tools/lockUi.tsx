@@ -1,5 +1,7 @@
 import { useId, useState, type ReactNode } from 'react'
-import { CheckIcon, CloudIcon } from '../components/Icons'
+import { CheckIcon } from '../components/Icons'
+import NextStep from '../components/NextStep'
+import ServerBanner from '../components/ServerBanner'
 import { formatBytes } from '../lib/pdf/limits'
 import { btnPrimary, btnSecondary } from './shared'
 
@@ -137,34 +139,26 @@ export function passwordBytes(pw: string): number {
   return new TextEncoder().encode(pw).length
 }
 
-/** Prominent server disclosure shown before any file or password is entered. */
+/** Server disclosure shown before any file or password is entered: one short banner plus Details. */
 export function ServerNotice({ tool }: { tool: LockTool }) {
   return (
-    <section
-      aria-labelledby={`${tool}-server-h`}
-      className="rounded-lg border border-slate-400 bg-white p-4"
+    <ServerBanner
+      id={`${tool}-server-h`}
+      heading="Your PDF and password are uploaded"
+      details={
+        <p>
+          The work is done on the OpenTools server, over an encrypted connection. The file and
+          password are used only for this request: the temporary working folder is deleted as soon
+          as the result is sent (or after an error), and a safety sweep removes anything left within
+          30 minutes. We do not log passwords or file contents, and nothing is sent to other
+          services. Nothing is uploaded until you press the button. Browser tools on this site never
+          upload files.
+        </p>
+      }
     >
-      <h2
-        id={`${tool}-server-h`}
-        className="flex flex-wrap items-center gap-2 text-base font-semibold"
-      >
-        <span className="inline-flex items-center gap-1 rounded-full border border-amber-700 bg-amber-50 px-2.5 py-0.5 text-sm font-medium text-amber-900">
-          <span className="[&>svg]:h-4 [&>svg]:w-4">
-            <CloudIcon />
-          </span>
-          <span className="sr-only">Processing mode: </span>Server
-        </span>
-        Your PDF and password are uploaded
-      </h2>
-      <p className="mt-2 text-sm text-slate-800">
-        This tool uploads your PDF and password to the OpenTools server, over an encrypted
-        connection, because the work is done there. Files and passwords are used only for this
-        request and are not kept: the temporary working folder is deleted as soon as the result is
-        sent (or after an error), and a safety sweep removes anything left within 30 minutes. We do
-        not log passwords or file contents. Nothing is uploaded until you press the button. Browser
-        tools on this site never upload files.
-      </p>
-    </section>
+      They are sent to our server over an encrypted connection, deleted as soon as you download the
+      result, and always removed within 30 minutes. We do not log them.
+    </ServerBanner>
   )
 }
 
@@ -315,6 +309,7 @@ export function LockResult(props: {
           Process another file
         </button>
       </div>
+      <NextStep />
     </section>
   )
 }

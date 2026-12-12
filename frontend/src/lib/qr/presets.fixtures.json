@@ -1,0 +1,16 @@
+{
+  "enc": [
+    { "in": "Hello World", "out": "Hello%20World" },
+    { "in": "a&b=c", "out": "a%26b%3Dc" },
+    { "in": "100% sure", "out": "100%25%20sure" },
+    { "in": "line1\nline2", "out": "line1%0D%0Aline2" },
+    { "in": "café 日本語 😀", "out": "caf%C3%A9%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20%F0%9F%98%80" },
+    { "in": "plus+sign", "out": "plus%2Bsign" },
+    { "in": "!'()*~._-", "out": "!'()*~._-" },
+    { "in": "semi;colon,comma", "out": "semi%3Bcolon%2Ccomma" },
+    { "in": "#hash?q", "out": "%23hash%3Fq" },
+    { "in": "tab\there", "out": "tab%09here" },
+    { "in": "", "out": "" },
+    { "in": "x y  z", "out": "x%20y%20%20z" }
+  ]
+}

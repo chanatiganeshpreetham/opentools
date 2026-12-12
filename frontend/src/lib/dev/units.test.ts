@@ -1,6 +1,6 @@
 // @vitest-environment node
 import fixtures from './units.fixtures.json'
-import { CATEGORIES, convert, formatRat, parseDecimal, rat } from './units'
+import { CATEGORIES, convert, formatRat, parseDecimal, rat, type Rat } from './units'
 import { DevError } from './errors'
 
 const err = (fn: () => unknown) => {
@@ -71,8 +71,9 @@ describe('input handling', () => {
     expect(parseDecimal('.5')).toEqual(rat(1n, 2n))
     expect(parseDecimal('1e-3')).toEqual(rat(1n, 1000n))
     expect(parseDecimal('-0')).toEqual(rat(0n))
-    for (const bad of ['', ' ', 'abc', '1.2.3', 'e5', '--1', '1e', '0x10', 'NaN', 'Infinity'])
+    for (const bad of ['', ' ', 'abc', 'e5', '--1', '1e', '0x10', 'NaN', 'Infinity'])
       expect(err(() => parseDecimal(bad))).toContain('Enter a number')
+    expect(err(() => parseDecimal('1.2.3'))).toContain('Could not read this number')
     expect(err(() => parseDecimal('1e999'))).toContain('exponent')
     expect(err(() => parseDecimal('9'.repeat(500)))).toContain('too many digits')
   })
@@ -87,5 +88,62 @@ describe('input handling', () => {
     expect(err(() => convert('nope', 'm', 'm', '1'))).toContain('same category')
     expect(err(() => convert('length', 'm', 'km', '1', 16))).toContain('0 to 15')
     expect(convert('length', 'm', 'km', '1e300', 2).text.length).toBeGreaterThan(290)
+  })
+})
+
+describe('decimal comma and thousands separators (never guess)', () => {
+  const ok: Array<[string, Rat]> = [
+    ['1,5', rat(3n, 2n)],
+    ['1.5', rat(3n, 2n)],
+    ['-1,5', rat(-3n, 2n)],
+    ['+1,5', rat(3n, 2n)],
+    [',5', rat(1n, 2n)],
+    ['0,125', rat(1n, 8n)],
+    ['12,34567', rat(1234567n, 100000n)],
+    ['1,234.56', rat(123456n, 100n)],
+    ['1.234,56', rat(123456n, 100n)],
+    ['1,234,567', rat(1234567n)],
+    ['1.234.567', rat(1234567n)],
+    ['1,234,567.5', rat(12345675n, 10n)],
+    ['1.234.567,5', rat(12345675n, 10n)],
+    ['1 234,5', rat(12345n, 10n)],
+    ['1 234 567', rat(1234567n)],
+    ['1\u00a0234.5', rat(12345n, 10n)],
+    ['1.234', rat(1234n, 1000n)],
+    ['1e3', rat(1000n)],
+    ['1,5e3', rat(1500n)],
+    ['  2,5  ', rat(5n, 2n)],
+    ['1_000', rat(1000n)],
+  ]
+  for (const [text, want] of ok)
+    it(`reads ${JSON.stringify(text)}`, () => expect(parseDecimal(text)).toEqual(want))
+
+  const rejected = [
+    '1,2,3',
+    '1,23,456',
+    '1,234.5,6',
+    '1.234.56,7',
+    '12,34,567',
+    '1 2 3',
+    '1,5,',
+    '1.,5',
+    '1,234,56',
+    '1, 5',
+    '1 234 5',
+  ]
+  for (const text of rejected)
+    it(`rejects ${JSON.stringify(text)} instead of guessing`, () =>
+      expect(err(() => parseDecimal(text))).toMatch(/Could not read this number|Enter a number/))
+  it('rejects the ambiguous "1,234" with an explanation of both readings', () => {
+    const m = err(() => parseDecimal('1,234'))
+    expect(m).toContain('1.234')
+    expect(m).toContain('1234')
+  })
+  it('Celsius to Fahrenheit: 1,5 C is 34.7 F, not 59 F (independent oracle 1.5 * 9 / 5 + 32)', () => {
+    expect(convert('temperature', 'C', 'F', '1,5', 6).text).toBe(String(1.5 * 1.8 + 32))
+    expect(convert('temperature', 'C', 'F', '1,5', 6).text).toBe(
+      convert('temperature', 'C', 'F', '1.5', 6).text,
+    )
+    expect(err(() => convert('temperature', 'C', 'F', '1,234', 6))).toContain('could mean')
   })
 })

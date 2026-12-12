@@ -2,9 +2,12 @@ import type { ToolDefinition } from '../api/client'
 import { CloudIcon, LockIcon } from './Icons'
 
 const LABELS: Record<ToolDefinition['processing_mode'], { text: string; hint: string }> = {
-  browser: { text: 'Local', hint: 'Runs in your browser. Files are not uploaded.' },
-  backend: { text: 'Server', hint: 'Files are uploaded and deleted after processing.' },
-  hybrid: { text: 'Hybrid', hint: 'Local where possible; server only when you choose.' },
+  browser: { text: 'On your device', hint: 'Runs in your browser. Files are not uploaded.' },
+  backend: {
+    text: 'Uploads to our server',
+    hint: 'Files are uploaded and deleted after processing.',
+  },
+  hybrid: { text: 'Device or server', hint: 'Local where possible; server only when you choose.' },
 }
 
 /** Mode is always shown as text plus an icon, never by colour alone. */

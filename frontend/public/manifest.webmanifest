@@ -1,7 +1,7 @@
 {
   "name": "OpenTools",
   "short_name": "OpenTools",
-  "description": "Free, privacy-first, open-source online utilities.",
+  "description": "Free, privacy-first online tools for PDFs, images, text, data and developers.",
   "start_url": "/",
   "display": "browser",
   "background_color": "#f8fafc",

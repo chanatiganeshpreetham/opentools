@@ -169,3 +169,15 @@ describe('zones and helpers', () => {
     expect(relativeTime(now, now)).toBe('now')
   })
 })
+
+describe('offset note (QA D3)', () => {
+  it('reports usedZone only when the text has no offset', () => {
+    expect(dateTextToEpoch('2024-02-29T12:00:00Z', 'Asia/Kolkata').usedZone).toBe(false)
+    expect(dateTextToEpoch('2024-02-29T12:00:00+01:00', 'Asia/Kolkata').usedZone).toBe(false)
+    expect(dateTextToEpoch('2024-02-29T12:00:00-0530', 'Asia/Kolkata').usedZone).toBe(false)
+    expect(dateTextToEpoch('2024-02-29 12:00:00', 'Asia/Kolkata').usedZone).toBe(true)
+    expect(dateTextToEpoch('2024-02-29T12:00:00+01:00', 'Asia/Kolkata').ms).toBe(
+      Date.UTC(2024, 1, 29, 11),
+    )
+  })
+})

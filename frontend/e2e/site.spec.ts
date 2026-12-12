@@ -26,7 +26,7 @@ test('home is grouped, searchable by keyword, and filter state lives in the URL'
   await page.getByLabel('Search tools').fill('zzzzqq')
   await expect(page.getByText(/No tools match/)).toBeVisible()
   await page.getByRole('button', { name: 'Clear search and filters' }).click()
-  await expect(page.getByRole('link', { name: 'Merge PDF' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Merge PDF' }).first()).toBeVisible()
 })
 
 test('the / key focuses search, but not while typing in another field', async ({ page }) => {
@@ -44,7 +44,7 @@ test('browser-only tools still open and run when the API is unreachable', async 
   await page.goto('/tools/uuid-generator')
   await expect(page.getByRole('heading', { level: 1, name: 'UUID generator' })).toBeVisible()
   await page.goto('/')
-  await expect(page.getByRole('link', { name: 'Merge PDF' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Merge PDF' }).first()).toBeVisible()
 })
 
 for (const t of available) {
@@ -127,7 +127,10 @@ test('dark theme: choice persists, applies before paint, and keeps readable text
 })
 
 test('system dark preference is honoured when no choice is saved', async ({ browser }) => {
-  const ctx = await browser.newContext({ colorScheme: 'dark', baseURL: 'http://localhost:4173' })
+  const ctx = await browser.newContext({
+    colorScheme: 'dark',
+    baseURL: process.env.E2E_BASE_URL ?? 'http://localhost:4173',
+  })
   const page: Page = await ctx.newPage()
   await page.goto('/')
   await expect(page.locator('html')).toHaveClass(/dark/)

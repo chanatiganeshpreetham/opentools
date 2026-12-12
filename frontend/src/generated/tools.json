@@ -287,6 +287,62 @@
   {
     "availability": "available",
     "category": "developer",
+    "description": "Work out body mass index in metric or imperial units and see the WHO adult category. A screening number, not medical advice.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "bmi-calculator",
+    "input_formats": [],
+    "keywords": [
+      "body mass index",
+      "weight",
+      "height",
+      "health",
+      "who"
+    ],
+    "limits": {
+      "max_file_mb": null,
+      "max_files": null,
+      "notes": "Runs on small inputs; nothing is uploaded, so limits come from your device."
+    },
+    "multi_file": false,
+    "name": "BMI calculator",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Shift letters by any amount (ROT13 included) to encode or decode a message. A puzzle, not encryption.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "caesar-cipher",
+    "input_formats": [
+      "text/plain"
+    ],
+    "keywords": [
+      "rot13",
+      "caesar",
+      "shift cipher",
+      "cipher",
+      "decode"
+    ],
+    "limits": {
+      "max_file_mb": null,
+      "max_files": null,
+      "notes": "Runs on small inputs; nothing is uploaded, so limits come from your device."
+    },
+    "multi_file": false,
+    "name": "Caesar cipher and ROT13",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
     "description": "Convert between HEX, RGB, HSL, HWB and OKLCH, and check WCAG contrast.",
     "docs_ref": "docs/TOOLS_DEVELOPER.md",
     "id": "color-converter",
@@ -462,6 +518,35 @@
     },
     "multi_file": false,
     "name": "Date calculator",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Find a sale price after one or two percentage discounts and optional tax, or work back to the original price.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "discount-calculator",
+    "input_formats": [],
+    "keywords": [
+      "sale",
+      "percent off",
+      "price",
+      "markdown",
+      "vat",
+      "tax",
+      "coupon"
+    ],
+    "limits": {
+      "max_file_mb": null,
+      "max_files": null,
+      "notes": "Runs on small inputs; nothing is uploaded, so limits come from your device."
+    },
+    "multi_file": false,
+    "name": "Discount and sale price calculator",
     "output_formats": [
       "text/plain"
     ],
@@ -820,6 +905,33 @@
   {
     "availability": "available",
     "category": "developer",
+    "description": "Generate repeatable placeholder text by paragraphs, sentences or words; the same seed always gives the same text.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "lorem-ipsum",
+    "input_formats": [],
+    "keywords": [
+      "lorem",
+      "placeholder",
+      "dummy text",
+      "filler",
+      "mock text"
+    ],
+    "limits": {
+      "max_file_mb": null,
+      "max_files": null,
+      "notes": "Runs on small inputs; nothing is uploaded, so limits come from your device."
+    },
+    "multi_file": false,
+    "name": "Lorem ipsum generator",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
     "description": "Write Markdown, see a safe live preview, and copy or download the HTML.",
     "docs_ref": "docs/TOOLS_DEVELOPER.md",
     "id": "markdown-preview",
@@ -849,6 +961,35 @@
   {
     "availability": "available",
     "category": "developer",
+    "description": "Translate text to international Morse code and back, using the ITU table.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "morse-code",
+    "input_formats": [
+      "text/plain"
+    ],
+    "keywords": [
+      "morse",
+      "dots and dashes",
+      "sos",
+      "telegraph",
+      "itu"
+    ],
+    "limits": {
+      "max_file_mb": null,
+      "max_files": null,
+      "notes": "Runs on small inputs; nothing is uploaded, so limits come from your device."
+    },
+    "multi_file": false,
+    "name": "Morse code translator",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
     "description": "Convert whole numbers between binary, octal, decimal, hex and any base up to 36.",
     "docs_ref": "docs/TOOLS_DEVELOPER.md",
     "id": "number-base-converter",
@@ -870,6 +1011,35 @@
     },
     "multi_file": false,
     "name": "Number base converter",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Write a whole number in English words, as a cardinal or ordinal, in American or British style.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "number-to-words",
+    "input_formats": [
+      "text/plain"
+    ],
+    "keywords": [
+      "number to text",
+      "spell number",
+      "cheque",
+      "ordinal",
+      "cardinal"
+    ],
+    "limits": {
+      "max_file_mb": null,
+      "max_files": null,
+      "notes": "Runs on small inputs; nothing is uploaded, so limits come from your device."
+    },
+    "multi_file": false,
+    "name": "Number to words",
     "output_formats": [
       "text/plain"
     ],
@@ -934,7 +1104,7 @@
   {
     "availability": "available",
     "category": "developer",
-    "description": "Make a QR code for text, a link or a Wi-Fi network; download it as SVG or PNG.",
+    "description": "Make a QR code for a link, text, Wi-Fi network, contact card, email, phone number, SMS or map location; download it as SVG or PNG.",
     "docs_ref": "docs/TOOLS_DEVELOPER.md",
     "id": "qr-generator",
     "input_formats": [
@@ -1028,6 +1198,95 @@
   {
     "availability": "available",
     "category": "developer",
+    "description": "Convert numbers from 1 to 3999 to Roman numerals and back, with strict standard-form checking.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "roman-numerals",
+    "input_formats": [
+      "text/plain"
+    ],
+    "keywords": [
+      "roman",
+      "numerals",
+      "mcmxciv",
+      "xiv"
+    ],
+    "limits": {
+      "max_file_mb": null,
+      "max_files": null,
+      "notes": "Runs on small inputs; nothing is uploaded, so limits come from your device."
+    },
+    "multi_file": false,
+    "name": "Roman numeral converter",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Turn titles into clean URL slugs: accents removed, spaces and symbols replaced with hyphens, optional length limit.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "slug-generator",
+    "input_formats": [
+      "text/plain"
+    ],
+    "keywords": [
+      "slug",
+      "url slug",
+      "permalink",
+      "kebab",
+      "seo url",
+      "friendly url"
+    ],
+    "limits": {
+      "max_file_mb": null,
+      "max_files": null,
+      "notes": "Runs on small inputs; nothing is uploaded, so limits come from your device."
+    },
+    "multi_file": false,
+    "name": "Slug generator",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Escape or unescape text for JSON, JavaScript, CSV fields and SQL text literals (formatting only).",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "string-escape",
+    "input_formats": [
+      "text/plain"
+    ],
+    "keywords": [
+      "escape",
+      "unescape",
+      "backslash",
+      "quote",
+      "json string",
+      "csv field",
+      "sql"
+    ],
+    "limits": {
+      "max_file_mb": null,
+      "max_files": null,
+      "notes": "Runs on small inputs; nothing is uploaded, so limits come from your device."
+    },
+    "multi_file": false,
+    "name": "String escape and unescape",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
     "description": "Change text to UPPER, lower, Title or Sentence case, or to camelCase and snake_case.",
     "docs_ref": "docs/TOOLS_TEXT.md",
     "id": "text-case-converter",
@@ -1087,6 +1346,37 @@
   {
     "availability": "available",
     "category": "developer",
+    "description": "Convert text to hexadecimal or binary bytes (UTF-8) and back.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "text-hex-binary",
+    "input_formats": [
+      "text/plain"
+    ],
+    "keywords": [
+      "hex",
+      "hexadecimal",
+      "binary",
+      "bytes",
+      "utf-8",
+      "ascii",
+      "encode"
+    ],
+    "limits": {
+      "max_file_mb": null,
+      "max_files": null,
+      "notes": "Runs on small inputs; nothing is uploaded, so limits come from your device."
+    },
+    "multi_file": false,
+    "name": "Text to hex and binary",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
     "description": "Convert Unix time and ISO 8601 dates, in UTC or any IANA time zone.",
     "docs_ref": "docs/TOOLS_DEVELOPER.md",
     "id": "timestamp-converter",
@@ -1108,6 +1398,62 @@
     },
     "multi_file": false,
     "name": "Unix timestamp converter",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Convert a date and time between time zones, with daylight saving shown and warnings when a local time does not exist or happens twice.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "timezone-converter",
+    "input_formats": [],
+    "keywords": [
+      "time zone",
+      "timezone",
+      "world clock",
+      "meeting planner",
+      "dst",
+      "utc",
+      "gmt"
+    ],
+    "limits": {
+      "max_file_mb": null,
+      "max_files": null,
+      "notes": "Runs on small inputs; nothing is uploaded, so limits come from your device."
+    },
+    "multi_file": false,
+    "name": "Time zone converter",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Add a tip to a bill and split the total between people, to the cent, so the shares add up exactly.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "tip-calculator",
+    "input_formats": [],
+    "keywords": [
+      "tip",
+      "gratuity",
+      "split bill",
+      "restaurant",
+      "share"
+    ],
+    "limits": {
+      "max_file_mb": null,
+      "max_files": null,
+      "notes": "Runs on small inputs; nothing is uploaded, so limits come from your device."
+    },
+    "multi_file": false,
+    "name": "Tip and split bill calculator",
     "output_formats": [
       "text/plain"
     ],
@@ -1299,7 +1645,7 @@
   {
     "availability": "available",
     "category": "image",
-    "description": "Convert between JPEG, PNG and WebP.",
+    "description": "Change a picture to JPG, PNG or WebP.",
     "docs_ref": "docs/TOOLS_IMAGES.md",
     "id": "convert-image",
     "input_formats": [
@@ -1311,9 +1657,16 @@
     "keywords": [
       "jpg to png",
       "png to jpg",
-      "webp",
+      "jpeg to png",
+      "png to jpeg",
+      "webp to jpg",
+      "webp to png",
+      "jpg",
       "jpeg",
-      "change format"
+      "png",
+      "webp",
+      "change format",
+      "convert image format"
     ],
     "limits": {
       "max_file_mb": 100,
@@ -1321,7 +1674,7 @@
       "notes": "Up to 100 megapixels per image. Limits depend on your device memory."
     },
     "multi_file": true,
-    "name": "Convert image format",
+    "name": "Convert image (JPG, PNG, WebP)",
     "output_formats": [
       "image/jpeg",
       "image/png",
@@ -1467,6 +1820,48 @@
   {
     "availability": "available",
     "category": "image",
+    "description": "Turn an image into Base64 text or a data URI for CSS, HTML or Markdown, or turn Base64 text back into an image you can download.",
+    "docs_ref": "docs/TOOLS_IMAGES.md",
+    "id": "image-to-base64",
+    "input_formats": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "image/gif",
+      "image/bmp",
+      "image/avif",
+      "image/svg+xml",
+      "text/plain"
+    ],
+    "keywords": [
+      "base64",
+      "data uri",
+      "data url",
+      "inline image",
+      "embed image",
+      "encode"
+    ],
+    "limits": {
+      "max_file_mb": 20,
+      "max_files": 1,
+      "notes": "Base64 text is about one third larger than the image."
+    },
+    "multi_file": false,
+    "name": "Image to Base64 / data URI",
+    "output_formats": [
+      "text/plain",
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "image/gif",
+      "image/svg+xml"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "image",
     "description": "Strip EXIF, GPS location and other hidden data without re-encoding.",
     "docs_ref": "docs/TOOLS_IMAGES.md",
     "id": "remove-image-metadata",
@@ -1570,6 +1965,37 @@
   {
     "availability": "available",
     "category": "image",
+    "description": "Draw an SVG as a PNG at the size you choose, with a transparent, white or coloured background. Scripts in the SVG never run and files that point to outside addresses are refused.",
+    "docs_ref": "docs/TOOLS_IMAGES.md",
+    "id": "svg-to-png",
+    "input_formats": [
+      "image/svg+xml",
+      "text/plain"
+    ],
+    "keywords": [
+      "svg",
+      "png",
+      "rasterize",
+      "vector to png",
+      "convert svg",
+      "export svg"
+    ],
+    "limits": {
+      "max_file_mb": 5,
+      "max_files": 1,
+      "notes": "Up to 16384 pixels per side and 36 million pixels in total."
+    },
+    "multi_file": false,
+    "name": "SVG to PNG",
+    "output_formats": [
+      "image/png"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "image",
     "description": "Add a text or logo watermark to photos, with position, size and opacity.",
     "docs_ref": "docs/TOOLS_IMAGES.md",
     "id": "watermark-image",
@@ -1597,6 +2023,36 @@
       "image/jpeg",
       "image/png",
       "image/webp"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "pdf",
+    "description": "Find the text differences between two PDFs, line by line, with the page of each change. Compares text only: not images, fonts or layout, and scanned PDFs have no text to compare.",
+    "docs_ref": "docs/TOOLS_PDF.md",
+    "id": "compare-pdfs",
+    "input_formats": [
+      "application/pdf"
+    ],
+    "keywords": [
+      "compare pdf",
+      "pdf diff",
+      "difference",
+      "changes",
+      "redline",
+      "contract"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": 2,
+      "notes": "Limits depend on your device memory. Up to 2000 changed lines are compared at once."
+    },
+    "multi_file": true,
+    "name": "Compare two PDFs",
+    "output_formats": [
+      "text/plain"
     ],
     "privacy": "Runs entirely in your browser. Your files are not uploaded.",
     "processing_mode": "browser"
@@ -1658,7 +2114,7 @@
   {
     "availability": "available",
     "category": "pdf",
-    "description": "Combine JPEG, PNG or WebP images into one PDF.",
+    "description": "Put one or more pictures (JPG, PNG or WebP) into a single PDF.",
     "docs_ref": "docs/TOOLS_PDF.md",
     "id": "images-to-pdf",
     "input_formats": [
@@ -1668,7 +2124,10 @@
     ],
     "keywords": [
       "jpg to pdf",
+      "jpeg to pdf",
       "png to pdf",
+      "image to pdf",
+      "images to pdf",
       "photo to pdf",
       "picture to pdf"
     ],
@@ -1678,7 +2137,7 @@
       "notes": "Limits depend on your device memory; very large files may fail in the browser."
     },
     "multi_file": true,
-    "name": "Images to PDF",
+    "name": "JPG / PNG to PDF",
     "output_formats": [
       "application/pdf"
     ],
@@ -1716,7 +2175,7 @@
   {
     "availability": "available",
     "category": "pdf",
-    "description": "Structural optimization: recompresses content streams and removes duplicate or unused objects. Images are never recompressed, so image-heavy PDFs may not shrink.",
+    "description": "Make a PDF smaller without losing quality. Photo-heavy or scanned files may stay about the same size.",
     "docs_ref": "docs/TOOLS_PDF.md",
     "id": "optimize-pdf",
     "input_formats": [
@@ -1725,8 +2184,12 @@
     "keywords": [
       "compress pdf",
       "reduce pdf size",
+      "make pdf smaller",
       "shrink pdf",
-      "lossless"
+      "optimize pdf",
+      "optimise pdf",
+      "lossless",
+      "email size"
     ],
     "limits": {
       "max_file_mb": 50,
@@ -1734,7 +2197,7 @@
       "notes": "Up to 1000 pages. Encrypted PDFs are rejected: use Unlock PDF first."
     },
     "multi_file": false,
-    "name": "Optimize PDF (lossless)",
+    "name": "Compress PDF",
     "output_formats": [
       "application/pdf"
     ],
@@ -1832,7 +2295,7 @@
   {
     "availability": "available",
     "category": "pdf",
-    "description": "Render PDF pages as PNG or JPEG images.",
+    "description": "Turn each page of a PDF into a JPG or PNG picture.",
     "docs_ref": "docs/TOOLS_PDF.md",
     "id": "pdf-to-images",
     "input_formats": [
@@ -1842,6 +2305,9 @@
       "pdf to png",
       "pdf to jpg",
       "pdf to jpeg",
+      "pdf to image",
+      "pdf to images",
+      "pdf to picture",
       "convert pdf",
       "render"
     ],
@@ -1851,7 +2317,7 @@
       "notes": "Limits depend on your device memory; very large files may fail in the browser."
     },
     "multi_file": false,
-    "name": "PDF to images",
+    "name": "PDF to JPG / PNG",
     "output_formats": [
       "image/png",
       "image/jpeg",
@@ -1892,7 +2358,7 @@
   {
     "availability": "available",
     "category": "pdf",
-    "description": "Adds a password that is required to open the PDF, using AES-256 encryption. Optional print, copy and edit restrictions are requests that some PDF programs ignore; only the open password protects the contents. A forgotten password cannot be recovered.",
+    "description": "Lock a PDF with a password. Anyone who opens it will need the password; we cannot recover it if you forget it.",
     "docs_ref": "docs/TOOLS_PDF.md",
     "id": "protect-pdf",
     "input_formats": [
@@ -1910,7 +2376,7 @@
       "notes": "Up to 1000 pages. Password up to 127 bytes. PDFs that already have a password must be unlocked first. Very old PDF viewers may not open AES-256."
     },
     "multi_file": false,
-    "name": "Protect PDF (add password)",
+    "name": "Protect PDF",
     "output_formats": [
       "application/pdf"
     ],
@@ -2005,7 +2471,7 @@
   {
     "availability": "available",
     "category": "pdf",
-    "description": "Saves a copy of a PDF without its password. You must know the current password; this tool cannot find, guess or recover passwords. Files that open without a password but have usage restrictions can be saved without those restrictions.",
+    "description": "Remove the password from a PDF you already have the password for. This tool cannot guess or recover passwords.",
     "docs_ref": "docs/TOOLS_PDF.md",
     "id": "unlock-pdf",
     "input_formats": [
@@ -2023,7 +2489,7 @@
       "notes": "Up to 1000 pages. One password attempt per request; repeated wrong passwords are temporarily blocked. Certificate-encrypted PDFs are not supported. Digital signatures become invalid."
     },
     "multi_file": false,
-    "name": "Unlock PDF (remove password)",
+    "name": "Unlock PDF",
     "output_formats": [
       "application/pdf"
     ],

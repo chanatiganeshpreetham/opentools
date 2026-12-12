@@ -257,17 +257,20 @@ export function zonedToEpoch(
 }
 
 /** Parse date text, using `zone` when the text has no explicit offset. */
-export function dateTextToEpoch(text: string, zone: string): { ms: number; note: string } {
+export function dateTextToEpoch(
+  text: string,
+  zone: string,
+): { ms: number; note: string; usedZone: boolean } {
   const p = parseDateText(text)
   const msFrac = ((p.ms % 1000) + 1000) % 1000
-  if (p.offsetMin !== null) return { ms: p.ms - p.offsetMin * 60000, note: '' }
+  if (p.offsetMin !== null) return { ms: p.ms - p.offsetMin * 60000, note: '', usedZone: false }
   const r = zonedToEpoch(p.fields, zone, msFrac)
   const note = r.ambiguous
     ? 'This local time happens twice (clocks go back); the earlier one is used.'
     : r.skipped
       ? 'This local time does not exist (clocks jump forward); it was moved forward.'
       : ''
-  return { ms: r.ms, note }
+  return { ms: r.ms, note, usedZone: true }
 }
 
 export function relativeTime(epochMs: number, nowMs = Date.now()): string {

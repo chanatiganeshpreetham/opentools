@@ -60,6 +60,8 @@ def test_image_tools_are_local_and_available() -> None:
         "favicon-maker",
         "convert-image",
         "remove-image-metadata",
+        "image-to-base64",
+        "svg-to-png",
     }
     for t in tools:
         assert t.processing_mode.value == "browser"
@@ -103,6 +105,18 @@ def test_developer_tools_are_local_and_available() -> None:
         "password-generator",
         "hash-generator",
         "text-diff",
+        "timezone-converter",
+        "bmi-calculator",
+        "discount-calculator",
+        "tip-calculator",
+        "text-hex-binary",
+        "morse-code",
+        "caesar-cipher",
+        "roman-numerals",
+        "number-to-words",
+        "slug-generator",
+        "string-escape",
+        "lorem-ipsum",
     }
     for t in tools:
         assert t.processing_mode.value == "browser"
@@ -127,6 +141,7 @@ def test_pdf_tools_registered() -> None:
         "unlock-pdf",
         "pdf-extract-text",
         "pdf-page-numbers",
+        "compare-pdfs",
     }
 
 

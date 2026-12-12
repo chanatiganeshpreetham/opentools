@@ -23,9 +23,88 @@ const div = (a: Rat, b: Rat) => rat(a.n * b.d, a.d * b.n)
 const add = (a: Rat, b: Rat) => rat(a.n * b.d + b.n * a.d, a.d * b.d)
 const sub = (a: Rat, b: Rat) => rat(a.n * b.d - b.n * a.d, a.d * b.d)
 
-/** Exact rational from a decimal literal such as "-12.5", "1e-3", ".5". */
+const BAD_NUMBER =
+  'Could not read this number. Use 12.5 or 12,5 for decimals, 1,234.5 for thousands.'
+const SPACES = /[ \u00a0\u202f]/g
+
+/** True when `s` is digits in valid thousands groups separated by `sep`: 1,234 / 12,345,678. */
+const grouped = (s: string, sep: string): boolean => {
+  const g = s.split(sep)
+  return (
+    g.length > 1 && /^[1-9]\d{0,2}$/.test(g[0] ?? '') && g.slice(1).every((x) => /^\d{3}$/.test(x))
+  )
+}
+
+/**
+ * Normalises the digits part (no sign, no exponent) to use "." as the only separator, or throws.
+ * Rules (never guess):
+ * - underscores are ignored;
+ * - if both "," and "." appear, the LAST one is the decimal mark and the earlier ones must be one
+ *   kind of valid thousands separator (1,234.56 and 1.234,56 are fine; 1,2,3.4 is not);
+ * - spaces (also no-break) may group thousands in the same way (1 234,5);
+ * - a lone "," or "." is a decimal mark (1,5 = 1.5), except "d,ddd" (1,234) which is ambiguous and
+ *   rejected; repeated identical separators must be valid thousands groups (1,234,567);
+ * - anything else is rejected with a message.
+ */
+function normaliseSeparators(raw: string): string {
+  const t = raw.replace(/_/g, '').trim()
+  if (!/^[\d,. \u00a0\u202f]+$/.test(t) || !/[,. \u00a0\u202f]/.test(t)) return t
+  const bad = () => new DevError(BAD_NUMBER)
+  const spaced = SPACES.test(t)
+  const noSpace = t.replace(SPACES, '')
+  const ambiguous = () =>
+    new DevError(
+      `"${raw.trim()}" could mean ${noSpace.replace(',', '.')} or ${noSpace.replace(',', '')}. Write it without the comma.`,
+    )
+  const cut = (dec: string) => {
+    const at = noSpace.lastIndexOf(dec)
+    return [noSpace.slice(0, at), noSpace.slice(at + 1)] as const
+  }
+  const hasComma = t.includes(',')
+  const hasDot = t.includes('.')
+  const spaceSep = spaced ? ((t.match(SPACES)?.[0] ?? ' ') as string) : ''
+  if (spaced && new Set(t.match(SPACES)).size > 1) throw bad()
+  // Integer part checker: digits only, or valid groups using exactly one separator kind.
+  const intPart = (s: string, groupSep: string | null): string => {
+    if (/^\d*$/.test(s)) {
+      if (spaced) throw bad() // spaces only allowed as valid groups
+      return s
+    }
+    const sep = groupSep ?? (spaced ? spaceSep : ',')
+    if (!grouped(s, sep)) throw bad()
+    return s.split(sep).join('')
+  }
+  if (hasComma && hasDot) {
+    const dec = t.lastIndexOf('.') > t.lastIndexOf(',') ? '.' : ','
+    const group = dec === '.' ? ',' : '.'
+    const [i, f] = cut(dec)
+    if (spaced || !/^\d*$/.test(f) || i.includes(dec) || !i.includes(group)) throw bad()
+    return `${intPart(i, group)}.${f}`
+  }
+  const dec = hasComma ? ',' : hasDot ? '.' : ''
+  if (dec) {
+    const n = noSpace.split(dec).length - 1
+    if (n === 1) {
+      const [i, f] = cut(dec)
+      if (!/^\d*$/.test(f)) throw bad()
+      // "1 234,5": spaces group the integer part; "1,234": ambiguous.
+      if (spaced) return `${intPart(t.slice(0, t.lastIndexOf(dec)), spaceSep)}.${f}`
+      if (dec === ',' && /^[1-9]\d{0,2}$/.test(i) && /^\d{3}$/.test(f)) throw ambiguous()
+      return `${i}.${f}`
+    }
+    if (spaced) throw bad()
+    return intPart(noSpace, dec)
+  }
+  return intPart(t, spaceSep)
+}
+
+/** Exact rational from a decimal literal such as "-12.5", "1e-3", ".5", "1,5" or "1.234,56". */
 export function parseDecimal(text: string): Rat {
-  const m = /^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(text.trim().replace(/[_,]/g, ''))
+  const parts = /^\s*([+-]?)([^eE]*)((?:[eE][+-]?\d+)?)\s*$/.exec(text)
+  if (!parts) throw new DevError('Enter a number such as 12.5 or 1e-3.')
+  const m = /^([+-]?)(\d*)(?:\.(\d*))?(?:[eE]([+-]?\d+))?$/.exec(
+    `${parts[1]}${normaliseSeparators((parts[2] ?? '').trim())}${parts[3]}`,
+  )
   if (!m || ((m[2] ?? '') === '' && (m[3] ?? '') === ''))
     throw new DevError('Enter a number such as 12.5 or 1e-3.')
   const [, sign, ip = '', fp = '', ex = '0'] = m

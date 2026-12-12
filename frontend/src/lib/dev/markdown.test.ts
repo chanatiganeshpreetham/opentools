@@ -159,3 +159,29 @@ describe('sanitiser: every hostile sample renders inert', () => {
     expect(d).toContain('<title>A &lt;b&gt;&quot;t&quot;&lt;/b&gt;</title>')
   })
 })
+
+describe('QA D14: export keeps heading levels; task checkboxes are named', () => {
+  it('preview is demoted but exportHtml keeps h1/h2 as written', () => {
+    const r = renderMarkdown('# Title\n\n## Sub')
+    expect(r.html).toContain('<h3>Title</h3>')
+    expect(r.exportHtml).toContain('<h1>Title</h1>')
+    expect(r.exportHtml).toContain('<h2>Sub</h2>')
+    expect(wrapDocument(r.exportHtml)).toContain('<h1>Title</h1>')
+  })
+  it('every task-list checkbox has an accessible name and stays disabled', () => {
+    const r = renderMarkdown('- [x] buy milk\n- [ ] call **Ann**\n  - [ ] nested item\n')
+    const t = document.createElement('div')
+    t.innerHTML = r.html
+    const boxes = Array.from(t.querySelectorAll('input[type=checkbox]'))
+    expect(boxes.map((b) => b.getAttribute('aria-label'))).toEqual([
+      'Completed: buy milk',
+      'Not completed: call Ann',
+      'Not completed: nested item',
+    ])
+    expect(boxes.every((b) => b.hasAttribute('disabled'))).toBe(true)
+  })
+  it('a hostile aria-label in the source cannot override the name', () => {
+    const r = renderMarkdown('<input type="checkbox" aria-label="evil" checked> x')
+    expect(r.html).not.toContain('evil')
+  })
+})

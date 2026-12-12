@@ -5,7 +5,7 @@ import { RUNTIME_LICENCES } from '../lib/site/licences'
 export default function About() {
   useDocumentMeta(
     'About and licences | OpenTools',
-    'OpenTools is free, open-source software (MIT). The libraries it uses and their licences.',
+    'OpenTools is free software whose own code is MIT licensed. The libraries it uses and their licences.',
   )
   return (
     <div className="max-w-3xl space-y-6">
@@ -15,10 +15,10 @@ export default function About() {
           OpenTools
         </h2>
         <p className="mt-2">
-          OpenTools is free, open-source software released under the MIT licence (copyright holder
-          name provisional: "OpenTools contributors"). The source repository link will be added here
-          when a public repository exists. Hosting has real costs; core features need no account or
-          API key. See{' '}
+          OpenTools is free to use. Its own code is released under the MIT licence (copyright holder
+          name provisional: "OpenTools contributors"). A link to the source code will be added here
+          when the repository is made public. Hosting has real costs; core features need no account
+          or API key. See{' '}
           <Link to="/privacy" className="underline">
             Privacy
           </Link>{' '}

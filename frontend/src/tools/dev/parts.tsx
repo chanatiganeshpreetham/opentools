@@ -79,6 +79,17 @@ export function Field(props: {
   )
 }
 
+/** Outputs longer than this are previewed (first part only) because a huge textarea freezes the tab. */
+export const PREVIEW_THRESHOLD = 300_000
+export const PREVIEW_CHARS = 100_000
+
+/** The first PREVIEW_CHARS characters, cut at a line break when there is one nearby. */
+export function previewOf(value: string): { text: string; truncated: boolean } {
+  if (value.length <= PREVIEW_THRESHOLD) return { text: value, truncated: false }
+  const cut = value.lastIndexOf('\n', PREVIEW_CHARS)
+  return { text: value.slice(0, cut > PREVIEW_CHARS / 2 ? cut : PREVIEW_CHARS), truncated: true }
+}
+
 export function Output(props: {
   label: string
   value: string
@@ -89,6 +100,7 @@ export function Output(props: {
 }) {
   const id = useId()
   const [note, setNote] = useState('')
+  const preview = previewOf(props.value)
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(props.value)
@@ -107,9 +119,16 @@ export function Output(props: {
         readOnly
         className={`${inputCls} mt-1 w-full bg-slate-50 font-mono text-sm`}
         rows={props.rows ?? 10}
-        value={props.value}
+        value={preview.text}
         spellCheck={false}
       />
+      {preview.truncated && (
+        <p className="mt-1 text-sm text-amber-950" data-testid="output-truncated">
+          The result is large ({props.value.length.toLocaleString('en-US')} characters), so only the
+          first {preview.text.length.toLocaleString('en-US')} are shown here. Copy and Download use
+          the full result.
+        </p>
+      )}
       <div className="mt-2 flex flex-wrap items-center gap-3">
         <button type="button" className={btnSecondary} disabled={!props.value} onClick={copy}>
           Copy
@@ -155,13 +174,13 @@ export function Select<T extends string | number>(props: {
 }) {
   const id = useId()
   return (
-    <div>
+    <div className="max-w-full min-w-0">
       <label htmlFor={id} className="block font-medium">
         {props.label}
       </label>
       <select
         id={id}
-        className={`${inputCls} mt-1`}
+        className={`${inputCls} mt-1 max-w-full`}
         value={String(props.value)}
         onChange={(e) => {
           const hit = props.options.find(([v]) => String(v) === e.target.value)

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { api, ApiError } from '../api/client'
 import { baseName } from '../lib/download'
 import { formatBytes } from '../lib/pdf/limits'
+import ServerBanner from '../components/ServerBanner'
 import {
   btnPrimary,
   btnSecondary,
@@ -47,8 +48,8 @@ export default function OptimizePdf() {
         bytes: r.bytes,
         mime: 'application/pdf',
         summary: r.reduced
-          ? `Size went from ${formatBytes(r.originalSize)} to ${formatBytes(r.optimizedSize)} (${pct}% smaller). Images were not recompressed.`
-          : 'No size reduction was possible without recompressing images, so the file is unchanged.',
+          ? `Before: ${formatBytes(r.originalSize)}. After: ${formatBytes(r.optimizedSize)} (${pct}% smaller). Image quality was not changed.`
+          : `This PDF could not be made smaller without lowering image quality, so the file is unchanged (${formatBytes(r.originalSize)}).`,
       })
     } catch (e) {
       if (e instanceof DOMException && e.name === 'AbortError') setError('Cancelled.')
@@ -72,10 +73,20 @@ export default function OptimizePdf() {
 
   return (
     <div>
-      <p className="rounded border border-amber-700 bg-amber-50 p-3 text-amber-900">
-        <strong>Server tool.</strong> This file is uploaded to the server, processed in an isolated
-        process and deleted immediately afterwards. It is not sent to any other service.
-      </p>
+      <ServerBanner
+        id="optimize-server-h"
+        heading="Your PDF is uploaded"
+        details={
+          <p>
+            The file is processed on the OpenTools server in an isolated process and deleted right
+            afterwards (always within 30 minutes). It is not sent to any other service. Nothing is
+            uploaded until you press the button. Browser tools on this site never upload files.
+          </p>
+        }
+      >
+        It is sent to our server over an encrypted connection and deleted as soon as you download
+        the result.
+      </ServerBanner>
       <div className="mt-4">
         <FileDropzone
           accept="application/pdf,.pdf"
@@ -89,10 +100,10 @@ export default function OptimizePdf() {
       {file && (
         <>
           <FileInfo name={file.name} size={file.size} />
-          {busy && <Status>Uploading and optimizing…</Status>}
+          {busy && <Status>Uploading and compressing…</Status>}
           <div className="mt-4 flex gap-3">
             <button type="button" className={btnPrimary} disabled={busy} onClick={run}>
-              Upload and optimize
+              Upload and compress
             </button>
             {busy && (
               <button type="button" className={btnSecondary} onClick={() => ctrl?.abort()}>
@@ -103,9 +114,9 @@ export default function OptimizePdf() {
         </>
       )}
       <p className="mt-6 text-sm text-slate-700">
-        This is lossless structural optimization: it recompresses page content streams and removes
-        duplicate or unused objects. It does not shrink images, so scanned or photo-heavy PDFs may
-        not get smaller.
+        How it works: this removes wasteful structure inside the PDF and never touches image
+        quality. PDFs saved from Word or other apps often shrink; scans and photo-heavy files may
+        barely change. We show the size before and after.
       </p>
     </div>
   )

@@ -71,4 +71,37 @@ export const toolComponents: Record<string, LazyExoticComponent<ComponentType>> 
   'clean-spreadsheet': lazy(() => import('./data/CleanSpreadsheet')),
   'sort-filter-spreadsheet': lazy(() => import('./data/SortFilterSpreadsheet')),
   'compare-spreadsheets': lazy(() => import('./data/CompareSpreadsheets')),
+  'image-to-base64': lazy(() => import('./image/ImageToBase64')),
+  'svg-to-png': lazy(() => import('./image/SvgToPng')),
+  'compare-pdfs': lazy(() => import('./ComparePdfs')),
+  'timezone-converter': lazy(() => import('./dev/TimeZoneConverter')),
+  'bmi-calculator': lazy(() =>
+    import('./dev/Calculators').then((m) => ({ default: m.BmiCalculator })),
+  ),
+  'discount-calculator': lazy(() =>
+    import('./dev/Calculators').then((m) => ({ default: m.DiscountCalculator })),
+  ),
+  'tip-calculator': lazy(() =>
+    import('./dev/Calculators').then((m) => ({ default: m.TipCalculator })),
+  ),
+  'text-hex-binary': lazy(() =>
+    import('./text/Converters').then((m) => ({ default: m.TextHexBinary })),
+  ),
+  'morse-code': lazy(() => import('./text/Converters').then((m) => ({ default: m.MorseCode }))),
+  'caesar-cipher': lazy(() =>
+    import('./text/Converters').then((m) => ({ default: m.CaesarCipher })),
+  ),
+  'roman-numerals': lazy(() =>
+    import('./text/Converters').then((m) => ({ default: m.RomanNumerals })),
+  ),
+  'number-to-words': lazy(() =>
+    import('./text/Converters').then((m) => ({ default: m.NumberToWords })),
+  ),
+  'slug-generator': lazy(() =>
+    import('./text/Converters').then((m) => ({ default: m.SlugGenerator })),
+  ),
+  'string-escape': lazy(() =>
+    import('./text/Converters').then((m) => ({ default: m.StringEscape })),
+  ),
+  'lorem-ipsum': lazy(() => import('./text/Converters').then((m) => ({ default: m.LoremIpsum }))),
 }

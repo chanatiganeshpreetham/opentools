@@ -41,14 +41,14 @@ export default function MarkdownPreview() {
           )}
           <Output
             label="HTML"
-            value={r.value.html}
+            value={r.value.exportHtml}
             filename="document.html"
             mime="text/html"
             rows={8}
           />
           <Output
             label="Standalone HTML file (no scripts, no external resources)"
-            value={wrapDocument(r.value.html)}
+            value={wrapDocument(r.value.exportHtml)}
             filename="document.html"
             mime="text/html"
             rows={4}

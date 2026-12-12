@@ -118,3 +118,19 @@ Not done / decided against
 - Still unverified: screen reader pass, Firefox/Safari, real touch devices, contrast of every Tailwind class combination
   used inside individual tools (only the token pairs in `contrast.test.ts` are asserted), jsdom prints a harmless
   "Not implemented: scrollTo" message in tests.
+
+## Portal pass: jobs-first Home, names, next steps (2026-12-12, from docs/UX_AUDIT.md)
+
+What changed (verified by vitest `portal.test.tsx`, `related.test.ts`, `curation.test.ts` and Playwright `e2e/portal-ux.spec.ts`):
+
+- Names and search words. Registry names changed, ids unchanged: Compress PDF (was Optimize PDF (lossless)), PDF to JPG / PNG, JPG / PNG to PDF, Convert image (JPG, PNG, WebP), Protect PDF, Unlock PDF. Alternate wordings live in registry `keywords`. Compress PDF is honest: it removes wasteful structure and never changes image quality, so photo-heavy PDFs may barely shrink; the result shows before and after size.
+- Home. Headline names the outcome; a "Common jobs" strip of 10 tiles comes first (list in `src/lib/curation.ts`, editorial, not usage data), then category chips, then each category with its top 8 tools and "Show all N". Choosing a category chip or searching shows everything. Recents are compact chips (max 4) with Clear; Favourites are compact chips. The keyboard hint is hidden on small screens and chips scroll sideways on phones.
+- Related tools. Hand-picked 3 to 4 per tool in `src/lib/related.ts` (test: every id exists, none points to itself). Used by the tool page and by the "Next step" block that the shared result panels (`ResultPanel`, `LockResult`) show after success. The result panel also shows the output PDF's page count and size.
+- Server tools. One short banner (`components/ServerBanner.tsx`) before any upload, with the long text behind a "Details" disclosure. The Privacy and retention section on each tool page still carries the full retention text.
+- Header and footer. Header links: Tools (home), PDF, Images, Data, Text, Developer, Help; below 1024 px they sit behind the Menu button (it closes after choosing a link). New static Help and FAQ page (`/help`, counts and server tool list come from the catalogue). Footer has Tools, Help (including Report a problem) and About columns.
+- First action. The file picker button is now a filled primary button ("Select PDF files", "Select images", ...); on touch devices (pointer: coarse) the sentence says "Tap to choose ..." instead of "drop it here".
+- Mode badge text is "On your device" / "Uploads to our server"; text tools say "Your text stays in this browser tab."
+- About no longer claims "open source"; it says the code is MIT licensed and that a source link will be added when the repository is public. Home meta description no longer says open-source.
+- NotFound sets `<meta name="robots" content="noindex">` while shown (`useDocumentMeta(..., true)`).
+
+Not done in this pass (see UX_AUDIT numbers): thumbnails and drag handles for Split/Reorder/Merge (11, 12), a per-tool How it works and FAQ section (17), the "Not available yet" search note and word-boundary search (14), per-error recovery lines for every browser tool (13: only the generic line was shortened), a "Start over" rename (kept "Process another file" because six e2e specs use it), splitting Developer into a calculators group (7), merged file naming (11), a mode strip variant for text tools (18, only the wording changed). Not verified: screen reader, Firefox, Safari, real phone.

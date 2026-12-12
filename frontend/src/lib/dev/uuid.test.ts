@@ -63,3 +63,40 @@ describe('hash (Web Crypto)', () => {
     expect(toHex(new Uint8Array([255, 1]), true)).toBe('FF01')
   })
 })
+
+describe('uuid v7 monotonicity (RFC 9562 section 6.2, method 1)', () => {
+  const strictlyIncreasing = (l: string[]) => l.every((x, i) => i === 0 || (l[i - 1] as string) < x)
+  it('10,000 values from one batch at real time are strictly increasing, with correct bits', () => {
+    const list = generateUuids({ version: 7, count: 1000 }).concat(
+      ...Array.from({ length: 9 }, () => generateUuids({ version: 7, count: 1000 })),
+    )
+    expect(list).toHaveLength(10_000)
+    expect(strictlyIncreasing(list)).toBe(true)
+    for (const u of list) {
+      expect(u).toMatch(V7)
+      expect(u[14]).toBe('7') // version nibble
+      expect('89ab').toContain(u[19] as string) // variant 10xx
+    }
+  })
+  it('10,000 values in ONE frozen millisecond stay ordered (counter overflow advances the timestamp)', () => {
+    const state = { ms: -1, counter: 0 }
+    const list = Array.from({ length: 10_000 }, () => uuidV7(1_700_000_000_000, undefined, state))
+    expect(new Set(list).size).toBe(10_000)
+    expect(strictlyIncreasing(list)).toBe(true)
+  })
+  it('a clock that moves backwards never produces a smaller value', () => {
+    const state = { ms: -1, counter: 0 }
+    const a = uuidV7(2_000, undefined, state)
+    const b = uuidV7(1_000, undefined, state)
+    expect(a < b).toBe(true)
+  })
+  it('timestamp field decodes to the given millisecond and the counter increments by one', () => {
+    const z = () => new Uint8Array(16)
+    const state = { ms: -1, counter: 0 }
+    const a = uuidV7(0x0123456789ab, z, state)
+    const b = uuidV7(0x0123456789ab, z, state)
+    expect(a.slice(0, 13)).toBe('01234567-89ab')
+    expect(a.slice(14, 18)).toBe('7000')
+    expect(b.slice(14, 18)).toBe('7001')
+  })
+})

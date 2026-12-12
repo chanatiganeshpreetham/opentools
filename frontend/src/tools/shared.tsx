@@ -3,15 +3,39 @@ import { downloadBytes } from '../lib/download'
 import { DevError } from '../lib/dev/errors'
 import { ImageError } from '../lib/image/errors'
 import { UploadIcon } from '../components/Icons'
+import NextStep from '../components/NextStep'
 import { PdfError } from '../lib/pdf/errors'
 import { formatBytes, LIMITS } from '../lib/pdf/limits'
-import { getPageCount } from '../lib/pdf/ops'
 
 export const btnPrimary =
   'min-h-11 rounded-md bg-blue-800 px-5 py-2 font-medium text-[#ffffff] hover:bg-blue-900 active:bg-blue-900 disabled:cursor-not-allowed disabled:bg-slate-400'
 export const btnSecondary =
   'min-h-11 rounded-md border border-slate-500 bg-white px-4 py-1.5 text-sm font-medium hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50'
 export const inputCls = 'min-h-11 rounded-md border border-slate-500 bg-white px-3 py-2'
+
+/** True on phones and tablets, where there is no dragging files in from a desktop. */
+function isTouchDevice(): boolean {
+  try {
+    return typeof window !== 'undefined' && !!window.matchMedia?.('(pointer: coarse)').matches
+  } catch {
+    return false
+  }
+}
+
+/** Primary button text from what the tool accepts: "Select PDF files", "Select images", ... */
+export function pickButtonText(accept: string, multiple?: boolean): string {
+  const a = accept.toLowerCase()
+  if (a.includes('pdf')) return multiple ? 'Select PDF files' : 'Select PDF'
+  if (a.includes('image/') && !a.includes('.csv') && !a.includes('.xlsx'))
+    return multiple ? 'Select images' : 'Select image'
+  return multiple ? 'Select files' : 'Select file'
+}
+
+/** "Choose a PDF or drop it here" becomes "Tap to choose a PDF" on touch screens. */
+export function touchLabel(label: string): string {
+  const cut = label.replace(/,?\s+or drop (it|them|one|files) here\.?$/i, '')
+  return cut.replace(/^Choose\b/, 'Tap to choose')
+}
 
 export function messageOf(e: unknown): string {
   if (e instanceof PdfError || e instanceof ImageError || e instanceof DevError) return e.message
@@ -31,6 +55,7 @@ export function FileDropzone(props: {
   disabled?: boolean
 }) {
   const [over, setOver] = useState(false)
+  const [touch] = useState(isTouchDevice)
   const [announce, setAnnounce] = useState('')
   const [rejectedNote, setRejectedNote] = useState('')
   const accepted = props.accept.split(',').map((a) => a.trim().toLowerCase())
@@ -60,6 +85,7 @@ export function FileDropzone(props: {
   return (
     <div>
       <label
+        data-dropzone
         onDragOver={(e) => {
           e.preventDefault()
           setOver(true)
@@ -71,13 +97,13 @@ export function FileDropzone(props: {
         <span className="mx-auto mb-2 block w-fit text-blue-700">
           <UploadIcon />
         </span>
-        <span className="font-medium">{props.label}</span>
+        <span className="font-medium">{touch ? touchLabel(props.label) : props.label}</span>
         <span className="mt-1 block text-sm text-slate-700">{props.hint}</span>
         <span
           aria-hidden="true"
-          className="mt-3 inline-flex min-h-11 items-center rounded-md border border-slate-500 px-4 text-sm font-medium"
+          className="mt-3 inline-flex min-h-12 items-center rounded-md bg-blue-800 px-6 text-base font-medium text-[#ffffff]"
         >
-          {over ? 'Drop to add' : 'Browse files'}
+          {over ? 'Drop to add' : pickButtonText(props.accept, props.multiple)}
         </span>
         <input
           type="file"
@@ -110,8 +136,7 @@ export function ErrorBox({ message }: { message: string | null }) {
         <div className="mt-4 rounded-lg border border-red-700 bg-red-50 p-3 text-red-900">
           <p className="font-medium">{message}</p>
           <p className="mt-1 text-sm">
-            Your original files were not changed. Check the input and try again, or choose a
-            different file.
+            Nothing on your device was changed. Try again, or choose a different file.
           </p>
         </div>
       )}
@@ -155,12 +180,34 @@ function useFocusDropzoneAfter(action: () => void) {
 
 export function ResultPanel({ result, onReset }: { result: ToolResult; onReset: () => void }) {
   const reset = useFocusDropzoneAfter(onReset)
+  const [pages, setPages] = useState<number | null>(null)
+  // Page count of a PDF result, read from the output itself (cheap, local). Silent if it cannot be read.
+  useEffect(() => {
+    let alive = true
+    if (result.mime === 'application/pdf') {
+      import('../lib/pdf/ops')
+        .then((m) => m.getPageCount(result.bytes))
+        .then(
+          (n) => alive && setPages(n),
+          () => alive && setPages(null),
+        )
+    }
+    return () => {
+      alive = false
+    }
+  }, [result.bytes, result.mime])
   return (
     <section
       aria-label="Result"
       className="mt-6 rounded-lg border border-green-800 bg-green-50 p-4"
     >
       <p className="font-medium text-green-900">Done. {result.summary}</p>
+      {pages !== null && (
+        <p className="mt-1 text-sm text-green-900">
+          The new file has {pages} page{pages === 1 ? '' : 's'} and is{' '}
+          {formatBytes(result.bytes.length)}.
+        </p>
+      )}
       <div className="sticky bottom-0 -mx-4 mt-3 -mb-4 flex flex-wrap gap-3 rounded-b-lg border-t border-green-800 bg-green-50 px-4 py-3 sm:static sm:mx-0 sm:mb-0 sm:border-0 sm:bg-transparent sm:px-0 sm:py-0">
         <button
           type="button"
@@ -173,6 +220,7 @@ export function ResultPanel({ result, onReset }: { result: ToolResult; onReset: 
           Process another file
         </button>
       </div>
+      <NextStep />
     </section>
   )
 }
@@ -196,6 +244,8 @@ export function useSinglePdf() {
     setLoading(true)
     try {
       const b = new Uint8Array(await f.arrayBuffer())
+      // Loaded on demand: a static import would put pdf-lib (about 250 KB gzip) into every tool, PDF or not.
+      const { getPageCount } = await import('../lib/pdf/ops')
       const n = await getPageCount(b)
       setFile(f)
       setBytes(b)

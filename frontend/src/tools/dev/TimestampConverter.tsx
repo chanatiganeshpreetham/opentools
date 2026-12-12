@@ -43,7 +43,10 @@ export default function TimestampConverter() {
         }
       }
       const r = dateTextToEpoch(input, zone)
-      return { ms: r.ms, note: r.note || `No offset in the text, so it was read as ${zone} time.` }
+      const note = r.usedZone
+        ? r.note || `No offset in the text, so it was read as ${zone} time.`
+        : 'The offset in the text was used.'
+      return { ms: r.ms, note }
     })
   }, [input, unit, zone, zoneOk])
 

@@ -39,8 +39,8 @@ test.describe('Protect PDF UI', () => {
   }) => {
     const urls = await mock(page, { status: 200 })
     await page.goto('/tools/protect-pdf')
-    await expect(page.getByText(/uploads your PDF and password/)).toBeVisible()
-    await expect(page.getByTestId('mode-line')).toContainText('Server')
+    await expect(page.getByRole('heading', { name: /PDF and password are uploaded/ })).toBeVisible()
+    await expect(page.getByTestId('mode-line')).toContainText('Uploads to our server')
     await noHorizontalScroll(page)
 
     const btn = page.getByRole('button', { name: 'Upload and protect' })
@@ -122,7 +122,7 @@ test.describe('Unlock PDF UI', () => {
       n++ === 0 ? { status: 401, code: 'wrong_password' } : { status: 200 },
     )
     await page.goto('/tools/unlock-pdf')
-    await expect(page.getByText(/uploads your PDF and password/)).toBeVisible()
+    await expect(page.getByRole('heading', { name: /PDF and password are uploaded/ })).toBeVisible()
     await page.locator('input[type=file]').setInputFiles(PDF)
     const pw = page.getByLabel(/^Password \(leave blank/)
     await expect(pw).toHaveAttribute('autocomplete', 'current-password')

@@ -99,3 +99,18 @@ describe('URL encoding', () => {
     expect(urlDecode('')).toBe('')
   })
 })
+
+describe('Base64 defaults (QA D7)', () => {
+  const text = 'Héllo, 世界 😀 ~?>'
+  it('defaults to the standard alphabet with = padding (RFC 4648 section 4)', () => {
+    const out = encodeBase64(text)
+    expect(out).toBe(Buffer.from(text, 'utf8').toString('base64')) // independent oracle: Node
+    expect(out).toBe('SMOpbGxvLCDkuJbnlYwg8J+YgCB+Pz4=')
+  })
+  it('URL-safe is an explicit option and decoding accepts both forms', () => {
+    const safe = encodeBase64(text, { urlSafe: true, padding: false })
+    expect(safe).toBe(Buffer.from(text, 'utf8').toString('base64url'))
+    expect(decodeBase64(safe).text).toBe(text)
+    expect(decodeBase64(encodeBase64(text)).text).toBe(text)
+  })
+})

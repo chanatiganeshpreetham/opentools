@@ -28,7 +28,22 @@ function setup(): void {
     }
     if (node.tagName === 'INPUT') {
       if (node.getAttribute('type') !== CHECKBOX) node.parentNode?.removeChild(node)
-      else node.setAttribute('disabled', '')
+      else {
+        node.setAttribute('disabled', '')
+        // Accessible name (set after sanitising, so it does not depend on ALLOW_ARIA_ATTR): the task text.
+        const own = Array.from(node.parentElement?.childNodes ?? [])
+          .filter(
+            (c) =>
+              c.nodeType === 3 ||
+              (c.nodeType === 1 && !/^(UL|OL|INPUT)$/.test((c as Element).tagName)),
+          )
+          .map((c) => c.textContent ?? '')
+          .join(' ')
+          .replace(/\s+/g, ' ')
+          .trim()
+        const state = node.hasAttribute('checked') ? 'Completed' : 'Not completed'
+        node.setAttribute('aria-label', own ? `${state}: ${own.slice(0, 80)}` : `${state} task`)
+      }
     }
   })
 }
@@ -72,8 +87,10 @@ function demoteHeadings(html: string): string {
 }
 
 export interface Rendered {
-  /** Sanitised HTML, safe to inject with dangerouslySetInnerHTML or to save as a fragment. */
+  /** Sanitised HTML for the on-page preview (headings moved down two levels under the page's own h1/h2). */
   html: string
+  /** The same sanitised HTML with the author's own heading levels, for copy and download (a standalone document). */
+  exportHtml: string
   /** Remote or non-data images that were removed. */
   blockedImages: number
 }
@@ -83,9 +100,10 @@ export function renderMarkdown(source: string): Rendered {
   assertTextSize(source)
   setup()
   const raw = marked.parse(source, { gfm: true, breaks: false, async: false })
-  const html = demoteHeadings(DOMPurify.sanitize(raw, PURIFY))
+  const exportHtml = DOMPurify.sanitize(raw, PURIFY)
+  const html = demoteHeadings(exportHtml)
   const blockedImages = (html.match(/data-blocked-image="true"/g) ?? []).length
-  return { html, blockedImages }
+  return { html, exportHtml, blockedImages }
 }
 
 /** The raw (unsanitised) parser output; only for tests that compare the parser with a reference implementation. */

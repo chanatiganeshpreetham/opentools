@@ -3,6 +3,10 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci
 COPY . .
+# Public origin for sitemap.xml, canonical and Open Graph URLs (for example https://tools.example.com). Optional: when
+# empty the build writes robots.txt without a Sitemap line and no sitemap.xml. docker-compose passes it from SITE_URL.
+ARG SITE_URL=
+ENV SITE_URL=$SITE_URL
 # The image build skips `tsc -b`: CI already type-checks (npm run typecheck) and on a small shared host it
 # dominated the build time. Vite still transpiles and bundles everything.
 RUN npm run build:image

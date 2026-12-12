@@ -1,8 +1,26 @@
 # OpenTools — Project Status
 
-**Status:** Phases 2-4 implemented; backlog increments 1-9 (below) implemented and tested locally, awaiting maintainer review. Nothing committed or deployed.
-**Current phase:** Phase 6 (hardening and operations) partly done; Phases 2-5 implemented, none marked complete
-**Last updated:** 2026-12-12 (Phase 6 and batch C, below; nothing is committed or deployed since 37dd4a8)
+**Status:** v0.7.0 (67 tools, commit 1529ca2) is deployed by the maintainer at https://opentools.crasenimpharma.in; a live Protect/Unlock round trip passed against real qpdf. Batch D (below) is implemented and tested locally but UNCOMMITTED and not deployed. No phase is marked complete.
+**Current phase:** Phase 6 (hardening and operations) partly done; Phases 2-5 implemented
+**Last updated:** 2026-12-12 (batch D)
+
+## Batch D (2026-12-12): IMPLEMENTED locally, UNCOMMITTED, not deployed (NOT marked complete)
+Inputs: `docs/GAP_ANALYSIS.md`, `UX_AUDIT.md`, `TECH_AUDIT.md`, `QA_SWEEP.md`; independent review in `docs/TEST_REPORT_BATCH_D.md`.
+- Platform: gzip behind an HTTP/1.0 proxy, real 404s with a noindex shell, per-route static head (title, description, canonical, Open Graph, JSON-LD) and
+  `sitemap.xml`/`robots.txt` generated at build time (`SITE_URL`), manifest MIME type, caching, compose memory/pids/log limits, bundle budget in CI, image build
+  skips `tsc` (CI type-checks), cache mounts. Text tools no longer download pdf-lib (JSON formatter 355,707 -> 110,880 B gzip).
+- Tools: 15 new (image-to-base64, svg-to-png, compare-pdfs, timezone-converter, bmi/discount/tip calculators, text-hex-binary, morse-code, caesar-cipher,
+  roman-numerals, number-to-words, slug-generator, string-escape, lorem-ipsum) plus QR presets: 82 tools. No new dependencies.
+- UX: renames (Compress PDF, PDF to JPG / PNG, JPG / PNG to PDF, Convert image), Home job tiles and curated order, hand-picked related tools and a Next step
+  block, one server notice, header categories, Help page, honest About wording, 44 px file inputs.
+- QA defects fixed: unit-converter decimal comma, 360 px overflows, timestamp note, JSON formatter large-output preview, UUID v7 ordering, Markdown export and
+  checkbox names, drop guard. Reviewer fixes: dark-mode contrast tokens, prettier, manifest and no-cache wording.
+- Local results (reviewer): pytest 193 passed / 18 skipped (17 need real qpdf); vitest 1255 passed; full Playwright 528 passed / 14 skipped / 0 failed on
+  `vite preview` (which is not nginx); tsc, eslint, prettier, audit, licences, builds, bundle budget clean.
+- NOT verified: real nginx and Docker (run `nginx -t` on the built image before deploying; checklist in `TEST_REPORT_BATCH_D.md` section 9), host proxy
+  change (`proxy_http_version 1.1`), Firefox/Safari, screen readers, physical drag-and-drop, load behaviour of the new container limits.
+- Open: SECURITY.md contact (needs the owner's email), HSTS and `server_tokens off` at the host, `og:image`, UUID list after an invalid count, "minus fifth" in
+  number-to-words, misleading "nothing on your device was changed" text on some errors, page thumbnails for organise tools.
 
 ## Protect PDF and Unlock PDF (2026-12-12): IMPLEMENTED locally, awaiting review (NOT marked complete)
 What changed: two backend tools (`protect-pdf`, `unlock-pdf`, 67 tools registered), qpdf-based, `multipart/form-data` (python-multipart 0.0.34), password only in

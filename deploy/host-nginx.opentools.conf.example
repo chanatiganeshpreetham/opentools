@@ -9,11 +9,21 @@ server {
     listen [::]:80;
     server_name SUBDOMAIN.EXAMPLE.COM;
 
+    # Host-level hardening, applied here because only this proxy knows TLS is in front (see docs/OPERATIONS.md).
+    # Put these in the 443 server block that certbot creates, not in the port-80 redirect:
+    #   server_tokens off;      (http{} context in /etc/nginx/nginx.conf also works)
+    #   add_header Strict-Transport-Security "max-age=31536000" always;   (no includeSubDomains/preload unless the
+    #                                                                       owner of the parent domain agrees)
+
     client_max_body_size 55m;      # keep >= OPENTOOLS_MAX_UPLOAD_MB (50) and equal to the container's limit
     proxy_read_timeout 130s;       # keep > OPENTOOLS_JOB_TIMEOUT_SECONDS (120)
 
     location / {
         proxy_pass http://127.0.0.1:8080;
+        # Without these two lines Nginx talks HTTP/1.0 to the container, whose gzip is then skipped for every
+        # request (JS, CSS, JSON and wasm were served uncompressed). "Connection" is cleared so keep-alive works.
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $remote_addr;

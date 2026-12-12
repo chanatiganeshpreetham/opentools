@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { useDocumentMeta } from '../components/useDocumentMeta'
 
 export default function NotFound({ what = 'page' }: { what?: 'page' | 'tool' }) {
-  useDocumentMeta('Not found | OpenTools', 'This page does not exist.')
+  useDocumentMeta('Not found | OpenTools', 'This page does not exist.', true)
   return (
     <section>
       <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">

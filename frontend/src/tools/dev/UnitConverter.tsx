@@ -83,7 +83,9 @@ export default function UnitConverter() {
         Computed with exact fractions, so results are not subject to floating-point error; only the
         final rounding to the chosen decimals (half away from zero) is approximate. US customary
         volumes are US liquid units; calorie is the thermochemical calorie; BTU is International
-        Table. No currency: it needs live rates.
+        Table. No currency: it needs live rates. Numbers: 12.5 and 12,5 both mean twelve and a half;
+        1,234.5 and 1.234,5 are read with thousands separators. A single comma before exactly three
+        digits (1,234) is ambiguous, so it is refused rather than guessed.
       </p>
     </div>
   )

@@ -1,17 +1,48 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { formatJson, type Indent } from '../../lib/dev/json'
 import { ErrorBox } from '../shared'
-import { attempt, Check, Field, Output, Select, Valid, Warnings } from './parts'
+import { attempt, type Attempt, Check, Field, Output, Select, Valid, Warnings } from './parts'
+
+/** Inputs above this many characters are formatted after a visible "Working..." state. */
+const LARGE_INPUT = 200_000
+/** Above this size a note warns that formatting may be slow and the preview is truncated. */
+const NOTE_SIZE = 1_000_000
 
 export default function JsonFormatter() {
   const [text, setText] = useState('')
   const [indent, setIndent] = useState<Indent>(2)
   const [sortKeys, setSortKeys] = useState(false)
 
-  const result = useMemo(
-    () => (text.trim() === '' ? null : attempt(() => formatJson(text, { indent, sortKeys }))),
-    [text, indent, sortKeys],
+  const small = text.length <= LARGE_INPUT
+  const sync = useMemo(
+    () =>
+      small && text.trim() !== '' ? attempt(() => formatJson(text, { indent, sortKeys })) : null,
+    [small, text, indent, sortKeys],
   )
+  // Large input: paint a "Working..." state first, then format in a later task so the tab can repaint.
+  const [late, setLate] = useState<{
+    text: string
+    indent: Indent
+    sortKeys: boolean
+    res: Attempt<ReturnType<typeof formatJson>>
+  } | null>(null)
+  useEffect(() => {
+    if (small || text.trim() === '') return
+    const id = setTimeout(
+      () =>
+        setLate({
+          text,
+          indent,
+          sortKeys,
+          res: attempt(() => formatJson(text, { indent, sortKeys })),
+        }),
+      60,
+    )
+    return () => clearTimeout(id)
+  }, [small, text, indent, sortKeys])
+  const fresh = late && late.text === text && late.indent === indent && late.sortKeys === sortKeys
+  const busy = !small && text.trim() !== '' && !fresh
+  const result = small ? sync : fresh ? late.res : null
 
   return (
     <div className="space-y-4">
@@ -39,6 +70,18 @@ export default function JsonFormatter() {
         />
         <Check label="Sort keys A–Z" checked={sortKeys} onChange={setSortKeys} />
       </div>
+      {text.length > NOTE_SIZE && (
+        <p className="rounded border border-amber-600 bg-amber-50 p-2 text-sm text-amber-950">
+          Large input ({(text.length / 1_000_000).toFixed(1)} MB). Everything stays in your browser,
+          but formatting may take a few seconds. Only the first part of the result is shown on the
+          page; Copy and Download use the whole result.
+        </p>
+      )}
+      {busy && (
+        <p role="status" className="font-medium" data-testid="json-working">
+          Working... formatting {(text.length / 1_000_000).toFixed(1)} MB of JSON.
+        </p>
+      )}
       {result && !result.ok && <ErrorBox message={result.message} />}
       {result?.ok && (
         <>
