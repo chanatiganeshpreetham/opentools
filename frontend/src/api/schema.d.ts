@@ -4,337 +4,342 @@
  */
 
 export interface paths {
-    "/api/v1/health": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Health */
-        get: operations["health_api_v1_health_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/ready": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Ready */
-        get: operations["ready_api_v1_ready_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/tools": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** List Tools */
-        get: operations["list_tools_api_v1_tools_get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/tools/optimize-pdf": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Optimize Pdf
-         * @description Raw-body upload (Content-Type: application/pdf). Nothing is stored after the response.
-         */
-        post: operations["optimize_pdf_api_v1_tools_optimize_pdf_post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/tools/{tool_id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Get Tool */
-        get: operations["get_tool_api_v1_tools__tool_id__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
+  '/api/v1/health': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Health */
+    get: operations['health_api_v1_health_get']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/ready': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Ready */
+    get: operations['ready_api_v1_ready_get']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/tools': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** List Tools */
+    get: operations['list_tools_api_v1_tools_get']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/tools/optimize-pdf': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    /**
+     * Optimize Pdf
+     * @description Raw-body upload (Content-Type: application/pdf). Nothing is stored after the response.
+     */
+    post: operations['optimize_pdf_api_v1_tools_optimize_pdf_post']
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/api/v1/tools/{tool_id}': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /** Get Tool */
+    get: operations['get_tool_api_v1_tools__tool_id__get']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
 }
-export type webhooks = Record<string, never>;
+export type webhooks = Record<string, never>
 export interface components {
-    schemas: {
-        /**
-         * Availability
-         * @enum {string}
-         */
-        Availability: "available" | "planned";
-        /**
-         * Category
-         * @enum {string}
-         */
-        Category: "pdf" | "image" | "developer" | "data" | "business";
-        /** ErrorBody */
-        ErrorBody: {
-            /** Code */
-            code: string;
-            /** Message */
-            message: string;
-            /** Request Id */
-            request_id?: string | null;
-        };
-        /** ErrorResponse */
-        ErrorResponse: {
-            error: components["schemas"]["ErrorBody"];
-        };
-        /** HealthResponse */
-        HealthResponse: {
-            /** Status */
-            status: string;
-        };
-        /**
-         * ProcessingMode
-         * @enum {string}
-         */
-        ProcessingMode: "browser" | "backend" | "hybrid";
-        /** ReadyResponse */
-        ReadyResponse: {
-            /** Checks */
-            checks: {
-                [key: string]: boolean;
-            };
-            /** Status */
-            status: string;
-        };
-        /** ToolDefinition */
-        ToolDefinition: {
-            availability: components["schemas"]["Availability"];
-            category: components["schemas"]["Category"];
-            /** Description */
-            description: string;
-            /** Docs Ref */
-            docs_ref?: string | null;
-            /** Id */
-            id: string;
-            /** Input Formats */
-            input_formats: string[];
-            /**
-             * @default {
-             *       "notes": ""
-             *     }
-             */
-            limits: components["schemas"]["ToolLimits"];
-            /**
-             * Multi File
-             * @default false
-             */
-            multi_file: boolean;
-            /** Name */
-            name: string;
-            /** Output Formats */
-            output_formats: string[];
-            /** Privacy */
-            privacy: string;
-            processing_mode: components["schemas"]["ProcessingMode"];
-        };
-        /** ToolLimits */
-        ToolLimits: {
-            /** Max File Mb */
-            max_file_mb?: number | null;
-            /** Max Files */
-            max_files?: number | null;
-            /**
-             * Notes
-             * @default
-             */
-            notes: string;
-        };
-    };
-    responses: never;
-    parameters: never;
-    requestBodies: never;
-    headers: never;
-    pathItems: never;
+  schemas: {
+    /**
+     * Availability
+     * @enum {string}
+     */
+    Availability: 'available' | 'planned'
+    /**
+     * Category
+     * @enum {string}
+     */
+    Category: 'pdf' | 'image' | 'developer' | 'data' | 'business'
+    /** ErrorBody */
+    ErrorBody: {
+      /** Code */
+      code: string
+      /** Message */
+      message: string
+      /** Request Id */
+      request_id?: string | null
+    }
+    /** ErrorResponse */
+    ErrorResponse: {
+      error: components['schemas']['ErrorBody']
+    }
+    /** HealthResponse */
+    HealthResponse: {
+      /** Status */
+      status: string
+    }
+    /**
+     * ProcessingMode
+     * @enum {string}
+     */
+    ProcessingMode: 'browser' | 'backend' | 'hybrid'
+    /** ReadyResponse */
+    ReadyResponse: {
+      /** Checks */
+      checks: {
+        [key: string]: boolean
+      }
+      /** Status */
+      status: string
+    }
+    /** ToolDefinition */
+    ToolDefinition: {
+      availability: components['schemas']['Availability']
+      category: components['schemas']['Category']
+      /** Description */
+      description: string
+      /** Docs Ref */
+      docs_ref?: string | null
+      /** Id */
+      id: string
+      /** Input Formats */
+      input_formats: string[]
+      /**
+       * Keywords
+       * @default []
+       */
+      keywords: string[]
+      /**
+       * @default {
+       *       "notes": ""
+       *     }
+       */
+      limits: components['schemas']['ToolLimits']
+      /**
+       * Multi File
+       * @default false
+       */
+      multi_file: boolean
+      /** Name */
+      name: string
+      /** Output Formats */
+      output_formats: string[]
+      /** Privacy */
+      privacy: string
+      processing_mode: components['schemas']['ProcessingMode']
+    }
+    /** ToolLimits */
+    ToolLimits: {
+      /** Max File Mb */
+      max_file_mb?: number | null
+      /** Max Files */
+      max_files?: number | null
+      /**
+       * Notes
+       * @default
+       */
+      notes: string
+    }
+  }
+  responses: never
+  parameters: never
+  requestBodies: never
+  headers: never
+  pathItems: never
 }
-export type $defs = Record<string, never>;
+export type $defs = Record<string, never>
 export interface operations {
-    health_api_v1_health_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HealthResponse"];
-                };
-            };
-            /** @description Client Error */
-            "4XX": {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    ready_api_v1_ready_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ReadyResponse"];
-                };
-            };
-            /** @description Client Error */
-            "4XX": {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    list_tools_api_v1_tools_get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ToolDefinition"][];
-                };
-            };
-            /** @description Client Error */
-            "4XX": {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    optimize_pdf_api_v1_tools_optimize_pdf_post: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Optimized PDF */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/pdf": unknown;
-                };
-            };
-            /** @description Client Error */
-            "4XX": {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
-    get_tool_api_v1_tools__tool_id__get: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                tool_id: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ToolDefinition"];
-                };
-            };
-            /** @description Client Error */
-            "4XX": {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["ErrorResponse"];
-                };
-            };
-        };
-    };
+  health_api_v1_health_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['HealthResponse']
+        }
+      }
+      /** @description Client Error */
+      '4XX': {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  ready_api_v1_ready_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ReadyResponse']
+        }
+      }
+      /** @description Client Error */
+      '4XX': {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  list_tools_api_v1_tools_get: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ToolDefinition'][]
+        }
+      }
+      /** @description Client Error */
+      '4XX': {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  optimize_pdf_api_v1_tools_optimize_pdf_post: {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Optimized PDF */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/pdf': unknown
+        }
+      }
+      /** @description Client Error */
+      '4XX': {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
+  get_tool_api_v1_tools__tool_id__get: {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        tool_id: string
+      }
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ToolDefinition']
+        }
+      }
+      /** @description Client Error */
+      '4XX': {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ErrorResponse']
+        }
+      }
+    }
+  }
 }

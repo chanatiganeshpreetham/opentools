@@ -40,7 +40,7 @@ def test_id_pattern(bad: str) -> None:
 
 def test_default_registry_sorted() -> None:
     tools = build_default_registry().list()
-    order = ["developer", "image", "pdf"]
+    order = ["data", "developer", "image", "pdf"]
     expected = [
         t.id for c in order for t in sorted(tools, key=lambda x: x.id) if t.category.value == c
     ]
@@ -64,12 +64,27 @@ def test_image_tools_are_local_and_available() -> None:
 def test_developer_tools_are_local_and_available() -> None:
     tools = [t for t in build_default_registry().list() if t.category.value == "developer"]
     assert {t.id for t in tools} == {
+        "jwt-decoder",
+        "qr-generator",
+        "qr-reader",
+        "data-format-converter",
+        "timestamp-converter",
+        "color-converter",
+        "text-case-converter",
+        "word-counter",
+        "line-tools",
+        "find-replace",
+        "regex-tester",
         "json-formatter",
         "json-to-csv",
         "csv-to-json",
         "base64",
         "url-encode",
         "uuid-generator",
+        "hmac-generator",
+        "cron-explainer",
+        "number-base-converter",
+        "password-generator",
         "hash-generator",
         "text-diff",
     }
@@ -82,6 +97,7 @@ def test_pdf_tools_registered() -> None:
     tools = build_default_registry().list()
     assert {t.id for t in tools if t.category.value == "pdf"} == {
         "merge-pdf",
+        "pdf-metadata",
         "split-pdf",
         "rotate-pdf",
         "reorder-pdf",
@@ -89,6 +105,8 @@ def test_pdf_tools_registered() -> None:
         "pdf-to-images",
         "images-to-pdf",
         "optimize-pdf",
+        "pdf-extract-text",
+        "pdf-page-numbers",
     }
 
 
@@ -97,3 +115,33 @@ def test_only_optimize_is_backend() -> None:
         t.id for t in build_default_registry().list() if t.processing_mode.value == "backend"
     ]
     assert backend == ["optimize-pdf"]
+
+
+def test_keywords_are_lowercase_and_unique() -> None:
+    for t in build_default_registry().list():
+        assert all(k == k.lower() and k.strip() == k and k for k in t.keywords), t.id
+        assert len(set(t.keywords)) == len(t.keywords), t.id
+
+
+def test_generated_tools_json_is_in_sync() -> None:
+    """The frontend reads frontend/src/generated/tools.json; it must match the registry."""
+    from scripts.export_tools import DEFAULT_OUT, render
+
+    assert DEFAULT_OUT.read_text(encoding="utf-8") == render()
+
+
+def test_data_tools_registered_and_browser_only() -> None:
+    tools = [t for t in build_default_registry().list() if t.category.value == "data"]
+    assert {t.id for t in tools} == {
+        "xlsx-to-csv",
+        "csv-to-xlsx",
+        "remove-duplicates",
+        "merge-spreadsheets",
+        "split-spreadsheet",
+        "clean-spreadsheet",
+        "sort-filter-spreadsheet",
+        "compare-spreadsheets",
+    }
+    for t in tools:
+        assert t.processing_mode.value == "browser"
+        assert t.docs_ref == "docs/TOOLS_DATA.md"

@@ -106,3 +106,17 @@ engine/model-weight license audit and a measured labeled-corpus evaluation.
 Threat-model review, container hardening, rate limits, cleanup/crash-recovery verification, accessibility and
 browser/mobile testing, load tests, SBOM, vulnerability scan, self-hosting guide, release checklist. No public
 deployment without explicit authorization.
+
+
+**Backlog added (2026-12-11):** the Phase 5 plan, UX plan, library licence checks and build order are in `docs/PRODUCT_BACKLOG.md`.
+
+## Progress note (2026-12-12): backlog build order, increments 1-9
+Implemented and tested locally, awaiting maintainer review (not marked complete): static tool catalogue and grouped Home,
+ToolShell, dark mode, favourites/recent, per-tool titles, generated privacy page (`docs/SITE_UX.md`); text tools
+(`docs/TOOLS_TEXT.md`); JWT, timestamp and colour tools; Excel to CSV, CSV to Excel, duplicate remover
+(`docs/TOOLS_DATA.md`); PDF text extraction and page numbers; QR generator/reader and JSON/YAML/TOML/XML converter.
+Added after the review (2026-12-12), also awaiting review: merge/split/clean/sort-filter/compare spreadsheets, PDF metadata,
+HMAC, number base, password generator, cron explainer, word-level diff, keyboard shortcuts, About page.
+Phase 5 items still open: large-file benchmarks, side-by-side diff, PDF watermark, text tools TXT-6..8, image items
+IMG-1/2, business generators that need no fonts (BIZ-2/3 not started). Skipped by
+maintainer decision: OCR, PDF protect/unlock, font-dependent business generators.

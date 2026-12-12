@@ -44,13 +44,41 @@ in-repo script.
 | fflate | 0.8.4 | MIT | ZIP creation. |
 Frontend runtime is now 18 packages (MIT 16, 0BSD 1, Apache-2.0 1); backend runtime 18 packages, all permissive.
 
+## Added in the UX / text / data / PDF-text / QR / format increments (checked 2026-12-12)
+Each package's own `package.json` and LICENSE were read (including transitive dependencies); exact versions pinned
+with `--ignore-scripts`; `node scripts/check-licenses.mjs` and `npm audit --omit=dev` re-run (29 production
+packages: MIT 23, ISC 1, BSD-3-Clause 1, Apache-2.0 2, 0BSD 1, BlueOak-1.0.0 1; 0 vulnerabilities).
+
+| Package | Version | License | Used for | Notes |
+|---------|---------|---------|----------|-------|
+| read-excel-file | 9.3.26 | MIT | Read `.xlsx` (browser) | Imported as `read-excel-file/universal-single-thread`. Transitive: fflate (MIT), saxen 11.2.0 (MIT), unzipper-esm 0.13.3 (MIT), worker-f 0.1.26 (MIT); unzipper-esm brings node-int64 0.4.0 (MIT) and graceful-fs 4.2.12 (BlueOak-1.0.0, permissive, already on the allowlist). The built worker chunk was scanned: no `node:` imports, no `require` of Node modules, no `eval`/`new Function`. |
+| write-excel-file | **4.1.1** | MIT | Write `.xlsx` (browser) | Only dependency: fflate. **Deliberately not the newest.** 4.1.2 and later depend on archiver-node, which pulls minimatch/readdir-glob versions with open advisories, so `npm audit --omit=dev` would fail. The backlog suggested 4.1.13; 4.1.1 was chosen for a clean audit. Known defect worked around (prototype-named strings): see `docs/TOOLS_DATA.md`. Re-evaluate when archiver-node's tree is clean. |
+| qrcode-generator | 2.0.4 | MIT (Kazuhiko Arase, header and package metadata) | QR generation | No dependencies. No LICENSE file ships in the package; the MIT grant is in the source header and `package.json`. Add the notice text to `THIRD_PARTY_NOTICES.md` before release. |
+| jsqr | 1.4.0 | Apache-2.0 | QR reading from images | No dependencies. The upstream project is unmaintained (last release 2019); it has no known advisories in `npm audit`. Apache-2.0 requires keeping the license text and notices on redistribution. |
+| cronstrue | 3.67.0 | MIT | Cron explanation in English | No dependencies. The English-only entry is used; the cron tool chunk is about 129 kB (measured). Reviewed 2026-12-12: LICENSE present, no `eval` or `new Function` in the built chunks. |
+| cron-parser | 5.10.7 | MIT | Next cron run times in a chosen IANA zone | One dependency: luxon 3.7.2 (MIT, LICENSE.md present). Reviewed 2026-12-12; `npm audit --omit=dev`: 0 vulnerabilities. Known limitation: returns fewer runs across half-hour DST zones such as Australia/Lord_Howe (the tool says so). |
+| yaml | 2.9.1 | ISC | YAML parse/write | No dependencies. No `eval`. |
+| smol-toml | 1.9.1 | BSD-3-Clause | TOML parse/write | No dependencies. Refuses integers it cannot represent exactly. |
+| culori | 4.0.2 | MIT | **Dev only** (test oracle for colour conversion) | Not shipped. Already in the tree through @cantoo/pdf-lib. |
+
+Dev-only Python tools used as independent test oracles and NOT added to `requirements*.txt` or shipped:
+openpyxl 3.1.5 (MIT; generates and re-reads spreadsheet fixtures) and PyYAML 6.0.4 (MIT; YAML 1.1 reader). Install them
+by hand to re-run `frontend/scripts/make_xlsx_fixtures.py`, `verify_xlsx_with_openpyxl.py` and
+`verify_formats_with_python.py`.
+
+**DOMPurify: not adopted.** The maintainer allowed it (electing Apache-2.0 from its MPL-2.0/Apache-2.0 dual licence), but
+no feature needed it: the only HTML generated is the QR SVG, built from a boolean matrix and never from user text.
+If it is adopted later, record the Apache-2.0 election here.
+
+No new backend (Python) runtime dependency was added in these increments.
+
 ## Candidates for later phases (unverified)
 | Phase | Package | Purpose | Expected license | Gate status |
 |-------|---------|---------|------------------|-------------|
 | 2 | qpdf | structural optimization | Apache-2.0 | unverified |
 | 2 | pypdfium2 | PDF rendering | review bundled PDFium notices | unverified |
 | 3 | Pillow | images | MIT-CMU (HPND) | not adopted: Phase 3 is browser-only, no new dependency |
-| 5 | openpyxl, pandas | spreadsheets | MIT / BSD-3 | unverified |
+| 5 | openpyxl, pandas | spreadsheets | MIT / BSD-3 | not adopted: spreadsheet tools run in the browser; openpyxl is a dev-only oracle |
 | 5 | PaddleOCR | OCR | Apache-2.0 code; **model weights audited separately** | deferred |
 
 ## Excluded by default
@@ -64,3 +92,10 @@ maintainer legal decision.
    (MIT, BSD, Apache-2.0, ISC, HPND/MIT-CMU, PSF, 0BSD, CC0, Unlicense). Anything else is reported and decided.
 3. Check native wheels/binaries and bundled fonts/data.
 4. Record the decision here, update `THIRD_PARTY_NOTICES.md`, regenerate the SBOM.
+
+## Dev-only oracle decisions (2026-12-12)
+- Python `croniter` 6.0.0 (MIT) was installed locally to generate cron expectations and then REJECTED as an oracle: it returned
+  wrong instants across daylight-saving changes. It is not in any requirements file. The committed fixtures come from a
+  stdlib-only brute-force reference (`frontend/scripts/gen_cron_fixtures.py`).
+- Python `pypdf` (already a backend dev dependency) is used for the PDF text and PDF metadata cross-checks.
+- GNU `diff --minimal` (diffutils 3.12, run locally, not shipped) checks that the line diff is minimal.

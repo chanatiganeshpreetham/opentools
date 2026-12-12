@@ -16,6 +16,8 @@ jobs:
       - run: pytest --cov=app
       - name: OpenAPI schema is up to date
         run: PYTHONPATH=. python scripts/export_openapi.py /tmp/openapi.json && diff /tmp/openapi.json openapi.json
+      - name: tools.json is up to date
+        run: PYTHONPATH=. python scripts/export_tools.py --check
       - run: pip-audit -r requirements.txt
       - run: python scripts/check_licenses.py
       - run: pip-audit -r requirements.txt -f cyclonedx-json -o sbom-backend.cdx.json

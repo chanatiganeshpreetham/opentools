@@ -1,8 +1,89 @@
 # OpenTools — Project Status
 
-**Current phase:** Phase 4 — Developer utilities (Phases 2 and 3 approved by maintainer)
-**Status:** Phase 4 implemented and tested locally; awaiting maintainer review. Phase 5 NOT started.
-**Last updated:** 2026-12-11
+**Current phase:** Phase 5 in progress (backlog increments; Phases 2-4 implemented, Phases 2 and 3 approved by the maintainer, none marked complete)
+**Status:** Phases 2-4 implemented; backlog increments 1-9 (below) implemented and tested locally, awaiting maintainer review. Nothing committed or deployed.
+**Last updated:** 2026-12-12 (review fixes and batch B added below; nothing is committed or deployed)
+
+## Review fixes and batches B (2026-12-12): IMPLEMENTED locally, awaiting your review (not marked complete)
+Review defects D1-D8 are resolved or explicitly deferred (see `docs/REVIEW_PHASE5.md`, section Resolved). New tools (10 added,
+47 registered in total): merge, split, clean, sort/filter and compare spreadsheets; PDF metadata; HMAC generator; number base
+converter; password generator; cron explainer. New dependencies: cronstrue 3.67.0 (MIT), cron-parser 5.10.7 (MIT, depends on
+luxon 3.7.2, MIT). Text diff gained word-level highlighting.
+
+Gate results (run 2026-12-12 on Windows ARM64, local, after the final change):
+- pytest: 87 passed. ruff check and ruff format --check: clean (34 files). mypy: no issues in 21 files.
+  `export_tools.py --check`: in sync (47 tools). pip-audit on requirements.txt: no known vulnerabilities.
+- tsc -b: clean. eslint: clean. prettier --check: clean. vitest: 845 passed in 30 files.
+- Production build OK; no `eval` or `new Function` in the built chunks; CSP unchanged (script-src 'self' 'wasm-unsafe-eval';
+  style-src still has 'unsafe-inline', as before).
+- Playwright (desktop + Pixel 7, `vite preview` build, backend restarted on :8000 serving the 47-tool registry): 293 passed, 1 skipped (the skip is a desktop-only test on the mobile project).
+- `npm audit --omit=dev`: 0 vulnerabilities. `node scripts/check-licenses.mjs`: 32 production packages, all within the allowlist
+  (MIT 26, Apache-2.0 2, BSD-3-Clause 1, ISC 1, 0BSD 1, BlueOak-1.0.0 1 [graceful-fs, pre-existing]).
+- Independent oracles run (scripts in `frontend/scripts/`): XML vs ElementTree 24/0 mismatches; PDF text vs pypdf 12 pages/0;
+  PDF metadata vs pypdf 0 failures; sort vs Python 300/0; diff vs GNU `diff --minimal` 300/0; HMAC vs Python hmac 32 cases;
+  number base vs Python 518 cases; cron vs stdlib brute force 440 cases, 4 documented DST differences.
+Not verified: the Playwright suite has not been run against the Nginx build (real CSP); deploy.sh and docker-compose.prod.yml
+were never run; no large-file timings for spreadsheet batch B; scanned PDFs from real scanners; cron behaviour in half-hour DST
+zones (tool reports fewer runs); xlsx files from other producers beyond the fixtures.
+Next recommended: side-by-side diff, PDF watermark, text tools TXT-6..8, then Phase 6 hardening.
+
+## Backlog increments 1-9 (2026-12-12): IMPLEMENTED locally, awaiting your review (not marked complete)
+Built in `docs/PRODUCT_BACKLOG.md` order. Owner decisions applied: no fonts or font-dependent generators, no axe
+tooling, no backend `text` category, encrypted PDFs still rejected (no protect/unlock), no OCR. Left uncommitted.
+
+What was added (16 new tools, 37 in the catalogue; every one is `browser` mode, only the existing `optimize-pdf` uses the server):
+1. UX foundation (`docs/SITE_UX.md`): static `tools.json` generated from the registry (drift-checked), grouped Home with
+   chips and URL-state search, ToolShell, shared dropzone/result panel changes, dark mode, favourites/recent, per-tool
+   titles and meta, generated Privacy page, 404, error boundary.
+2. Text tools (`docs/TOOLS_TEXT.md`): case converter, word counter, line tools, find and replace, regex tester (runs in
+   a Worker killed after 2 s, so a catastrophic pattern reports a time-out).
+3. JWT decoder (RFC 7515 and jwt.io vectors; signature check by Web Crypto; `alg: none` never shown as valid), timestamp
+   converter (BigInt; checked against Python `zoneinfo`), colour converter and WCAG contrast (checked against culori).
+4. Excel to CSV, CSV to Excel, remove duplicate rows (`docs/TOOLS_DATA.md`).
+5. PDF text extraction with scan detection, and page numbers (`docs/TOOLS_PDF.md`).
+6. QR generator and reader, JSON/YAML/TOML/XML converter (`docs/TOOLS_DEVELOPER.md`).
+
+Final gate run (2026-12-12, local, Windows ARM64; every command was run and its output read):
+- Backend: `pytest` 87 passed; `ruff check` clean; `ruff format --check` 34 files formatted; `mypy` (app, tests, scripts) no issues.
+- `export_tools.py --check`: tools.json in sync with the registry.
+- Frontend: `npx tsc -b --noEmit` clean; `npx eslint .` clean; `npx prettier --check src e2e` clean;
+  `npx vitest run` 748 passed (24 files; was 239 at Phase 4); `npm run build` OK.
+- Playwright (desktop Chrome + Pixel 7): 238 passed (was 82), against `vite preview` of a fresh build.
+- `npm audit --omit=dev`: 0 vulnerabilities. `node scripts/check-licenses.mjs`: 29 production packages, MIT 23, Apache-2.0 2,
+  ISC 1, BSD-3-Clause 1, 0BSD 1, BlueOak-1.0.0 1.
+- Built chunks scanned: no `eval`, no `new Function`, no Node-module imports (spreadsheet worker included).
+
+Independent oracles used (not our own code checking itself): openpyxl (spreadsheet fixtures written and our output
+re-read), PyYAML (YAML 1.1) and Python `tomllib` (our YAML/TOML output; 29 cases, 0 mismatches), jsQR (decodes every QR
+we generate), pdf.js text positions (page-number placement on rotated pages), Python `zoneinfo`, GNU `wc`/`sort`,
+culori, RFC vectors, brute-force references for duplicate removal.
+
+Defects found by these tests and fixed: Wi-Fi payload did not escape a backslash; `=`/`<<` left unquoted in YAML broke
+PyYAML; write-excel-file 4.1.1 corrupts files containing text such as `__proto__` (worked around, see `TOOLS_DATA.md`);
+the QR library's default encoder drops non-Latin characters (forced UTF-8); a null item crashed text assembly.
+
+Dependency decisions: `docs/DEPENDENCIES.md` (read-excel-file 9.3.26, write-excel-file pinned to 4.1.1 on purpose because
+4.1.2+ fail `npm audit`, qrcode-generator 2.0.4, jsqr 1.4.0, yaml 2.9.1, smol-toml 1.9.1; culori dev-only). DOMPurify was
+permitted but not needed. No backend dependency added.
+
+Known issues:
+- (Resolved) The text-diff "22 s freeze" was Playwright's fill() of a 2,500-line textarea, not the app; see `docs/SITE_UX.md`.
+- jsQR is unmaintained upstream; write-excel-file is held at 4.1.1 until its newer versions' audit findings clear.
+- `THIRD_PARTY_NOTICES.md` lists the new packages but full licence texts are still not compiled, and jsqr's LICENSE
+  names no copyright holder.
+- Number cells in `.xlsx` output use JavaScript's shortest representation; styles/widths/formulas are not read or written.
+- Large-file performance was NOT benchmarked: the 25 MB / 200,000-row limits are caps, not measured guarantees.
+
+NOT verified: Firefox and Safari (all tests are Chromium and Pixel 7 emulation); a manual screen-reader and
+zoom/reflow accessibility audit; real-world spreadsheet/PDF corpora (fixtures are generated); Docker/CI for these
+increments (the CI file gained a tools.json step but was not run); the OCR-free "scanned PDF" detection against real
+scans (tested only with blank pages); behaviour of the new tools on devices with little memory; the live backend was
+started before the registry changes (only `optimize-pdf` uses it).
+
+Skipped on purpose: invoice and font-dependent business generators, PDF protect/unlock, OCR, camera QR scanning.
+
+Next recommended task: your review of these increments, then a small real-document corpus (spreadsheets, scanned and
+text PDFs) to measure behaviour, then Phase 6 hardening (notices, SBOM, accessibility audit, browser matrix).
 
 ## Phase 4 (developer utilities): IMPLEMENTED, awaiting your review (not marked complete)
 Eight browser-only tools: JSON formatter/validator, JSON to CSV, CSV to JSON, Base64, URL encode/decode, UUID

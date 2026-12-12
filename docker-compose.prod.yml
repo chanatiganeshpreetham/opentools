@@ -1,0 +1,32 @@
+# Production compose used by deploy.sh. Images are tagged per release: <prefix>-<service>:<version>.
+# No secrets or external services are required. The web port binds to localhost by default so a reverse proxy
+# (or an operator-mapped port) decides what is public; set OPENTOOLS_BIND=0.0.0.0 to expose it directly.
+services:
+  backend:
+    build: ./backend
+    image: ${DEPLOY_IMAGE_PREFIX:-opentools}-backend:${DEPLOY_VERSION:-local}
+    environment:
+      OPENTOOLS_ENV: production
+      OPENTOOLS_TEMP_DIR: /jobs
+      OPENTOOLS_RETENTION_MINUTES: ${OPENTOOLS_RETENTION_MINUTES:-30}
+      OPENTOOLS_MAX_UPLOAD_MB: ${OPENTOOLS_MAX_UPLOAD_MB:-50}
+    read_only: true
+    tmpfs:
+      - /jobs:size=512m,mode=0700,uid=10001
+      - /tmp:size=64m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+  web:
+    build: ./frontend
+    image: ${DEPLOY_IMAGE_PREFIX:-opentools}-web:${DEPLOY_VERSION:-local}
+    ports:
+      - "${OPENTOOLS_BIND:-127.0.0.1}:${OPENTOOLS_PORT:-8080}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped

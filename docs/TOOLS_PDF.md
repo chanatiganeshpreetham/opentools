@@ -65,3 +65,56 @@ a specific error and no output.
   page limit, busy, timeout kill, job-directory cleanup.
 - Independent check: outputs of merge/split/rotate/reorder/delete/images-to-pdf were re-read with pypdf in strict
   mode; page counts, order, sizes and `/Rotate` matched.
+
+## Increment 8 additions: text extraction and page numbers (browser, nothing uploaded)
+
+### `pdf-extract-text` (Extract text from PDF)
+- pdf.js reads the text objects stored in the PDF (`src/lib/pdf/extractText.ts`; the browser loader is
+  `extractTextBrowser.ts`, shared opener `pdfjsDoc.ts`). Output is a UTF-8 `.txt`, optional `--- Page N ---` lines,
+  optional page selection (`1-3,5`, in the order given).
+- Scan detection: a page with no non-space text is reported ("Pages 2, 4 have no selectable text and may be scanned
+  images"). If every selected page is empty the tool says there is nothing to extract and that there is NO OCR. It
+  never invents text. Pages whose text is more than 30% private-use or replacement characters are flagged as
+  probably unreadable because of the font encoding.
+- Limits and honesty: text comes out in content-stream order, which is not always reading order (columns, tables,
+  forms); hyphenation is not repaired; invisible text in a PDF is still extracted. Encrypted PDFs are rejected.
+- Tests: `src/lib/pdf/text.test.ts` writes real PDFs with pdf-lib and reads them back with pdf.js (legacy build in
+  Node): line breaks, multi-page order, page selection, blank-page detection, cancellation, markup-looking text kept
+  verbatim. Playwright (`e2e/pdf-text.spec.ts`) runs the real pdf.js worker in Chromium.
+
+### `pdf-page-numbers` (Add page numbers to PDF)
+- Black Helvetica numbers, formats `1`, `Page 1`, `1 of N`, `Page 1 of N`; six positions; first number; page
+  selection (for example `2-` to skip a cover); font size 6 to 72; margin from the page edge (default 36 pt).
+  "N" is the last number shown, so it counts only the numbered pages.
+- Drawn relative to the visible (crop) box and counter-rotated by the page `/Rotate` so numbers are upright and in
+  the requested corner on rotated pages (`src/lib/pdf/pageNumbers.ts`).
+- Verified against an oracle: for rotations 0/90/180/270, all six positions, the position and orientation of the
+  number are measured by pdf.js in DISPLAYED coordinates (viewport transform) and compared with the expected values
+  (24 position checks); an offset crop box; 300 pages; text, page count and sizes unchanged; invalid options;
+  encrypted/empty/damaged input. Playwright adds numbers on rotated pages and reads them back through the extract tool.
+- Limits: standard Helvetica only (digits and ASCII "Page"/"of"); numbers are drawn on top of the page and can overlap
+  content near the edge; no custom fonts or Roman numerals.
+
+### `pdf-metadata` (PDF metadata; browser, nothing uploaded)
+Shows what is in the file before the user acts: Info fields (Title, Author, Subject, Keywords, Creator, Producer), creation
+and modification dates, custom Info keys, whether an XMP packet exists and its size, application-private data (PieceInfo)
+and pages carrying their own metadata. Two actions:
+- Edit fields: set or clear the six text fields. Dates and custom keys are left alone. Because viewers may prefer XMP,
+  there is a checkbox (on by default when an XMP packet exists) to remove the packet too.
+- Remove all metadata: deletes the whole Info dictionary (including dates and custom keys), the catalog XMP packet, catalog
+  and page-level PieceInfo and page-level /Metadata streams, and deletes the orphaned objects. It does NOT touch page
+  content, so names printed on the pages stay. Output is written without object streams so the removal can be checked.
+Verification: `metadata.test.ts` (8 tests) searches the output bytes for planted secrets in the Info dict, a custom key, the
+catalog XMP, a page XMP and PieceInfo (none survive); idempotence; Unicode round trip; Info creation when missing; garbage,
+empty and encrypted input. `frontend/scripts/verify_pdf_metadata_with_pypdf.py`: pypdf finds no `/Info`, no catalog
+`/Metadata` or `/PieceInfo`, no page `/Metadata`, the same page count and the same extracted text for the stripped file, and
+the edited title/author/XMP as expected (0 failures). `e2e/pdf-metadata.spec.ts`: 3 scenarios x 2 projects.
+Not verified: files from other producers with incremental updates or hybrid xref streams beyond what pdf-lib rewrites;
+signed PDFs lose their signature validity when modified (any edit does).
+
+### PDF text extraction: pypdf cross-check (added 2026-12-12)
+`frontend/scripts/verify_pdf_text_with_pypdf.py` compares, page by page, the set of words extracted by the tool (pdf.js)
+with pypdf on 6 generated PDFs (plain, blank page between, 15-line page, symbols, page-numbered, rotated): 12 pages,
+0 mismatches. Word sets are compared because the two extractors order lines differently. A real image-only PDF (an embedded
+PNG, no text objects) is now reported as "no text". Still unverified: scans from real scanners and unusual fonts; only
+generated PDFs were used.

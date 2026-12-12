@@ -24,7 +24,7 @@ export function splitLines(text: string): string[] {
 }
 
 /** Myers O(ND) shortest edit script over arbitrary comparable keys. */
-function myers(a: string[], b: string[]): ('equal' | 'add' | 'del')[] {
+export function myers(a: string[], b: string[]): ('equal' | 'add' | 'del')[] {
   const n = a.length
   const m = b.length
   if (n + m === 0) return []
@@ -170,4 +170,45 @@ export function unifiedDiff(
       lines.push((o.type === 'equal' ? ' ' : o.type === 'add' ? '+' : '-') + o.text)
   }
   return lines.join('\n')
+}
+
+export interface Segment {
+  text: string
+  changed: boolean
+}
+
+const TOKEN = /\s+|[\p{L}\p{N}_]+|[^\s\p{L}\p{N}_]/gu
+const MAX_WORD_TOKENS = 400
+
+/**
+ * Word-level differences inside one changed line. Returns the original line and the changed line split into
+ * segments; concatenating the segments of either side gives back exactly that line. Very long lines are not
+ * refined (everything is marked changed) to keep the page responsive.
+ */
+export function wordSegments(oldLine: string, newLine: string): { old: Segment[]; new: Segment[] } {
+  const ta = oldLine.match(TOKEN) ?? []
+  const tb = newLine.match(TOKEN) ?? []
+  if (ta.length > MAX_WORD_TOKENS || tb.length > MAX_WORD_TOKENS)
+    return {
+      old: oldLine ? [{ text: oldLine, changed: true }] : [],
+      new: newLine ? [{ text: newLine, changed: true }] : [],
+    }
+  const ops = myers(ta, tb)
+  const oldSegs: Segment[] = []
+  const newSegs: Segment[] = []
+  const add = (list: Segment[], text: string, changed: boolean) => {
+    const last = list[list.length - 1]
+    if (last && last.changed === changed) last.text += text
+    else list.push({ text, changed })
+  }
+  let i = 0
+  let j = 0
+  for (const op of ops) {
+    if (op === 'equal') {
+      add(oldSegs, ta[i++] as string, false)
+      add(newSegs, tb[j++] as string, false)
+    } else if (op === 'del') add(oldSegs, ta[i++] as string, true)
+    else add(newSegs, tb[j++] as string, true)
+  }
+  return { old: oldSegs, new: newSegs }
 }

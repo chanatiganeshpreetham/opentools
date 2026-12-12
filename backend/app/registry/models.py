@@ -41,3 +41,4 @@ class ToolDefinition(BaseModel):
     privacy: str
     availability: Availability
     docs_ref: str | None = None
+    keywords: list[str] = []

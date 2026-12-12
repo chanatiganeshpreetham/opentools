@@ -64,6 +64,24 @@ configurable limits. Workers get no outbound network by default. Docker is **not
 sharing, native-parser bugs (PDF/image libraries) and resource exhaustion remain risks, documented in
 `SECURITY.md` and addressed further in Phase 6.
 
+### Single-file production deployment (`deploy.sh`, `docker-compose.prod.yml`, `.gitattributes`)
+Requested by the maintainer (same workflow as their LifeOS script, without database steps). These files were added
+outside the Builder's scope and were NOT modified or run by the Builder; they are documented here from reading them.
+- Usage: `./deploy.sh BRANCH VERSION`, for example `./deploy.sh main v0.5.0`. Run it on the server from a clean checkout.
+- Environment: `OPENTOOLS_PORT` (default 8080), `OPENTOOLS_BIND` (default `127.0.0.1`, so only a local reverse proxy can
+  reach it; set `0.0.0.0` to expose directly), `DEPLOY_ENV_FILE` (optional `.env.production`, non-secret overrides),
+  `DEPLOY_COMPOSE_FILE`, `DEPLOY_APP_NAME`, `DEPLOY_HEALTHCHECK_URL`, `DEPLOY_KEEP_VERSIONS` (default 3).
+- What it does: validates the branch and version, refuses to run over uncommitted or untracked source files, fetches the
+  branch, builds version-tagged images (refuses a version tag that already exists), starts them with Docker Compose,
+  waits up to 3 minutes for a healthy `/api/v1/health` answer, checks that `/api/v1/tools` through the proxy returns a
+  non-empty list, then prunes images older than the newest N versions. If the health check fails it leaves the new
+  version running for inspection and does NOT roll back.
+- `docker-compose.prod.yml`: read-only root filesystems, `cap_drop: [ALL]`, `no-new-privileges`, tmpfs for `/jobs` and
+  `/tmp`, retention and upload limits from `OPENTOOLS_*` variables. No secrets, database or volumes.
+- `.gitattributes` keeps `*.sh`, `*.yml`, `Dockerfile` and `*.conf` on LF line endings so they run on Linux.
+- NOT verified: these three files have not been run end to end (the earlier development `docker-compose.yml` was verified in CI run #1, see PROJECT_STATUS.md). Docker is not installed on the development machine, so the images,
+  the compose file, the health checks, the real nginx CSP and `deploy.sh` itself are untested.
+
 ## Key trade-offs
 - Browser-first reduces data exposure but is limited by device memory and library maturity; it is not assumed
   more accurate. Each tool documents its limits.

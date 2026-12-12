@@ -191,13 +191,43 @@ test('diff: shows added/removed lines with text markers, collapses unchanged lin
   await expect(page.getByText('No differences.')).toBeVisible()
 })
 
-test('diff: refuses wildly different huge inputs with a message', async ({ page }) => {
+/** Playwright's fill() takes about 12 s for a 2,500-line textarea (measured; the app itself needs 59 ms), so large
+ * inputs are set natively and an input event is dispatched, exactly what a paste does. */
+async function pasteLarge(page: Page, label: string, text: string) {
+  await exact(page, label).evaluate((el, v) => {
+    const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value')?.set
+    set?.call(el, v)
+    el.dispatchEvent(new Event('input', { bubbles: true }))
+  }, text)
+}
+
+test('diff: refuses wildly different huge inputs with a message, without freezing the page', async ({
+  page,
+}) => {
   await open(page, 'text-diff')
-  await exact(page, 'Original text').fill(
+  await pasteLarge(
+    page,
+    'Original text',
     Array.from({ length: 2500 }, (_, i) => `a${i}`).join('\n'),
   )
-  await exact(page, 'Changed text').fill(Array.from({ length: 2500 }, (_, i) => `b${i}`).join('\n'))
+  const t0 = Date.now()
+  await pasteLarge(page, 'Changed text', Array.from({ length: 2500 }, (_, i) => `b${i}`).join('\n'))
   await expect(page.getByRole('alert').filter({ hasText: 'more than 2000 lines' })).toBeVisible()
+  expect(Date.now() - t0).toBeLessThan(3000)
+})
+
+test('diff: a large valid diff (20,000 lines, 500 changed) renders quickly with correct counts', async ({
+  page,
+}) => {
+  await open(page, 'text-diff')
+  const a = Array.from({ length: 20000 }, (_, i) => `line ${i}`)
+  const b = a.slice()
+  for (let k = 0; k < 500; k++) b[k * 40] = `changed ${k}`
+  await pasteLarge(page, 'Original text', a.join('\n'))
+  const t0 = Date.now()
+  await pasteLarge(page, 'Changed text', b.join('\n'))
+  await expect(page.getByText(/500 lines added, 500 removed, 19500 unchanged/)).toBeVisible()
+  expect(Date.now() - t0).toBeLessThan(5000)
 })
 
 test('developer tools make no upload requests', async ({ page }) => {

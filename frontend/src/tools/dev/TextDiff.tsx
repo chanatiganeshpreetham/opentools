@@ -1,5 +1,12 @@
 import { useMemo, useState } from 'react'
-import { diffLines, diffStats, unifiedDiff, type DiffOp } from '../../lib/dev/diff'
+import {
+  diffLines,
+  diffStats,
+  unifiedDiff,
+  wordSegments,
+  type DiffOp,
+  type Segment,
+} from '../../lib/dev/diff'
 import { ErrorBox } from '../shared'
 import { attempt, Check, Field, Output, Valid } from './parts'
 
@@ -27,12 +34,35 @@ function collapse(ops: DiffOp[]): (DiffOp | { skipped: number; key: number })[] 
   return out
 }
 
+/** Pairs each removed line with the added line at the same position in a changed block, and refines both by word. */
+function refine(ops: DiffOp[]): Map<DiffOp, Segment[]> {
+  const out = new Map<DiffOp, Segment[]>()
+  for (let i = 0; i < ops.length; i++) {
+    if (ops[i]?.type !== 'del') continue
+    let dEnd = i
+    while (ops[dEnd + 1]?.type === 'del') dEnd++
+    let aEnd = dEnd
+    while (ops[aEnd + 1]?.type === 'add') aEnd++
+    const n = Math.min(dEnd - i + 1, aEnd - dEnd)
+    for (let k = 0; k < n; k++) {
+      const del = ops[i + k] as DiffOp
+      const add = ops[dEnd + 1 + k] as DiffOp
+      const w = wordSegments(del.text, add.text)
+      out.set(del, w.old)
+      out.set(add, w.new)
+    }
+    i = aEnd
+  }
+  return out
+}
+
 export default function TextDiff() {
   const [a, setA] = useState('')
   const [b, setB] = useState('')
   const [ws, setWs] = useState(false)
   const [cs, setCs] = useState(false)
   const [all, setAll] = useState(false)
+  const [words, setWords] = useState(true)
 
   const result = useMemo(
     () =>
@@ -43,6 +73,11 @@ export default function TextDiff() {
             return { ops, stats: diffStats(ops) }
           }),
     [a, b, ws, cs],
+  )
+
+  const refined = useMemo(
+    () => (words && result?.ok ? refine(result.value.ops) : new Map<DiffOp, Segment[]>()),
+    [words, result],
   )
 
   const rows = useMemo(
@@ -73,6 +108,7 @@ export default function TextDiff() {
       <div className="flex flex-wrap gap-6">
         <Check label="Ignore whitespace differences" checked={ws} onChange={setWs} />
         <Check label="Ignore upper/lower case" checked={cs} onChange={setCs} />
+        <Check label="Highlight changed words" checked={words} onChange={setWords} />
         <Check label="Show every unchanged line" checked={all} onChange={setAll} />
       </div>
       {result && !result.ok && <ErrorBox message={result.message} />}
@@ -125,7 +161,19 @@ export default function TextDiff() {
                         <span aria-hidden="true">{MARK[r.type]}</span>
                         <span className="sr-only">{LABEL[r.type]}</span>
                       </td>
-                      <td className="px-2 whitespace-pre-wrap break-all">{r.text}</td>
+                      <td className="px-2 whitespace-pre-wrap break-all">
+                        {refined.get(r)
+                          ? refined.get(r)?.map((sg, k) =>
+                              sg.changed ? (
+                                <mark key={k} className="font-bold underline">
+                                  {sg.text}
+                                </mark>
+                              ) : (
+                                <span key={k}>{sg.text}</span>
+                              ),
+                            )
+                          : r.text}
+                      </td>
                     </tr>
                   ),
                 )}
@@ -143,9 +191,9 @@ export default function TextDiff() {
         </>
       )}
       <p className="text-sm text-slate-700">
-        Compares line by line (not word by word). Line endings (LF, CRLF) are treated the same.
-        Texts that differ by more than 2000 lines are refused so the page stays responsive.
-        Differences are shown with + and − signs as well as colour.
+        Compares line by line; changed words inside a replaced line are underlined. Line endings
+        (LF, CRLF) are treated the same. Texts that differ by more than 2000 lines are refused so
+        the page stays responsive. Differences are shown with + and − signs as well as colour.
       </p>
     </div>
   )

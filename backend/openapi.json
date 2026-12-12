@@ -139,6 +139,14 @@
             "title": "Input Formats",
             "type": "array"
           },
+          "keywords": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Keywords",
+            "type": "array"
+          },
           "limits": {
             "$ref": "#/components/schemas/ToolLimits",
             "default": {

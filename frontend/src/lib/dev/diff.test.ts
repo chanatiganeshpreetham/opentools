@@ -1,6 +1,13 @@
 // @vitest-environment node
 import { DevError } from './errors'
-import { diffLines, diffStats, splitLines, unifiedDiff, MAX_DIFF_CHANGES } from './diff'
+import {
+  diffLines,
+  diffStats,
+  splitLines,
+  unifiedDiff,
+  wordSegments,
+  MAX_DIFF_CHANGES,
+} from './diff'
 
 const rebuild = (ops: ReturnType<typeof diffLines>) => ({
   a: ops.filter((o) => o.type !== 'add').map((o) => o.text),
@@ -98,4 +105,60 @@ describe('unifiedDiff', () => {
   it('uses the previous line number for pure insertions at the start', () => {
     expect(unifiedDiff(diffLines('', 'x'), undefined, 0)).toContain('@@ -0,0 +1,1 @@')
   })
+})
+
+describe('wordSegments', () => {
+  const join = (s: { text: string }[]) => s.map((x) => x.text).join('')
+  it('marks only the changed words and reconstructs both lines exactly', () => {
+    const r = wordSegments('the quick brown fox', 'the quick red fox')
+    expect(r.old).toEqual([
+      { text: 'the quick ', changed: false },
+      { text: 'brown', changed: true },
+      { text: ' fox', changed: false },
+    ])
+    expect(r.new.filter((s) => s.changed).map((s) => s.text)).toEqual(['red'])
+  })
+  it('handles empty sides, punctuation, Unicode and identical lines', () => {
+    expect(wordSegments('', 'abc')).toEqual({ old: [], new: [{ text: 'abc', changed: true }] })
+    expect(wordSegments('same', 'same').old).toEqual([{ text: 'same', changed: false }])
+    const r = wordSegments('naïve café, ok', 'naïve cafe, ok')
+    expect(r.old.filter((s) => s.changed).map((s) => s.text)).toEqual(['café'])
+    expect(r.new.filter((s) => s.changed).map((s) => s.text)).toEqual(['cafe'])
+  })
+  it('property: concatenating segments gives back each line (300 random pairs)', () => {
+    let seed = 7
+    const rnd = (n: number) =>
+      Math.floor(((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff) * n)
+    const words = ['a', 'bb', ' ', '  ', ',', 'é', '😀', 'x_1', '\t']
+    const line = () => Array.from({ length: rnd(12) }, () => words[rnd(words.length)]).join('')
+    for (let t = 0; t < 300; t++) {
+      const a = line()
+      const b = line()
+      const r = wordSegments(a, b)
+      expect(join(r.old)).toBe(a)
+      expect(join(r.new)).toBe(b)
+    }
+  })
+  it('does not refine very long lines (everything marked changed, still reconstructs)', () => {
+    const a = 'w '.repeat(500)
+    const r = wordSegments(a, a + 'x')
+    expect(r.old).toEqual([{ text: a, changed: true }])
+  })
+})
+
+it('dumps random line-diff cases for the GNU diff --minimal check when OT_DIFF_DUMP is set', async () => {
+  const f = process.env.OT_DIFF_DUMP
+  if (!f) return
+  const { writeFileSync } = await import('node:fs')
+  let seed = 99
+  const rnd = (n: number) =>
+    Math.floor(((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff) * n)
+  const cases = Array.from({ length: 300 }, () => {
+    const mk = () => Array.from({ length: rnd(25) }, () => 'abcde'[rnd(5)]).join('\n')
+    const a = mk()
+    const b = mk()
+    const st = diffStats(diffLines(a, b))
+    return { a, b, added: st.added, removed: st.removed }
+  })
+  writeFileSync(f, JSON.stringify(cases))
 })

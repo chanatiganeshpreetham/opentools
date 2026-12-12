@@ -45,6 +45,7 @@ def _pdf_tool(
     multi_file: bool = False,
     inputs: list[str] | None = None,
     outputs: list[str] | None = None,
+    keywords: list[str] | None = None,
 ) -> ToolDefinition:
     return ToolDefinition(
         id=tool_id,
@@ -59,6 +60,7 @@ def _pdf_tool(
         privacy=_LOCAL,
         availability=Availability.AVAILABLE,
         docs_ref="docs/TOOLS_PDF.md",
+        keywords=keywords or [],
     )
 
 
@@ -78,6 +80,7 @@ def _image_tool(
     multi_file: bool = True,
     inputs: list[str] | None = None,
     outputs: list[str] | None = None,
+    keywords: list[str] | None = None,
 ) -> ToolDefinition:
     return ToolDefinition(
         id=tool_id,
@@ -92,6 +95,7 @@ def _image_tool(
         privacy=_LOCAL,
         availability=Availability.AVAILABLE,
         docs_ref="docs/TOOLS_IMAGES.md",
+        keywords=keywords or [],
     )
 
 
@@ -110,20 +114,182 @@ def _dev_tool(
     inputs: list[str],
     outputs: list[str],
     limits: ToolLimits | None = None,
+    keywords: list[str] | None = None,
+    category: Category = Category.DEVELOPER,
+    docs_ref: str = "docs/TOOLS_DEVELOPER.md",
+    multi_file: bool = False,
 ) -> ToolDefinition:
     return ToolDefinition(
         id=tool_id,
         name=name,
-        category=Category.DEVELOPER,
+        category=category,
         description=description,
         input_formats=inputs,
         output_formats=outputs,
         processing_mode=ProcessingMode.BROWSER,
         limits=limits or _TEXT_LIMIT,
+        multi_file=multi_file,
         privacy=_LOCAL,
         availability=Availability.AVAILABLE,
-        docs_ref="docs/TOOLS_DEVELOPER.md",
+        docs_ref=docs_ref,
+        keywords=keywords or [],
     )
+
+
+_SHEET_LIMIT = ToolLimits(
+    max_file_mb=25,
+    max_files=20,
+    notes="Up to 200,000 rows, 100 columns and 20 sheets; limited by your device memory.",
+)
+
+
+def _data_tools() -> list[ToolDefinition]:
+    xlsx = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+
+    def t(
+        tool_id: str,
+        name: str,
+        description: str,
+        inputs: list[str],
+        outputs: list[str],
+        keywords: list[str],
+        multi_file: bool = False,
+    ) -> ToolDefinition:
+        return _dev_tool(
+            tool_id,
+            name,
+            description,
+            inputs=inputs,
+            outputs=outputs,
+            keywords=keywords,
+            limits=_SHEET_LIMIT,
+            category=Category.DATA,
+            docs_ref="docs/TOOLS_DATA.md",
+            multi_file=multi_file,
+        )
+
+    return [
+        t(
+            "xlsx-to-csv",
+            "Excel to CSV",
+            "Convert an .xlsx workbook to CSV, one sheet or all sheets, in your browser.",
+            [xlsx],
+            ["text/csv", "application/zip"],
+            ["xlsx", "excel", "spreadsheet", "export", "sheet"],
+        ),
+        t(
+            "csv-to-xlsx",
+            "CSV to Excel",
+            "Convert CSV or TSV files to an .xlsx workbook without altering your values.",
+            ["text/csv", "text/tab-separated-values"],
+            [xlsx],
+            ["xlsx", "excel", "spreadsheet", "import", "tsv"],
+            multi_file=True,
+        ),
+        t(
+            "remove-duplicates",
+            "Remove duplicate rows",
+            "Remove duplicate rows from a CSV or Excel sheet, by whole row or chosen columns.",
+            ["text/csv", xlsx],
+            ["text/csv", xlsx],
+            ["dedupe", "duplicates", "unique", "csv", "excel", "clean"],
+        ),
+        t(
+            "merge-spreadsheets",
+            "Merge spreadsheets",
+            "Stack several CSV or Excel files into one, matching columns by name or position.",
+            ["text/csv", xlsx],
+            ["text/csv", xlsx],
+            ["merge", "combine", "append", "join", "csv", "excel", "stack"],
+            multi_file=True,
+        ),
+        t(
+            "split-spreadsheet",
+            "Split spreadsheet",
+            "Split a CSV or Excel sheet into files by row count or by a column's values.",
+            ["text/csv", xlsx],
+            ["text/csv", xlsx, "application/zip"],
+            ["split", "divide", "chunk", "csv", "excel", "zip"],
+        ),
+        t(
+            "clean-spreadsheet",
+            "Clean spreadsheet",
+            "Trim spaces, remove empty rows or columns, change case, find and replace, rename.",
+            ["text/csv", xlsx],
+            ["text/csv", xlsx],
+            ["clean", "trim", "whitespace", "find replace", "rename columns", "csv", "excel"],
+        ),
+        t(
+            "sort-filter-spreadsheet",
+            "Sort and filter spreadsheet",
+            "Sort a CSV or Excel sheet by a column and keep only rows matching a condition.",
+            ["text/csv", xlsx],
+            ["text/csv", xlsx],
+            ["sort", "filter", "order", "csv", "excel", "natural sort"],
+        ),
+        t(
+            "compare-spreadsheets",
+            "Compare spreadsheets",
+            "Find added and removed rows and changed cells between two files, by key column.",
+            ["text/csv", xlsx],
+            ["text/csv", xlsx],
+            ["compare", "diff", "difference", "changes", "csv", "excel", "reconcile"],
+            multi_file=True,
+        ),
+    ]
+
+
+def _text_tools() -> list[ToolDefinition]:
+    def t(
+        tool_id: str,
+        name: str,
+        description: str,
+        keywords: list[str],
+        limits: ToolLimits | None = None,
+    ) -> ToolDefinition:
+        return _dev_tool(
+            tool_id,
+            name,
+            description,
+            inputs=["text/plain"],
+            outputs=["text/plain"],
+            keywords=keywords,
+            limits=limits,
+            docs_ref="docs/TOOLS_TEXT.md",
+        )
+
+    return [
+        t(
+            "text-case-converter",
+            "Case converter",
+            "Change text to UPPER, lower, Title or Sentence case, or to camelCase and snake_case.",
+            ["uppercase", "lowercase", "title case", "camelcase", "snake case", "kebab case"],
+        ),
+        t(
+            "word-counter",
+            "Word and character counter",
+            "Count words, characters, sentences, paragraphs and lines, and estimate reading time.",
+            ["character count", "word count", "reading time", "length", "bytes"],
+        ),
+        t(
+            "line-tools",
+            "Line tools: sort, dedupe, number",
+            "Sort, shuffle, de-duplicate, trim, number, join or split the lines of a text.",
+            ["sort lines", "remove duplicates", "unique lines", "shuffle", "alphabetize"],
+        ),
+        t(
+            "find-replace",
+            "Find and replace",
+            "Find and replace text, with optional regular expressions and whole-word matching.",
+            ["search", "substitute", "regex replace", "bulk replace"],
+        ),
+        t(
+            "regex-tester",
+            "Regex tester",
+            "Test a JavaScript regular expression with highlighted matches and groups.",
+            ["regular expression", "regexp", "pattern", "match", "groups"],
+        ),
+    ]
 
 
 def build_default_registry() -> ToolRegistry:
@@ -134,6 +300,7 @@ def build_default_registry() -> ToolRegistry:
             "Merge PDF",
             "Combine several PDFs into one, in the order you choose.",
             multi_file=True,
+            keywords=["combine", "join", "append", "concatenate"],
         )
     )
     registry.register(
@@ -142,16 +309,32 @@ def build_default_registry() -> ToolRegistry:
             "Split PDF",
             "Extract page ranges (for example 1-3, 5, 8-10) into separate PDFs.",
             outputs=["application/pdf", "application/zip"],
+            keywords=["extract pages", "separate", "divide"],
         )
     )
     registry.register(
         _pdf_tool(
-            "rotate-pdf", "Rotate PDF", "Rotate all or selected pages by 90, 180 or 270 degrees."
+            "rotate-pdf",
+            "Rotate PDF",
+            "Rotate all or selected pages by 90, 180 or 270 degrees.",
+            keywords=["turn", "orientation", "landscape", "portrait"],
         )
     )
-    registry.register(_pdf_tool("reorder-pdf", "Reorder PDF pages", "Set a new page order."))
     registry.register(
-        _pdf_tool("delete-pdf-pages", "Delete PDF pages", "Remove selected pages from a PDF.")
+        _pdf_tool(
+            "reorder-pdf",
+            "Reorder PDF pages",
+            "Set a new page order.",
+            keywords=["rearrange", "sort pages", "move pages"],
+        )
+    )
+    registry.register(
+        _pdf_tool(
+            "delete-pdf-pages",
+            "Delete PDF pages",
+            "Remove selected pages from a PDF.",
+            keywords=["remove pages", "extract"],
+        )
     )
     registry.register(
         _pdf_tool(
@@ -159,6 +342,32 @@ def build_default_registry() -> ToolRegistry:
             "PDF to images",
             "Render PDF pages as PNG or JPEG images.",
             outputs=["image/png", "image/jpeg", "application/zip"],
+            keywords=["pdf to png", "pdf to jpg", "pdf to jpeg", "convert pdf", "render"],
+        )
+    )
+    registry.register(
+        _pdf_tool(
+            "pdf-extract-text",
+            "Extract text from PDF",
+            "Copy the selectable text out of a PDF as a .txt file; scanned pages are detected.",
+            outputs=["text/plain"],
+            keywords=["pdf to text", "pdf to txt", "copy text", "scanned", "ocr"],
+        )
+    )
+    registry.register(
+        _pdf_tool(
+            "pdf-page-numbers",
+            "Add page numbers to PDF",
+            "Stamp page numbers on a PDF: choose the position, format and starting number.",
+            keywords=["number pages", "pagination", "footer", "page x of y"],
+        )
+    )
+    registry.register(
+        _pdf_tool(
+            "pdf-metadata",
+            "PDF metadata",
+            "See and edit a PDF's title, author and keywords, or remove all metadata.",
+            keywords=["properties", "author", "title", "privacy", "strip", "exif", "xmp"],
         )
     )
     registry.register(
@@ -168,6 +377,7 @@ def build_default_registry() -> ToolRegistry:
             "Combine JPEG, PNG or WebP images into one PDF.",
             multi_file=True,
             inputs=["image/jpeg", "image/png", "image/webp"],
+            keywords=["jpg to pdf", "png to pdf", "photo to pdf", "picture to pdf"],
         )
     )
     registry.register(
@@ -177,6 +387,7 @@ def build_default_registry() -> ToolRegistry:
             "Validate, pretty-print, minify and sort JSON, with error locations.",
             inputs=["application/json"],
             outputs=["application/json"],
+            keywords=["json pretty print", "json validator", "beautify", "minify", "lint"],
         )
     )
     registry.register(
@@ -186,6 +397,7 @@ def build_default_registry() -> ToolRegistry:
             "Convert an array of JSON objects to CSV, flattening nested objects.",
             inputs=["application/json"],
             outputs=["text/csv"],
+            keywords=["json to excel", "flatten", "export"],
         )
     )
     registry.register(
@@ -195,6 +407,7 @@ def build_default_registry() -> ToolRegistry:
             "Convert CSV or TSV to JSON with optional type detection.",
             inputs=["text/csv", "text/tab-separated-values"],
             outputs=["application/json"],
+            keywords=["excel to json", "tsv", "parse csv"],
         )
     )
     registry.register(
@@ -204,6 +417,7 @@ def build_default_registry() -> ToolRegistry:
             "Encode text to Base64 or decode Base64, including the URL-safe form.",
             inputs=["text/plain"],
             outputs=["text/plain", "application/octet-stream"],
+            keywords=["encode", "decode", "base 64", "base64url"],
         )
     )
     registry.register(
@@ -213,6 +427,7 @@ def build_default_registry() -> ToolRegistry:
             "Percent-encode or decode text, URLs and form data.",
             inputs=["text/plain"],
             outputs=["text/plain"],
+            keywords=["percent encoding", "urlencode", "urldecode", "query string"],
         )
     )
     registry.register(
@@ -222,6 +437,47 @@ def build_default_registry() -> ToolRegistry:
             "Generate random (v4) or time-ordered (v7) UUIDs.",
             inputs=[],
             outputs=["text/plain"],
+            keywords=["guid", "unique id", "uuid4", "uuid7", "random id"],
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "hmac-generator",
+            "HMAC generator",
+            "Calculate an HMAC (SHA-256, 384 or 512) from a message and a secret key.",
+            inputs=["text/plain"],
+            outputs=["text/plain"],
+            keywords=["hmac", "signature", "sha256", "keyed hash", "webhook"],
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "number-base-converter",
+            "Number base converter",
+            "Convert whole numbers between binary, octal, decimal, hex and any base up to 36.",
+            inputs=["text/plain"],
+            outputs=["text/plain"],
+            keywords=["binary", "hex", "decimal", "octal", "radix", "twos complement"],
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "password-generator",
+            "Password generator",
+            "Generate random passwords in your browser with the character sets you choose.",
+            inputs=[],
+            outputs=["text/plain"],
+            keywords=["random", "secure", "strong", "passphrase", "generate"],
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "cron-explainer",
+            "Cron expression explainer",
+            "Explain a 5-field cron expression in plain English and list its next run times.",
+            inputs=["text/plain"],
+            outputs=["text/plain"],
+            keywords=["cron", "crontab", "schedule", "next run", "job"],
         )
     )
     registry.register(
@@ -236,6 +492,7 @@ def build_default_registry() -> ToolRegistry:
                 max_files=1,
                 notes="Files are read into memory; very large files may fail in the browser.",
             ),
+            keywords=["sha256", "sha-256", "sha1", "sha512", "checksum", "digest"],
         )
     )
     registry.register(
@@ -245,19 +502,140 @@ def build_default_registry() -> ToolRegistry:
             "Compare two texts line by line and export a unified diff.",
             inputs=["text/plain"],
             outputs=["text/x-diff"],
+            keywords=["compare text", "difference", "diff", "patch", "unified"],
         )
     )
     registry.register(
-        _image_tool("compress-image", "Compress images", "Make JPEG, PNG or WebP images smaller.")
+        _dev_tool(
+            "jwt-decoder",
+            "JWT decoder",
+            "Decode a JSON Web Token and optionally check its signature with a key you supply.",
+            inputs=["text/plain"],
+            outputs=["application/json"],
+            keywords=["json web token", "bearer token", "jws", "hs256", "rs256", "claims"],
+            limits=ToolLimits(
+                max_file_mb=None,
+                max_files=1,
+                notes="Decoding does not prove a token is genuine; only a signature check with the "
+                "right key does. Supports HS, RS, PS and ES algorithms (256/384/512).",
+            ),
+        )
     )
     registry.register(
-        _image_tool("resize-image", "Resize images", "Change image size by pixels or percentage.")
+        _dev_tool(
+            "timestamp-converter",
+            "Unix timestamp converter",
+            "Convert Unix time and ISO 8601 dates, in UTC or any IANA time zone.",
+            inputs=["text/plain"],
+            outputs=["text/plain"],
+            keywords=["epoch", "unix time", "iso 8601", "date", "time zone", "utc"],
+            limits=ToolLimits(
+                max_file_mb=None,
+                max_files=1,
+                notes="Seconds, milliseconds, microseconds and nanoseconds are auto-detected by "
+                "digit count; override if wrong. Dates must be within years -271821 to 275760.",
+            ),
+        )
     )
     registry.register(
-        _image_tool("crop-image", "Crop image", "Cut an image to a chosen area.", multi_file=False)
+        _dev_tool(
+            "color-converter",
+            "Colour converter and contrast checker",
+            "Convert between HEX, RGB, HSL, HWB and OKLCH, and check WCAG contrast.",
+            inputs=["text/plain"],
+            outputs=["text/plain"],
+            keywords=["color", "hex", "rgb", "hsl", "oklch", "wcag", "contrast", "accessibility"],
+            limits=ToolLimits(
+                max_file_mb=None,
+                max_files=1,
+                notes="Colours outside the sRGB gamut are clipped in HEX/RGB/HSL/HWB and flagged. "
+                "Colour names are not supported.",
+            ),
+        )
     )
     registry.register(
-        _image_tool("convert-image", "Convert image format", "Convert between JPEG, PNG and WebP.")
+        _dev_tool(
+            "qr-generator",
+            "QR code generator",
+            "Make a QR code for text, a link or a Wi-Fi network; download it as SVG or PNG.",
+            inputs=["text/plain"],
+            outputs=["image/svg+xml", "image/png"],
+            keywords=["qr", "qrcode", "barcode", "wifi", "link", "scan"],
+            limits=ToolLimits(
+                max_file_mb=None,
+                max_files=1,
+                notes="Up to 2,953 bytes of text (fewer with stronger error correction).",
+            ),
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "qr-reader",
+            "QR code reader",
+            "Read the text in a QR code from an image file. Nothing is uploaded.",
+            inputs=["image/png", "image/jpeg", "image/webp", "image/gif", "image/bmp"],
+            outputs=["text/plain"],
+            keywords=["qr", "qrcode", "scan", "decode", "read", "barcode"],
+            limits=ToolLimits(
+                max_file_mb=30,
+                max_files=1,
+                notes="Reads one code per image. Camera scanning is not available.",
+            ),
+        )
+    )
+    registry.register(
+        _dev_tool(
+            "data-format-converter",
+            "JSON, YAML, TOML and XML converter",
+            "Convert between JSON, YAML, TOML and XML with checks that the data is unchanged.",
+            inputs=["application/json", "application/yaml", "application/toml", "application/xml"],
+            outputs=["application/json", "application/yaml", "application/toml", "application/xml"],
+            keywords=[
+                "yaml to json",
+                "json to yaml",
+                "toml",
+                "xml to json",
+                "json to xml",
+                "config",
+            ],
+        )
+    )
+    for text_tool in _text_tools():
+        registry.register(text_tool)
+    for data_tool in _data_tools():
+        registry.register(data_tool)
+    registry.register(
+        _image_tool(
+            "compress-image",
+            "Compress images",
+            "Make JPEG, PNG or WebP images smaller.",
+            keywords=["reduce size", "shrink", "jpg", "jpeg", "png", "webp", "optimize image"],
+        )
+    )
+    registry.register(
+        _image_tool(
+            "resize-image",
+            "Resize images",
+            "Change image size by pixels or percentage.",
+            keywords=["scale", "dimensions", "thumbnail", "jpg", "png", "pixels"],
+        )
+    )
+    registry.register(
+        _image_tool(
+            "crop-image",
+            "Crop image",
+            "Cut an image to a chosen area.",
+            multi_file=False,
+            keywords=["cut", "trim", "jpg", "png"],
+        )
+    )
+    registry.register(
+        _image_tool(
+            "convert-image",
+            "Convert image format",
+            "Convert between JPEG, PNG and WebP.",
+            keywords=["jpg to png", "png to jpg", "webp", "jpeg", "change format"],
+        )
     )
     registry.register(
         _image_tool(
@@ -266,6 +644,7 @@ def build_default_registry() -> ToolRegistry:
             "Strip EXIF, GPS location and other hidden data without re-encoding.",
             inputs=["image/jpeg", "image/png", "image/webp"],
             outputs=["image/jpeg", "image/png", "image/webp"],
+            keywords=["exif", "gps", "strip", "privacy", "location"],
         )
     )
     registry.register(
@@ -291,6 +670,7 @@ def build_default_registry() -> ToolRegistry:
             ),
             availability=Availability.AVAILABLE,
             docs_ref="docs/TOOLS_PDF.md",
+            keywords=["compress pdf", "reduce pdf size", "shrink pdf", "lossless"],
         )
     )
     return registry

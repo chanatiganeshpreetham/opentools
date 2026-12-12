@@ -1,0 +1,1424 @@
+[
+  {
+    "availability": "available",
+    "category": "data",
+    "description": "Trim spaces, remove empty rows or columns, change case, find and replace, rename.",
+    "docs_ref": "docs/TOOLS_DATA.md",
+    "id": "clean-spreadsheet",
+    "input_formats": [
+      "text/csv",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    ],
+    "keywords": [
+      "clean",
+      "trim",
+      "whitespace",
+      "find replace",
+      "rename columns",
+      "csv",
+      "excel"
+    ],
+    "limits": {
+      "max_file_mb": 25,
+      "max_files": 20,
+      "notes": "Up to 200,000 rows, 100 columns and 20 sheets; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "Clean spreadsheet",
+    "output_formats": [
+      "text/csv",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "data",
+    "description": "Find added and removed rows and changed cells between two files, by key column.",
+    "docs_ref": "docs/TOOLS_DATA.md",
+    "id": "compare-spreadsheets",
+    "input_formats": [
+      "text/csv",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    ],
+    "keywords": [
+      "compare",
+      "diff",
+      "difference",
+      "changes",
+      "csv",
+      "excel",
+      "reconcile"
+    ],
+    "limits": {
+      "max_file_mb": 25,
+      "max_files": 20,
+      "notes": "Up to 200,000 rows, 100 columns and 20 sheets; limited by your device memory."
+    },
+    "multi_file": true,
+    "name": "Compare spreadsheets",
+    "output_formats": [
+      "text/csv",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "data",
+    "description": "Convert CSV or TSV files to an .xlsx workbook without altering your values.",
+    "docs_ref": "docs/TOOLS_DATA.md",
+    "id": "csv-to-xlsx",
+    "input_formats": [
+      "text/csv",
+      "text/tab-separated-values"
+    ],
+    "keywords": [
+      "xlsx",
+      "excel",
+      "spreadsheet",
+      "import",
+      "tsv"
+    ],
+    "limits": {
+      "max_file_mb": 25,
+      "max_files": 20,
+      "notes": "Up to 200,000 rows, 100 columns and 20 sheets; limited by your device memory."
+    },
+    "multi_file": true,
+    "name": "CSV to Excel",
+    "output_formats": [
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "data",
+    "description": "Stack several CSV or Excel files into one, matching columns by name or position.",
+    "docs_ref": "docs/TOOLS_DATA.md",
+    "id": "merge-spreadsheets",
+    "input_formats": [
+      "text/csv",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    ],
+    "keywords": [
+      "merge",
+      "combine",
+      "append",
+      "join",
+      "csv",
+      "excel",
+      "stack"
+    ],
+    "limits": {
+      "max_file_mb": 25,
+      "max_files": 20,
+      "notes": "Up to 200,000 rows, 100 columns and 20 sheets; limited by your device memory."
+    },
+    "multi_file": true,
+    "name": "Merge spreadsheets",
+    "output_formats": [
+      "text/csv",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "data",
+    "description": "Remove duplicate rows from a CSV or Excel sheet, by whole row or chosen columns.",
+    "docs_ref": "docs/TOOLS_DATA.md",
+    "id": "remove-duplicates",
+    "input_formats": [
+      "text/csv",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    ],
+    "keywords": [
+      "dedupe",
+      "duplicates",
+      "unique",
+      "csv",
+      "excel",
+      "clean"
+    ],
+    "limits": {
+      "max_file_mb": 25,
+      "max_files": 20,
+      "notes": "Up to 200,000 rows, 100 columns and 20 sheets; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "Remove duplicate rows",
+    "output_formats": [
+      "text/csv",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "data",
+    "description": "Sort a CSV or Excel sheet by a column and keep only rows matching a condition.",
+    "docs_ref": "docs/TOOLS_DATA.md",
+    "id": "sort-filter-spreadsheet",
+    "input_formats": [
+      "text/csv",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    ],
+    "keywords": [
+      "sort",
+      "filter",
+      "order",
+      "csv",
+      "excel",
+      "natural sort"
+    ],
+    "limits": {
+      "max_file_mb": 25,
+      "max_files": 20,
+      "notes": "Up to 200,000 rows, 100 columns and 20 sheets; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "Sort and filter spreadsheet",
+    "output_formats": [
+      "text/csv",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "data",
+    "description": "Split a CSV or Excel sheet into files by row count or by a column's values.",
+    "docs_ref": "docs/TOOLS_DATA.md",
+    "id": "split-spreadsheet",
+    "input_formats": [
+      "text/csv",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    ],
+    "keywords": [
+      "split",
+      "divide",
+      "chunk",
+      "csv",
+      "excel",
+      "zip"
+    ],
+    "limits": {
+      "max_file_mb": 25,
+      "max_files": 20,
+      "notes": "Up to 200,000 rows, 100 columns and 20 sheets; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "Split spreadsheet",
+    "output_formats": [
+      "text/csv",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "application/zip"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "data",
+    "description": "Convert an .xlsx workbook to CSV, one sheet or all sheets, in your browser.",
+    "docs_ref": "docs/TOOLS_DATA.md",
+    "id": "xlsx-to-csv",
+    "input_formats": [
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    ],
+    "keywords": [
+      "xlsx",
+      "excel",
+      "spreadsheet",
+      "export",
+      "sheet"
+    ],
+    "limits": {
+      "max_file_mb": 25,
+      "max_files": 20,
+      "notes": "Up to 200,000 rows, 100 columns and 20 sheets; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "Excel to CSV",
+    "output_formats": [
+      "text/csv",
+      "application/zip"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Encode text to Base64 or decode Base64, including the URL-safe form.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "base64",
+    "input_formats": [
+      "text/plain"
+    ],
+    "keywords": [
+      "encode",
+      "decode",
+      "base 64",
+      "base64url"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "Base64 encode & decode",
+    "output_formats": [
+      "text/plain",
+      "application/octet-stream"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Convert between HEX, RGB, HSL, HWB and OKLCH, and check WCAG contrast.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "color-converter",
+    "input_formats": [
+      "text/plain"
+    ],
+    "keywords": [
+      "color",
+      "hex",
+      "rgb",
+      "hsl",
+      "oklch",
+      "wcag",
+      "contrast",
+      "accessibility"
+    ],
+    "limits": {
+      "max_file_mb": null,
+      "max_files": 1,
+      "notes": "Colours outside the sRGB gamut are clipped in HEX/RGB/HSL/HWB and flagged. Colour names are not supported."
+    },
+    "multi_file": false,
+    "name": "Colour converter and contrast checker",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Explain a 5-field cron expression in plain English and list its next run times.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "cron-explainer",
+    "input_formats": [
+      "text/plain"
+    ],
+    "keywords": [
+      "cron",
+      "crontab",
+      "schedule",
+      "next run",
+      "job"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "Cron expression explainer",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Convert CSV or TSV to JSON with optional type detection.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "csv-to-json",
+    "input_formats": [
+      "text/csv",
+      "text/tab-separated-values"
+    ],
+    "keywords": [
+      "excel to json",
+      "tsv",
+      "parse csv"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "CSV to JSON",
+    "output_formats": [
+      "application/json"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Convert between JSON, YAML, TOML and XML with checks that the data is unchanged.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "data-format-converter",
+    "input_formats": [
+      "application/json",
+      "application/yaml",
+      "application/toml",
+      "application/xml"
+    ],
+    "keywords": [
+      "yaml to json",
+      "json to yaml",
+      "toml",
+      "xml to json",
+      "json to xml",
+      "config"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "JSON, YAML, TOML and XML converter",
+    "output_formats": [
+      "application/json",
+      "application/yaml",
+      "application/toml",
+      "application/xml"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Find and replace text, with optional regular expressions and whole-word matching.",
+    "docs_ref": "docs/TOOLS_TEXT.md",
+    "id": "find-replace",
+    "input_formats": [
+      "text/plain"
+    ],
+    "keywords": [
+      "search",
+      "substitute",
+      "regex replace",
+      "bulk replace"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "Find and replace",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Calculate SHA-256 (and SHA-1, SHA-384, SHA-512) of text or a file.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "hash-generator",
+    "input_formats": [
+      "text/plain",
+      "application/octet-stream"
+    ],
+    "keywords": [
+      "sha256",
+      "sha-256",
+      "sha1",
+      "sha512",
+      "checksum",
+      "digest"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": 1,
+      "notes": "Files are read into memory; very large files may fail in the browser."
+    },
+    "multi_file": false,
+    "name": "Hash generator",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Calculate an HMAC (SHA-256, 384 or 512) from a message and a secret key.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "hmac-generator",
+    "input_formats": [
+      "text/plain"
+    ],
+    "keywords": [
+      "hmac",
+      "signature",
+      "sha256",
+      "keyed hash",
+      "webhook"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "HMAC generator",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Validate, pretty-print, minify and sort JSON, with error locations.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "json-formatter",
+    "input_formats": [
+      "application/json"
+    ],
+    "keywords": [
+      "json pretty print",
+      "json validator",
+      "beautify",
+      "minify",
+      "lint"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "JSON Formatter & Validator",
+    "output_formats": [
+      "application/json"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Convert an array of JSON objects to CSV, flattening nested objects.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "json-to-csv",
+    "input_formats": [
+      "application/json"
+    ],
+    "keywords": [
+      "json to excel",
+      "flatten",
+      "export"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "JSON to CSV",
+    "output_formats": [
+      "text/csv"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Decode a JSON Web Token and optionally check its signature with a key you supply.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "jwt-decoder",
+    "input_formats": [
+      "text/plain"
+    ],
+    "keywords": [
+      "json web token",
+      "bearer token",
+      "jws",
+      "hs256",
+      "rs256",
+      "claims"
+    ],
+    "limits": {
+      "max_file_mb": null,
+      "max_files": 1,
+      "notes": "Decoding does not prove a token is genuine; only a signature check with the right key does. Supports HS, RS, PS and ES algorithms (256/384/512)."
+    },
+    "multi_file": false,
+    "name": "JWT decoder",
+    "output_formats": [
+      "application/json"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Sort, shuffle, de-duplicate, trim, number, join or split the lines of a text.",
+    "docs_ref": "docs/TOOLS_TEXT.md",
+    "id": "line-tools",
+    "input_formats": [
+      "text/plain"
+    ],
+    "keywords": [
+      "sort lines",
+      "remove duplicates",
+      "unique lines",
+      "shuffle",
+      "alphabetize"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "Line tools: sort, dedupe, number",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Convert whole numbers between binary, octal, decimal, hex and any base up to 36.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "number-base-converter",
+    "input_formats": [
+      "text/plain"
+    ],
+    "keywords": [
+      "binary",
+      "hex",
+      "decimal",
+      "octal",
+      "radix",
+      "twos complement"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "Number base converter",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Generate random passwords in your browser with the character sets you choose.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "password-generator",
+    "input_formats": [],
+    "keywords": [
+      "random",
+      "secure",
+      "strong",
+      "passphrase",
+      "generate"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "Password generator",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Make a QR code for text, a link or a Wi-Fi network; download it as SVG or PNG.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "qr-generator",
+    "input_formats": [
+      "text/plain"
+    ],
+    "keywords": [
+      "qr",
+      "qrcode",
+      "barcode",
+      "wifi",
+      "link",
+      "scan"
+    ],
+    "limits": {
+      "max_file_mb": null,
+      "max_files": 1,
+      "notes": "Up to 2,953 bytes of text (fewer with stronger error correction)."
+    },
+    "multi_file": false,
+    "name": "QR code generator",
+    "output_formats": [
+      "image/svg+xml",
+      "image/png"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Read the text in a QR code from an image file. Nothing is uploaded.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "qr-reader",
+    "input_formats": [
+      "image/png",
+      "image/jpeg",
+      "image/webp",
+      "image/gif",
+      "image/bmp"
+    ],
+    "keywords": [
+      "qr",
+      "qrcode",
+      "scan",
+      "decode",
+      "read",
+      "barcode"
+    ],
+    "limits": {
+      "max_file_mb": 30,
+      "max_files": 1,
+      "notes": "Reads one code per image. Camera scanning is not available."
+    },
+    "multi_file": false,
+    "name": "QR code reader",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Test a JavaScript regular expression with highlighted matches and groups.",
+    "docs_ref": "docs/TOOLS_TEXT.md",
+    "id": "regex-tester",
+    "input_formats": [
+      "text/plain"
+    ],
+    "keywords": [
+      "regular expression",
+      "regexp",
+      "pattern",
+      "match",
+      "groups"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "Regex tester",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Change text to UPPER, lower, Title or Sentence case, or to camelCase and snake_case.",
+    "docs_ref": "docs/TOOLS_TEXT.md",
+    "id": "text-case-converter",
+    "input_formats": [
+      "text/plain"
+    ],
+    "keywords": [
+      "uppercase",
+      "lowercase",
+      "title case",
+      "camelcase",
+      "snake case",
+      "kebab case"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "Case converter",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Compare two texts line by line and export a unified diff.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "text-diff",
+    "input_formats": [
+      "text/plain"
+    ],
+    "keywords": [
+      "compare text",
+      "difference",
+      "diff",
+      "patch",
+      "unified"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "Text diff checker",
+    "output_formats": [
+      "text/x-diff"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Convert Unix time and ISO 8601 dates, in UTC or any IANA time zone.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "timestamp-converter",
+    "input_formats": [
+      "text/plain"
+    ],
+    "keywords": [
+      "epoch",
+      "unix time",
+      "iso 8601",
+      "date",
+      "time zone",
+      "utc"
+    ],
+    "limits": {
+      "max_file_mb": null,
+      "max_files": 1,
+      "notes": "Seconds, milliseconds, microseconds and nanoseconds are auto-detected by digit count; override if wrong. Dates must be within years -271821 to 275760."
+    },
+    "multi_file": false,
+    "name": "Unix timestamp converter",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Percent-encode or decode text, URLs and form data.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "url-encode",
+    "input_formats": [
+      "text/plain"
+    ],
+    "keywords": [
+      "percent encoding",
+      "urlencode",
+      "urldecode",
+      "query string"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "URL encode & decode",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Generate random (v4) or time-ordered (v7) UUIDs.",
+    "docs_ref": "docs/TOOLS_DEVELOPER.md",
+    "id": "uuid-generator",
+    "input_formats": [],
+    "keywords": [
+      "guid",
+      "unique id",
+      "uuid4",
+      "uuid7",
+      "random id"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "UUID generator",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
+    "description": "Count words, characters, sentences, paragraphs and lines, and estimate reading time.",
+    "docs_ref": "docs/TOOLS_TEXT.md",
+    "id": "word-counter",
+    "input_formats": [
+      "text/plain"
+    ],
+    "keywords": [
+      "character count",
+      "word count",
+      "reading time",
+      "length",
+      "bytes"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "Word and character counter",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "image",
+    "description": "Make JPEG, PNG or WebP images smaller.",
+    "docs_ref": "docs/TOOLS_IMAGES.md",
+    "id": "compress-image",
+    "input_formats": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "image/gif"
+    ],
+    "keywords": [
+      "reduce size",
+      "shrink",
+      "jpg",
+      "jpeg",
+      "png",
+      "webp",
+      "optimize image"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": 50,
+      "notes": "Up to 100 megapixels per image. Limits depend on your device memory."
+    },
+    "multi_file": true,
+    "name": "Compress images",
+    "output_formats": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "image",
+    "description": "Convert between JPEG, PNG and WebP.",
+    "docs_ref": "docs/TOOLS_IMAGES.md",
+    "id": "convert-image",
+    "input_formats": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "image/gif"
+    ],
+    "keywords": [
+      "jpg to png",
+      "png to jpg",
+      "webp",
+      "jpeg",
+      "change format"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": 50,
+      "notes": "Up to 100 megapixels per image. Limits depend on your device memory."
+    },
+    "multi_file": true,
+    "name": "Convert image format",
+    "output_formats": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "image",
+    "description": "Cut an image to a chosen area.",
+    "docs_ref": "docs/TOOLS_IMAGES.md",
+    "id": "crop-image",
+    "input_formats": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "image/gif"
+    ],
+    "keywords": [
+      "cut",
+      "trim",
+      "jpg",
+      "png"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": 50,
+      "notes": "Up to 100 megapixels per image. Limits depend on your device memory."
+    },
+    "multi_file": false,
+    "name": "Crop image",
+    "output_formats": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "image",
+    "description": "Strip EXIF, GPS location and other hidden data without re-encoding.",
+    "docs_ref": "docs/TOOLS_IMAGES.md",
+    "id": "remove-image-metadata",
+    "input_formats": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "keywords": [
+      "exif",
+      "gps",
+      "strip",
+      "privacy",
+      "location"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": 50,
+      "notes": "Up to 100 megapixels per image. Limits depend on your device memory."
+    },
+    "multi_file": true,
+    "name": "Remove image metadata",
+    "output_formats": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "image",
+    "description": "Change image size by pixels or percentage.",
+    "docs_ref": "docs/TOOLS_IMAGES.md",
+    "id": "resize-image",
+    "input_formats": [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "image/gif"
+    ],
+    "keywords": [
+      "scale",
+      "dimensions",
+      "thumbnail",
+      "jpg",
+      "png",
+      "pixels"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": 50,
+      "notes": "Up to 100 megapixels per image. Limits depend on your device memory."
+    },
+    "multi_file": true,
+    "name": "Resize images",
+    "output_formats": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "pdf",
+    "description": "Remove selected pages from a PDF.",
+    "docs_ref": "docs/TOOLS_PDF.md",
+    "id": "delete-pdf-pages",
+    "input_formats": [
+      "application/pdf"
+    ],
+    "keywords": [
+      "remove pages",
+      "extract"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": null,
+      "notes": "Limits depend on your device memory; very large files may fail in the browser."
+    },
+    "multi_file": false,
+    "name": "Delete PDF pages",
+    "output_formats": [
+      "application/pdf"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "pdf",
+    "description": "Combine JPEG, PNG or WebP images into one PDF.",
+    "docs_ref": "docs/TOOLS_PDF.md",
+    "id": "images-to-pdf",
+    "input_formats": [
+      "image/jpeg",
+      "image/png",
+      "image/webp"
+    ],
+    "keywords": [
+      "jpg to pdf",
+      "png to pdf",
+      "photo to pdf",
+      "picture to pdf"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": null,
+      "notes": "Limits depend on your device memory; very large files may fail in the browser."
+    },
+    "multi_file": true,
+    "name": "Images to PDF",
+    "output_formats": [
+      "application/pdf"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "pdf",
+    "description": "Combine several PDFs into one, in the order you choose.",
+    "docs_ref": "docs/TOOLS_PDF.md",
+    "id": "merge-pdf",
+    "input_formats": [
+      "application/pdf"
+    ],
+    "keywords": [
+      "combine",
+      "join",
+      "append",
+      "concatenate"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": null,
+      "notes": "Limits depend on your device memory; very large files may fail in the browser."
+    },
+    "multi_file": true,
+    "name": "Merge PDF",
+    "output_formats": [
+      "application/pdf"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "pdf",
+    "description": "Structural optimization: recompresses content streams and removes duplicate or unused objects. Images are never recompressed, so image-heavy PDFs may not shrink.",
+    "docs_ref": "docs/TOOLS_PDF.md",
+    "id": "optimize-pdf",
+    "input_formats": [
+      "application/pdf"
+    ],
+    "keywords": [
+      "compress pdf",
+      "reduce pdf size",
+      "shrink pdf",
+      "lossless"
+    ],
+    "limits": {
+      "max_file_mb": 50,
+      "max_files": 1,
+      "notes": "Up to 1000 pages. Encrypted PDFs are rejected."
+    },
+    "multi_file": false,
+    "name": "Optimize PDF (lossless)",
+    "output_formats": [
+      "application/pdf"
+    ],
+    "privacy": "The file is uploaded to the server, processed in an isolated process and deleted immediately afterwards (at the latest within the retention period, 30 minutes by default). Nothing is sent to third-party services.",
+    "processing_mode": "backend"
+  },
+  {
+    "availability": "available",
+    "category": "pdf",
+    "description": "Copy the selectable text out of a PDF as a .txt file; scanned pages are detected.",
+    "docs_ref": "docs/TOOLS_PDF.md",
+    "id": "pdf-extract-text",
+    "input_formats": [
+      "application/pdf"
+    ],
+    "keywords": [
+      "pdf to text",
+      "pdf to txt",
+      "copy text",
+      "scanned",
+      "ocr"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": null,
+      "notes": "Limits depend on your device memory; very large files may fail in the browser."
+    },
+    "multi_file": false,
+    "name": "Extract text from PDF",
+    "output_formats": [
+      "text/plain"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "pdf",
+    "description": "See and edit a PDF's title, author and keywords, or remove all metadata.",
+    "docs_ref": "docs/TOOLS_PDF.md",
+    "id": "pdf-metadata",
+    "input_formats": [
+      "application/pdf"
+    ],
+    "keywords": [
+      "properties",
+      "author",
+      "title",
+      "privacy",
+      "strip",
+      "exif",
+      "xmp"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": null,
+      "notes": "Limits depend on your device memory; very large files may fail in the browser."
+    },
+    "multi_file": false,
+    "name": "PDF metadata",
+    "output_formats": [
+      "application/pdf"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "pdf",
+    "description": "Stamp page numbers on a PDF: choose the position, format and starting number.",
+    "docs_ref": "docs/TOOLS_PDF.md",
+    "id": "pdf-page-numbers",
+    "input_formats": [
+      "application/pdf"
+    ],
+    "keywords": [
+      "number pages",
+      "pagination",
+      "footer",
+      "page x of y"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": null,
+      "notes": "Limits depend on your device memory; very large files may fail in the browser."
+    },
+    "multi_file": false,
+    "name": "Add page numbers to PDF",
+    "output_formats": [
+      "application/pdf"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "pdf",
+    "description": "Render PDF pages as PNG or JPEG images.",
+    "docs_ref": "docs/TOOLS_PDF.md",
+    "id": "pdf-to-images",
+    "input_formats": [
+      "application/pdf"
+    ],
+    "keywords": [
+      "pdf to png",
+      "pdf to jpg",
+      "pdf to jpeg",
+      "convert pdf",
+      "render"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": null,
+      "notes": "Limits depend on your device memory; very large files may fail in the browser."
+    },
+    "multi_file": false,
+    "name": "PDF to images",
+    "output_formats": [
+      "image/png",
+      "image/jpeg",
+      "application/zip"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "pdf",
+    "description": "Set a new page order.",
+    "docs_ref": "docs/TOOLS_PDF.md",
+    "id": "reorder-pdf",
+    "input_formats": [
+      "application/pdf"
+    ],
+    "keywords": [
+      "rearrange",
+      "sort pages",
+      "move pages"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": null,
+      "notes": "Limits depend on your device memory; very large files may fail in the browser."
+    },
+    "multi_file": false,
+    "name": "Reorder PDF pages",
+    "output_formats": [
+      "application/pdf"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "pdf",
+    "description": "Rotate all or selected pages by 90, 180 or 270 degrees.",
+    "docs_ref": "docs/TOOLS_PDF.md",
+    "id": "rotate-pdf",
+    "input_formats": [
+      "application/pdf"
+    ],
+    "keywords": [
+      "turn",
+      "orientation",
+      "landscape",
+      "portrait"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": null,
+      "notes": "Limits depend on your device memory; very large files may fail in the browser."
+    },
+    "multi_file": false,
+    "name": "Rotate PDF",
+    "output_formats": [
+      "application/pdf"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "pdf",
+    "description": "Extract page ranges (for example 1-3, 5, 8-10) into separate PDFs.",
+    "docs_ref": "docs/TOOLS_PDF.md",
+    "id": "split-pdf",
+    "input_formats": [
+      "application/pdf"
+    ],
+    "keywords": [
+      "extract pages",
+      "separate",
+      "divide"
+    ],
+    "limits": {
+      "max_file_mb": 100,
+      "max_files": null,
+      "notes": "Limits depend on your device memory; very large files may fail in the browser."
+    },
+    "multi_file": false,
+    "name": "Split PDF",
+    "output_formats": [
+      "application/pdf",
+      "application/zip"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  }
+]
