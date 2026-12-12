@@ -106,7 +106,9 @@ for service in backend web; do
   fi
 done
 
-echo "Building version-tagged Docker images..."
+echo "Building version-tagged Docker images (one at a time: the host is small and shared)..."
+export COMPOSE_PARALLEL_LIMIT=1
+export DOCKER_BUILDKIT=1
 "${compose[@]}" build
 
 echo "Starting version $version (stateless: no database or volumes to migrate or back up)..."

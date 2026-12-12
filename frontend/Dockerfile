@@ -1,9 +1,11 @@
 FROM node:24-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
-RUN npm ci
+RUN --mount=type=cache,target=/root/.npm npm ci
 COPY . .
-RUN npm run build
+# The image build skips `tsc -b`: CI already type-checks (npm run typecheck) and on a small shared host it
+# dominated the build time. Vite still transpiles and bundles everything.
+RUN npm run build:image
 
 FROM nginxinc/nginx-unprivileged:stable-alpine
 COPY nginx/nginx.conf /etc/nginx/conf.d/default.conf

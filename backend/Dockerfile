@@ -8,7 +8,8 @@ RUN apt-get update \
 RUN useradd --system --uid 10001 --no-create-home opentools
 WORKDIR /app
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# The pip cache lives in a BuildKit cache mount, not in the image layer, so rebuilds reuse downloaded wheels.
+RUN --mount=type=cache,target=/root/.cache/pip pip install -r requirements.txt
 COPY app ./app
 ENV OPENTOOLS_ENV=production OPENTOOLS_TEMP_DIR=/jobs
 USER 10001

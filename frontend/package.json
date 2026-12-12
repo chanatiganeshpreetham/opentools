@@ -8,6 +8,7 @@
     "dev": "vite",
     "prebuild": "node scripts/copy-pdfjs-assets.mjs",
     "build": "tsc -b && vite build",
+    "build:image": "node scripts/copy-pdfjs-assets.mjs && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --check .",
