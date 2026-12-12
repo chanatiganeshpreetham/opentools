@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Single-file deployment for OpenTools (same workflow as the LifeOS script, minus the database steps).
 # Usage: ./deploy.sh BRANCH VERSION      e.g. ./deploy.sh main v0.5.0
+# Per-server settings (port, domain) can live in .deploy.env (see below), so no environment variables are needed.
 # Optional environment: OPENTOOLS_PORT (default 8080), OPENTOOLS_BIND (default 127.0.0.1; 0.0.0.0 to expose
 # directly), DEPLOY_ENV_FILE (default .env.production, optional), DEPLOY_COMPOSE_FILE, DEPLOY_APP_NAME,
 # DEPLOY_HEALTHCHECK_URL, DEPLOY_KEEP_VERSIONS (default 3).
 set -Eeuo pipefail
+{ # whole script is one compound command: bash reads it fully before running, so `git pull` replacing this file mid-run is safe
 
 usage() {
   echo "Usage: ./deploy.sh BRANCH VERSION" >&2
@@ -27,6 +29,17 @@ git check-ref-format --branch "$branch" >/dev/null || {
 
 repo_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 cd "$repo_root"
+
+# Optional per-server settings in .deploy.env (untracked, gitignored), one KEY=VALUE per line, so the deploy is just
+# ./deploy.sh BRANCH VERSION. Only these keys are read; real environment variables win over the file.
+if [[ -f .deploy.env ]]; then
+  while IFS='=' read -r key value; do
+    case "$key" in
+      OPENTOOLS_PORT|OPENTOOLS_BIND|DEPLOY_DOMAIN|DEPLOY_KEEP_VERSIONS|DEPLOY_APP_NAME|DEPLOY_COMPOSE_FILE|DEPLOY_HEALTHCHECK_URL|DEPLOY_ENV_FILE)
+        [[ -n "${!key:-}" ]] || export "$key=${value}" ;;
+    esac
+  done < <(grep -E '^[A-Z_]+=' .deploy.env || true)
+fi
 
 compose_file="${DEPLOY_COMPOSE_FILE:-docker-compose.prod.yml}"
 env_file="${DEPLOY_ENV_FILE:-.env.production}"
@@ -176,3 +189,5 @@ echo "Retaining image versions: ${retained[*]}"
 
 echo "Deployment healthy: $app_name version $version ($commit) on port $port."
 "${compose[@]}" ps
+exit 0
+}

@@ -25,3 +25,6 @@ test-results/
 frontend/public/pdfjs/
 public/pdfjs/
 *.tsbuildinfo
+
+# per-server deploy settings
+.deploy.env
