@@ -17,6 +17,9 @@ import {
   toolTitle,
 } from '../src/lib/site/meta.ts'
 
+const OG_IMAGE_ALT =
+  'OpenTools: free, private online tools for PDFs, images, text, data and developers'
+
 export type SeoTool = Pick<
   ToolDefinition,
   'id' | 'name' | 'description' | 'processing_mode' | 'category' | 'privacy' | 'limits'
@@ -259,15 +262,25 @@ export function renderPage(shell: string, page: PageMeta): string {
   )
   const extra: string[] = [
     `<meta property="og:site_name" content="${esc(SITE_NAME)}" />`,
-    '<meta name="twitter:card" content="summary" />',
     `<meta name="twitter:title" content="${title}" />`,
     `<meta name="twitter:description" content="${desc}" />`,
   ]
   if (page.canonical) {
+    // Link-preview image: social sites need an absolute URL, so it exists only when SITE_URL is set.
+    const image = new URL('/og-image.png', page.canonical).href
     extra.unshift(
       `<link rel="canonical" href="${esc(page.canonical)}" />`,
       `<meta property="og:url" content="${esc(page.canonical)}" />`,
+      `<meta property="og:image" content="${esc(image)}" />`,
+      '<meta property="og:image:type" content="image/png" />',
+      '<meta property="og:image:width" content="1200" />',
+      '<meta property="og:image:height" content="630" />',
+      `<meta property="og:image:alt" content="${esc(OG_IMAGE_ALT)}" />`,
+      '<meta name="twitter:card" content="summary_large_image" />',
+      `<meta name="twitter:image" content="${esc(image)}" />`,
     )
+  } else {
+    extra.push('<meta name="twitter:card" content="summary" />')
   }
   if (page.noindex) extra.unshift('<meta name="robots" content="noindex" />')
   if (page.jsonLd) extra.push(`<script type="application/ld+json">${jsonLd(page.jsonLd)}</script>`)

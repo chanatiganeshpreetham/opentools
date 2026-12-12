@@ -132,6 +132,8 @@ describe('generated output (what Nginx serves with try_files $uri $uri.html $uri
     const h = readFileSync(join(o, 'tools', `${tools[0]?.id}.html`), 'utf8')
     expect(h).not.toContain('rel="canonical"')
     expect(h).not.toContain('og:url')
+    expect(h).not.toContain('og:image')
+    expect(h).toContain('name="twitter:card" content="summary"')
     expect(h).not.toMatch(/https?:\/\/(?!schema\.org)/)
   })
 })
