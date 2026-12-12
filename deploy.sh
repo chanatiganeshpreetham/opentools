@@ -124,6 +124,17 @@ curl --max-time 10 -fsS "$tools_url" | python3 -c 'import json,sys; d=json.load(
   exit 1
 }
 
+# Optional: when DEPLOY_DOMAIN is set (for example tools.example.com), check the public URL too. Warn only,
+# because DNS and TLS are set up outside this script and may legitimately not be ready on a first deploy.
+if [[ -n "${DEPLOY_DOMAIN:-}" ]]; then
+  [[ "$DEPLOY_DOMAIN" =~ ^[A-Za-z0-9]([A-Za-z0-9.-]*[A-Za-z0-9])?$ ]] || { echo "Invalid DEPLOY_DOMAIN: $DEPLOY_DOMAIN" >&2; exit 2; }
+  if curl --max-time 10 -fsS "https://${DEPLOY_DOMAIN}/api/v1/health" >/dev/null 2>&1; then
+    echo "Public check OK: https://${DEPLOY_DOMAIN}/api/v1/health"
+  else
+    echo "WARNING: https://${DEPLOY_DOMAIN}/api/v1/health did not answer. Check DNS, the host Nginx block and the certificate (docs/OPERATIONS.md)." >&2
+  fi
+fi
+
 echo "Cleaning up application images older than the $keep most recent versions..."
 repositories=("${DEPLOY_IMAGE_PREFIX}-backend" "${DEPLOY_IMAGE_PREFIX}-web")
 primary="${repositories[0]}"

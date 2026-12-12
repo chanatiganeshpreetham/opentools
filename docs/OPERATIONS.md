@@ -47,6 +47,10 @@ Example Nginx server block on the host:
       proxy_set_header X-Forwarded-For $remote_addr;
     }
 
+A ready template is in `deploy/host-nginx.opentools.conf.example` (replace the server name, enable it, run `nginx -t`,
+reload, then `certbot --nginx -d <subdomain>`). Set `DEPLOY_DOMAIN=<subdomain>` when running `deploy.sh` to get a
+warn-only public health check at the end. DNS: an `A` record for the subdomain pointing at the server's IPv4 address.
+
 Add `Strict-Transport-Security: max-age=31536000` at that proxy only once HTTPS works for every page; it is deliberately
 not set by the container, which does not know whether TLS is in front. When another proxy sits in front of the container's
 Nginx, the container's per-client limit sees the proxy's address for everybody: configure `set_real_ip_from <proxy ip>;
