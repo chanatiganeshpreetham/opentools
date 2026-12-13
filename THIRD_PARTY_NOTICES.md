@@ -296,3 +296,8 @@ Unmodified text of the LICENSE file shipped in the package (it contains no copyr
   **dfa 1.2.0** (MIT; no licence file shipped, MIT declared in `package.json` and readme), **restructure 3.0.2** (MIT, licence file shipped),
   **base64-js 1.5.1** (MIT, licence file shipped) and fflate (already present). Their licence texts are in the generated
   `DEPENDENCY_LICENSES/npm-production.md`.
+
+## Added 2026-12-13 (HTML to Markdown)
+- **turndown 7.2.5** (MIT, Copyright (c) 2017 Dom Christie) and **turndown-plugin-gfm 1.0.2** (MIT, Copyright (c) 2017 Dom Christie).
+  Both ship their licence files, reproduced in the generated `DEPENDENCY_LICENSES/npm-production.md`. turndown depends on
+  **@mixmark-io/domino** (BSD-2-Clause AND MIT, Copyright (c) 2011 The Mozilla Foundation and contributors), which is not part of the browser build.

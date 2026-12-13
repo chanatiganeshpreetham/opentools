@@ -1,8 +1,21 @@
 # OpenTools — Project Status
 
-**Status:** v0.7.0 (67 tools, commit 1529ca2) is deployed by the maintainer at https://opentools.crasenimpharma.in; a live Protect/Unlock round trip passed against real qpdf. Batch D (below) is implemented and tested locally but UNCOMMITTED and not deployed. No phase is marked complete.
+**Status:** v0.8.1 (86 tools, commit f76afd0) is the last version the maintainer reported deploying to https://opentools.crasenimpharma.in. Pushed to `main` but NOT yet deployed (as far as I know): the link-preview image (4e37601), the Match text style picker (dfa4b9f), the technical documentation (81ea3ff) and, below, HTML to Markdown and Markdown to PDF (88 tools). CI results have never been checked by me (`gh` is not installed on the dev machine). No phase is marked complete.
 **Current phase:** Phase 6 (hardening and operations) partly done; Phases 2-5 implemented
-**Last updated:** 2026-12-12 (batch D)
+**Last updated:** 2026-12-13 (HTML to Markdown and Markdown to PDF)
+
+## HTML to Markdown and Markdown to PDF (2026-12-13): IMPLEMENTED, local gates pass, not deployed (NOT marked complete)
+
+Two browser-only tools (88 registered: 85 browser, 3 backend). Details, limits and measured accuracy: [`docs/TOOLS_TEXT.md`](TOOLS_TEXT.md).
+
+- **html-to-markdown** (`turndown` 7.2.5 MIT + `turndown-plugin-gfm` 1.0.2 MIT; `@mixmark-io/domino` is installed but not bundled). Input is parsed in an inert DOMParser document; scripts, styles, frames and `javascript:` links are removed; lossy conversions are listed as warnings. Measured: 89 of 89 hand-derived fixtures equal; text round trip through `marked` equal for 82 of 82; independent markdown-it-py check 82 of 82 text and 68 of 68 structure. This is a corpus of small cases, not real-world pages.
+- **markdown-to-pdf** (our own layout on `marked`'s lexer, `@cantoo/pdf-lib` and the Noto Sans pipeline). A real text PDF: headings, emphasis, links, nested lists, quotes, code (Courier), rules and simple tables. Not supported: images, table alignment and repeated table headers, CJK, RTL, emoji (refused by name). Measured with `scripts/verify_md2pdf_pypdf.py` (pypdf, pypdfium2): 14 PDFs, 56 pages, text equal and in order, fonts embedded, no character outside the margins, 2,146 of 2,146 text runs where the layout put them.
+- **Gates I re-ran myself (2026-12-13):** `tsc -b --noEmit` clean; ESLint clean; Prettier clean; Vitest 77 files, 1,590 tests passed; `npm run licenses` 43 production packages, all permissive; `npm audit --omit=dev` 0 vulnerabilities; backend `ruff check` clean, `export_tools.py --check` in sync, `tests/test_registry.py` passed. **Reported by the engineer, not re-run by me:** Playwright `html-md-pdf.spec.ts` 10 of 10 (desktop and Pixel 7), bundle budgets met (HTML to Markdown 117,054 B gz, Markdown to PDF 114,958 B gz, both under 123,000), mypy strict clean, full pytest pass.
+- **Not verified:** Acrobat, Preview and mobile PDF viewers; Firefox and Safari; screen readers; speed in a real browser (the figures are Node + jsdom); Home "Common jobs" tile and `docs/SITE_UX.md` were not updated.
+
+## Technical documentation (2026-12-13)
+
+`docs/technical/` holds six documents (library mapping, deep dive, technology comparison, licences, diagrams, interview prep). Reasons are tagged Documented or Assessment. They also record that `docs/DEPENDENCIES.md` was stale on DOMPurify and on the package count.
 
 ## Batch D (2026-12-12): IMPLEMENTED locally, UNCOMMITTED, not deployed (NOT marked complete)
 Inputs: `docs/GAP_ANALYSIS.md`, `UX_AUDIT.md`, `TECH_AUDIT.md`, `QA_SWEEP.md`; independent review in `docs/TEST_REPORT_BATCH_D.md`.

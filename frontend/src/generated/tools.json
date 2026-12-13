@@ -704,6 +704,37 @@
   {
     "availability": "available",
     "category": "developer",
+    "description": "Convert pasted HTML or an .html file to Markdown. Scripts, styles and embedded pages are removed, and notes say what Markdown could not keep.",
+    "docs_ref": "docs/TOOLS_TEXT.md",
+    "id": "html-to-markdown",
+    "input_formats": [
+      "text/html"
+    ],
+    "keywords": [
+      "html",
+      "markdown",
+      "md",
+      "convert",
+      "turndown",
+      "web page",
+      "table"
+    ],
+    "limits": {
+      "max_file_mb": 10,
+      "max_files": 1,
+      "notes": "Text up to about 5 million characters; limited by your device memory."
+    },
+    "multi_file": false,
+    "name": "HTML to Markdown",
+    "output_formats": [
+      "text/markdown"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "developer",
     "description": "Compare two JSON documents as an RFC 6902 patch, or apply a patch.",
     "docs_ref": "docs/TOOLS_DEVELOPER.md",
     "id": "json-diff-patch",
@@ -2208,6 +2239,37 @@
     },
     "multi_file": true,
     "name": "JPG / PNG to PDF",
+    "output_formats": [
+      "application/pdf"
+    ],
+    "privacy": "Runs entirely in your browser. Your files are not uploaded.",
+    "processing_mode": "browser"
+  },
+  {
+    "availability": "available",
+    "category": "pdf",
+    "description": "Turn Markdown into a PDF with real, selectable text: headings, lists, links, quotes, code and simple tables. Images and HTML are not supported.",
+    "docs_ref": "docs/TOOLS_TEXT.md",
+    "id": "markdown-to-pdf",
+    "input_formats": [
+      "text/markdown"
+    ],
+    "keywords": [
+      "markdown",
+      "md",
+      "pdf",
+      "document",
+      "readme",
+      "notes",
+      "text to pdf"
+    ],
+    "limits": {
+      "max_file_mb": 2,
+      "max_files": 1,
+      "notes": "Up to 500,000 characters and 1,000 pages. Latin, Greek, Cyrillic and Vietnamese text only."
+    },
+    "multi_file": false,
+    "name": "Markdown to PDF",
     "output_formats": [
       "application/pdf"
     ],

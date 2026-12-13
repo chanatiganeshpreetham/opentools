@@ -25,6 +25,12 @@ export const ROUTES = [
   },
   { name: 'Edit PDF (shell; editor/pdf.js/fonts are lazy)', chunk: 'EditPdf', budget: 123_000 },
   { name: 'Compress image (image tool)', chunk: 'CompressImage', budget: 134_000 },
+  { name: 'HTML to Markdown (shell; turndown is lazy)', chunk: 'HtmlToMarkdown', budget: 123_000 },
+  {
+    name: 'Markdown to PDF (shell; layout, pdf-lib and fonts are lazy)',
+    chunk: 'MarkdownToPdf',
+    budget: 123_000,
+  },
 ]
 
 const args = process.argv.slice(2)

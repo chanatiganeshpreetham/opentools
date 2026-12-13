@@ -129,3 +129,14 @@ Python `html.entities`; no code). Dev-only oracles used: Python standard library
 | cryptography | 51.0.1 | Apache-2.0 OR BSD-3-Clause | **Test-only** oracle so pypdf can read AES-encrypted fixtures and the fake qpdf can run | Installed in CI by an explicit step and locally by hand. Deliberately NOT in `requirements.txt` or `requirements-dev.txt`, so it never reaches the runtime image. Pulls cffi (MIT-0), pycparser (BSD-3-Clause) in the test environment only. |
 
 qpdf is the only encryption engine in production: pypdf cannot write AES without `cryptography`, which stays out of the runtime image.
+
+## HTML to Markdown, Markdown to PDF (2026-12-13)
+
+| Package | Version | License | Used for | Notes |
+|---------|---------|---------|----------|-------|
+| turndown | 7.2.5 | MIT | HTML to Markdown (lazy chunk) | LICENSE read: Copyright (c) 2017 Dom Christie. Only dependency: `@mixmark-io/domino` ^2.2.0 (`(BSD-2-Clause AND MIT)`, Mozilla Foundation). turndown's `browser` field maps the entry to `lib/turndown.browser.es.js` and sets `@mixmark-io/domino` to `false`, so domino is installed but not bundled; the browser build uses the page's own DOMParser. Installed with `--ignore-scripts`, exact pin. |
+| turndown-plugin-gfm | 1.0.2 | MIT | Markdown tables and strikethrough | LICENSE read: Copyright (c) 2017 Dom Christie. No dependencies. Old (2019) and untyped (local `declare module`). Its limits (no header-less tables, merged cells, one-line cells, single-tilde strikethrough) are handled or reported by our code, see `docs/TOOLS_TEXT.md`. |
+| @types/turndown | 5.0.6 | MIT | **Dev only** (types) | Not shipped. |
+
+- `npm run licenses` after the install: 43 production packages, all permissive. `npm audit --omit=dev`: 0 vulnerabilities.
+- Markdown to PDF adds no package: it uses `marked` (lexer only, nothing is rendered to HTML), `@cantoo/pdf-lib`, `@cantoo/fontkit` and the Noto Sans files already approved. Dev-only oracles, not part of the project: Python `pypdf`, `pypdfium2` and `markdown-it-py` (MIT) in `frontend/scripts/verify_*.py`.

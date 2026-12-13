@@ -12,6 +12,8 @@ export const RUNTIME_LICENCES: { name: string; licence: string; use: string }[] 
   },
   { name: 'jsqr', licence: 'Apache-2.0', use: 'Reading QR codes' },
   { name: 'marked', licence: 'MIT', use: 'Markdown parser' },
+  { name: 'turndown', licence: 'MIT', use: 'Converting HTML to Markdown' },
+  { name: 'turndown-plugin-gfm', licence: 'MIT', use: 'Markdown tables and strikethrough' },
   { name: 'pdfjs-dist', licence: 'Apache-2.0', use: 'Reading and drawing PDFs' },
   { name: 'qrcode-generator', licence: 'MIT', use: 'Making QR codes' },
   { name: 'react', licence: 'MIT', use: 'User interface' },

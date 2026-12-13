@@ -97,6 +97,7 @@ def test_developer_tools_are_local_and_available() -> None:
         "json-diff-patch",
         "json-path-query",
         "markdown-preview",
+        "html-to-markdown",
         "date-calculator",
         "percentage-calculator",
         "unit-converter",
@@ -146,6 +147,7 @@ def test_pdf_tools_registered() -> None:
         "pdf-extract-text",
         "pdf-page-numbers",
         "compare-pdfs",
+        "markdown-to-pdf",
     }
 
 

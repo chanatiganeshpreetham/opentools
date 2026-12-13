@@ -40,6 +40,8 @@ export const toolComponents: Record<string, LazyExoticComponent<ComponentType>> 
   'percentage-calculator': lazy(() => import('./dev/PercentageCalculator')),
   'date-calculator': lazy(() => import('./dev/DateCalculator')),
   'markdown-preview': lazy(() => import('./dev/MarkdownPreview')),
+  'html-to-markdown': lazy(() => import('./dev/HtmlToMarkdown')),
+  'markdown-to-pdf': lazy(() => import('./MarkdownToPdf')),
   'crop-pdf': lazy(() => import('./CropPdf')),
   'rotate-flip-image': lazy(() => import('./image/RotateImage')),
   'favicon-maker': lazy(() => import('./image/FaviconMaker')),

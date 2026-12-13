@@ -18,10 +18,10 @@ data and everyday business workflows.
 - Hosting is not free: the public site and self-hosters bear bandwidth, storage and compute costs.
 
 ## Tools
-Available: PDF merge, split, rotate, reorder, delete pages, PDF to images, images to PDF (all in your browser) and lossless PDF optimization (server).
+Available (88 tools, 85 run in your browser): PDF merge, split, rotate, reorder, delete pages, organize with thumbnails, fill forms, edit and sign, PDF to images, images to PDF, and (on the server) lossless PDF optimization, password protect and unlock.
 Images (all in your browser): compress, resize, crop, convert format, remove EXIF/GPS metadata, with batch + ZIP.
 Developer (all in your browser): JSON formatter/validator, JSON to CSV, CSV to JSON, Base64, URL encode/decode, UUID, SHA hashes, text diff, JWT decoder, timestamp converter, colour converter and contrast checker, QR code generator and reader, JSON/YAML/TOML/XML converter ([`docs/TOOLS_DEVELOPER.md`](docs/TOOLS_DEVELOPER.md)).
-Text (all in your browser): case converter, word counter, line tools, find and replace, regex tester ([`docs/TOOLS_TEXT.md`](docs/TOOLS_TEXT.md)).
+Text (all in your browser): case converter, word counter, line tools, find and replace, regex tester ([`docs/TOOLS_TEXT.md`](docs/TOOLS_TEXT.md)); also Markdown preview, HTML to Markdown and Markdown to PDF (real text PDF; no images, limited tables).
 Spreadsheets (all in your browser): Excel to CSV, CSV to Excel, remove duplicate rows ([`docs/TOOLS_DATA.md`](docs/TOOLS_DATA.md)).
 PDF text (all in your browser): extract text (scanned pages are detected; there is no OCR) and add page numbers ([`docs/TOOLS_PDF.md`](docs/TOOLS_PDF.md)).
 

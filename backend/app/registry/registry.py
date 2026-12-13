@@ -866,6 +866,42 @@ def build_default_registry() -> ToolRegistry:
     )
     registry.register(
         _dev_tool(
+            "html-to-markdown",
+            "HTML to Markdown",
+            (
+                "Convert pasted HTML or an .html file to Markdown. Scripts, styles and "
+                "embedded pages are removed, and notes say what Markdown could not keep."
+            ),
+            inputs=["text/html"],
+            outputs=["text/markdown"],
+            keywords=["html", "markdown", "md", "convert", "turndown", "web page", "table"],
+            docs_ref="docs/TOOLS_TEXT.md",
+        )
+    )
+    registry.register(
+        _pdf_tool(
+            "markdown-to-pdf",
+            "Markdown to PDF",
+            (
+                "Turn Markdown into a PDF with real, selectable text: headings, lists, links, "
+                "quotes, code and simple tables. Images and HTML are not supported."
+            ),
+            inputs=["text/markdown"],
+            outputs=["application/pdf"],
+            keywords=["markdown", "md", "pdf", "document", "readme", "notes", "text to pdf"],
+            limits=ToolLimits(
+                max_file_mb=2,
+                max_files=1,
+                notes=(
+                    "Up to 500,000 characters and 1,000 pages. "
+                    "Latin, Greek, Cyrillic and Vietnamese text only."
+                ),
+            ),
+            docs_ref="docs/TOOLS_TEXT.md",
+        )
+    )
+    registry.register(
+        _dev_tool(
             "markdown-preview",
             "Markdown preview",
             "Write Markdown, see a safe live preview, and copy or download the HTML.",
