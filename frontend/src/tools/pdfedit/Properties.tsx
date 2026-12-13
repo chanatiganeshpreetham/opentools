@@ -200,6 +200,12 @@ export function Properties(props: {
             value={o.color}
             onChange={(v) => up({ color: v }, 'color')}
           />
+          {o.matchedFrom && (
+            <p className="text-sm text-slate-900">
+              Closest match to <strong className="break-all">{o.matchedFrom}</strong>. This is not
+              the same font: fonts inside a PDF are usually subsets that cannot be reused.
+            </p>
+          )}
           <p className="text-xs text-slate-800">
             Noto Sans covers Latin, Cyrillic, Greek and Vietnamese. The built-in fonts cover Western
             European text only. Other scripts are not supported yet.

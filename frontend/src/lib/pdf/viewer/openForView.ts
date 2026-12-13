@@ -30,6 +30,8 @@ export async function openForView(bytes: Uint8Array): Promise<ViewDoc> {
     standardFontDataUrl: `${base}standard_fonts/`,
     wasmUrl: `${base}wasm/`,
     iccUrl: `${base}iccs/`,
+    // exposes the real font name (Match style shows it, read only); no effect on rendering
+    fontExtraProperties: true,
   })
   try {
     const doc = await task.promise

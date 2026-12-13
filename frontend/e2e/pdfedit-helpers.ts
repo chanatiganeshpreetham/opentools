@@ -3,7 +3,7 @@ import { expect, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 
 /** Watches a page for console errors and for any request that leaves our origin or carries a body. */
-export function watch(page: Page, origin = 'http://localhost:4181') {
+export function watch(page: Page, origin = process.env.E2E_BASE_URL ?? 'http://localhost:4181') {
   const errors: string[] = []
   const foreign: string[] = []
   const bodies: string[] = []
@@ -67,4 +67,18 @@ export async function exportAndRead(page: Page, exportName: string | RegExp): Pr
   await btn.waitFor({ timeout: 30_000 })
   const [d] = await Promise.all([page.waitForEvent('download'), btn.click()])
   return readDownload(await d.path())
+}
+
+/** The last text item containing `needle` as pdf.js reads it: size in points (from the transform) and first fill colour operands of the page content. */
+export async function textItemInfo(bytes: Uint8Array, pageNo: number, needle: string) {
+  const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs')
+  const task = pdfjs.getDocument({ data: bytes.slice(), useSystemFonts: true, verbosity: 0 })
+  const doc = await task.promise
+  const page = await doc.getPage(pageNo)
+  const tc = await page.getTextContent()
+  const it = (tc.items as { str: string; transform: number[] }[]).find(
+    (x) => 'str' in x && x.str.includes(needle),
+  )
+  await task.destroy()
+  return it ? { size: Math.hypot(it.transform[0]!, it.transform[1]!), str: it.str } : null
 }

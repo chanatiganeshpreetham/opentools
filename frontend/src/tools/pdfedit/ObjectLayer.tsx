@@ -79,6 +79,7 @@ export function ObjectLayer(props: {
     const hEl = t.closest('[data-handle]')
     const oEl = t.closest('[data-oid]')
     const p = du(e)
+    if (tool === 'match') return
     if (hEl && selected) {
       const h = hEl.getAttribute('data-handle')!
       drag.current =
@@ -243,7 +244,9 @@ export function ObjectLayer(props: {
       className="absolute inset-0"
       style={{
         touchAction:
-          drawing && tool !== 'image' && tool !== 'signature' ? 'none' : 'pan-x pan-y pinch-zoom',
+          drawing && tool !== 'image' && tool !== 'signature' && tool !== 'match'
+            ? 'none'
+            : 'pan-x pan-y pinch-zoom',
         cursor: drawing ? 'crosshair' : 'default',
       }}
       onPointerDown={down}

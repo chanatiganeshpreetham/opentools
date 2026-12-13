@@ -1,8 +1,10 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion -- indexed access into number arrays and DOM refs checked just above; `noUncheckedIndexedAccess` makes `!` the least noisy form in this numeric code */
+import type { FontSpec } from '../fonts/fontService'
 import type { InkObject, LineObject, NewObject, ShapeObject, TextObject } from './model'
 
 export type Tool =
   | 'select'
+  | 'match'
   | 'text'
   | 'image'
   | 'rect'
@@ -25,6 +27,12 @@ export const TOOLS: {
 }[] = [
   { id: 'select', label: 'Select', key: 'V', help: 'Choose, move, resize and turn items' },
   { id: 'text', label: 'Text', key: 'T', help: 'Click on the page to add a text box' },
+  {
+    id: 'match',
+    label: 'Match style',
+    key: 'M',
+    help: 'Eyedropper: click text on the page to copy its font, size, bold, italic and colour',
+  },
   { id: 'image', label: 'Image', key: 'I', help: 'Add a picture from your device' },
   { id: 'rect', label: 'Rectangle', key: 'R', help: 'Drag to draw a rectangle' },
   { id: 'ellipse', label: 'Ellipse', key: 'E', help: 'Drag to draw an ellipse' },
@@ -56,6 +64,8 @@ export interface Style {
   strokeWidth: number
   fill: string
   fontSize: number
+  /** Set by Match style: font, size and colour for the next new text box. */
+  text?: { font: FontSpec; size: number; color: string; matchedFrom?: string }
 }
 export const DEFAULT_STYLE: Style = { color: '#1d4ed8', strokeWidth: 2, fill: '', fontSize: 14 }
 
@@ -76,15 +86,17 @@ export function newText(
   st: Style,
   text = 'Text',
 ): Omit<TextObject, 'id'> {
+  const m = st.text
   return {
     ...base(page, cx, cy, 200, st.fontSize * 1.3),
     kind: 'text',
     text,
-    font: { family: 'noto', bold: false, italic: false },
-    size: st.fontSize,
-    color: st.color === '#1d4ed8' ? '#000000' : st.color,
+    font: m ? { ...m.font } : { family: 'noto', bold: false, italic: false },
+    size: m ? m.size : st.fontSize,
+    color: m ? m.color : st.color === '#1d4ed8' ? '#000000' : st.color,
     align: 'left',
     lineHeight: 1.3,
+    ...(m?.matchedFrom ? { matchedFrom: m.matchedFrom } : {}),
   }
 }
 

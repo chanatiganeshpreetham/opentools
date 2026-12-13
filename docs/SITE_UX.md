@@ -164,3 +164,11 @@ Not verified: a screen-reader pass (NVDA, VoiceOver, TalkBack), Firefox and Safa
 - Touch: the page keeps native scrolling and pinch unless a drawing tool is active; handles have a 40 px hit area; the signature tool opens its dialog directly; on-page form fields use at least 16 px text to prevent iOS zoom.
 - No hover-only controls. Form fields are also listed in a side panel so they can be filled without the page view.
 - Measured: no horizontal scroll at 360 px, all editor buttons at least 44 px, minimum text contrast 8.82 (light) and 7.57 (dark).
+
+## Match style (eyedropper) in Edit PDF
+
+- Visible "Match style" button next to Text in the toolbar (shortcut M) with its help line; not hover-only. While active, every text run of the pages near the screen gets a visible outline and is a real button; hover and keyboard focus thicken the outline.
+- Keyboard: "Pick from page text" (shown with the Text and Match style tools) jumps to the first run of the target page; arrows move between runs, Enter picks, Escape cancels. A polite live region announces "Picked: <font>, 12 pt, bold, colour #1a1a1a", the closest embeddable font and that the colour is estimated.
+- "Text style of page N" is a closed `details` list (nothing is read until it is opened) of up to 8 styles with a swatch, the hex value and a "Use" button each.
+- The original font name is shown read-only ("Closest match to ..."), together with a statement that it is not the same font.
+- Measured: no horizontal scroll at 360 px with the tool and the list open; lowest text contrast in the new panels 13.97 (light) and 16.3 (dark).

@@ -28,3 +28,29 @@ See the Status and measurements below. The geometry (display to user space for r
 
 ## Known limitations
 No editing of existing text; no annotation objects; no CJK, Arabic, Hebrew or Indic text; no XFA; encrypted files must be unlocked first; signing is a picture only; Acrobat, Preview, Firefox, Safari, iOS Safari and screen readers were not tested.
+
+## Match text style (eyedropper) in Edit PDF
+
+Added to Edit PDF and to the editor that Fill PDF form switches to for a PDF with no fields. No new dependency, nothing uploaded.
+
+What it does: the "Match style" tool (key M) lets you click existing text on the page (or press "Pick from page text" and use the arrow keys, Enter to pick, Escape to cancel). The selected text box, or the next new text box, takes the size, bold, italic, colour and the closest font category of that text. Everything stays editable. A "Text style of page N" list (closed by default, nothing is read until it is opened) shows up to 8 distinct font/size/bold/italic combinations of the page, most text first, with a colour swatch and the hex value, each applied with one button. On a page with no text (a scan) a click on the page picks the pixel colour at that point.
+
+What was checked against the installed pdfjs-dist 6.5.438:
+- `getTextContent()` items carry `transform`, `width`, `height` and an internal `fontName` id (for example `g_d0_f1`); `styles[id]` has only `fontFamily` (`sans-serif`, `serif`, `monospace`), `ascent`, `descent`, `vertical`. There is no colour and no real font name there.
+- The real font name and flags (`name`, `bold`, `italic`, `black`, `isMonospace`, `isSerifFont`) are on `page.commonObjs.get(id)` only after `page.getOperatorList()` has been read and only when `getDocument` is given `fontExtraProperties: true` (without it `name` is undefined). The viewer now passes that option; it does not change rendering. Embedded subset fonts report names such as `ABCDEF+NotoSans-Bold`; the prefix is stripped for display.
+- Size is `hypot(transform[0], transform[1])` in user units times UserUnit, i.e. display units, which equal points on a UserUnit 1 page. The page rotation, CropBox and UserUnit go through the existing geometry module.
+
+Colour method: option (b), sampling rendered pixels. The page region of the run is rendered at up to 4x (only that region, in a throw-away canvas), the background is the mode of the border ring, and the colour is the mode of the most distant ("core") pixels, not the single darkest. Option (a), reading fill operators from the operator list for a given run, would need glyph-by-glyph tracking of the text state and clip/transform stacks and was not implemented. The colour is always shown as an estimate. If no text-like pixels are found the colour is black and the UI says so. Known weak spot: strokes thinner than about 2 rendered pixels (very small light text) can come out lighter than the real colour (see measurements).
+
+Font mapping: sans maps to Noto Sans (regular, bold, italic, bold italic), serif to the built-in Times, monospace to the built-in Courier. The UI shows the original font name read-only and says "Closest match to <name>"; it never claims the same font, because fonts inside PDFs are usually subsets that cannot be reused. Light, Thin and similar weights map to regular; Semibold, Black and Heavy map to bold. Line spacing and alignment are not detected and existing text is still not editable. Text outside Latin, Cyrillic, Greek and Vietnamese is still refused when typed.
+
+Limits: at most 600 text runs per page are read, only for pages near the screen (or the one you pick from), the last 6 pages are cached, the style list holds 8 entries and renders at most 8 small regions one after another. Run buttons use the run's bounding box, so tapping tiny or rotated-diagonal text needs zoom. Colour is not part of the style grouping, so two runs with the same font and size but different colours share one list row (the colour shown is that of the longest run).
+
+Measurements
+- `fontName.test.ts`: 88 tests, 81 real-world names (subset prefixes, `Arial-BoldItalicMT`, `TimesNewPSMT`, `CourierNewPS-BoldMT`, `Calibri-Light`, `Helvetica-Oblique`, CM fonts, unknown ids).
+- `colour.test.ts` on generated antialiased rasters (4x4 supersampling, 5 backgrounds, 9 text colours): strokes 2 px or thicker, worst per-channel error 0 of 255 over 300 rasters; strokes 1.2 to 2 px, worst 56 of 255 over 300 rasters (the edge pixels never reach full coverage; this is the known weak spot).
+- `textRuns.test.ts` with pdf.js (Node build): 240 pages, 12 standard fonts, rotation 0/90/180/270, UserUnit 1 and 2: worst size error 0.0000 pt; bold, italic and category right on all 240; the run box contains the drawn baseline origin (pdf.js viewport conversion as oracle). Embedded Noto subsets (4 styles) read as sans with the right bold/italic.
+- Playwright `e2e/match-style.spec.ts` (desktop and Pixel 7), 28 fixture pages through the real keyboard path (fonts, sizes 9 to 36 pt, 7 colours plus light-on-dark, rotations 0/90/180/270): worst size error 0 pt, worst per-channel colour error 1 of 255 (page rendered by pdf.js in Chromium). Click pick, Escape, style list, pixel pick on a page without text, download decoded with pdf.js (size 18 pt within 0.5), no console errors, no foreign origin, no request with a body, no horizontal scroll at 360 px.
+- Contrast of the new UI (style list, picked-style panel, buttons), computed on rendered text: lowest 13.97 (light), 16.3 (dark).
+
+Not verified: colour accuracy on pages with transparency groups, patterns, shadings or images behind the text beyond the light-on-dark fixture; CJK or vertical text (vertical runs are skipped); screen readers; Firefox and Safari; real touch devices.

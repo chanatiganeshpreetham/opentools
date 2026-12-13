@@ -41,6 +41,8 @@ export interface TextObject extends BaseObject {
   color: string
   align: 'left' | 'center' | 'right'
   lineHeight: number
+  /** Name of the PDF font this style was matched from (information only; the font itself is not available). */
+  matchedFrom?: string
 }
 export interface ImageObject extends BaseObject {
   kind: 'image'

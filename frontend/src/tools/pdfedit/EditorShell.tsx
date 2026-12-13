@@ -30,7 +30,19 @@ import {
   useJob,
   type ToolResult,
 } from '../shared'
+import {
+  announcePicked,
+  pickedFromPixel,
+  pickedFromRun,
+  type PickedStyle,
+} from '../../lib/pdf/annotate/match/picked'
+import { closestLabel, fmtSize } from '../../lib/pdf/annotate/match/fontName'
+import { sampleRunColour, samplePointColour } from '../../lib/pdf/annotate/match/sampleColour'
+import type { TextRun } from '../../lib/pdf/annotate/match/textRuns'
 import { describe } from './ObjectSvg'
+import { MatchLayer } from './MatchLayer'
+import { StyleList } from './StyleList'
+import { useTextRuns } from './useTextRuns'
 import { ObjectLayer } from './ObjectLayer'
 import { PdfPages } from './PdfPages'
 import { Properties } from './Properties'
@@ -142,6 +154,85 @@ export default function EditorShell(props: {
     setTool('select')
     say(`${label} added on page ${o.page + 1}. Use the arrow keys to move it.`)
     if (o.kind === 'text') setTimeout(() => textRef.current?.focus(), 50)
+  }
+
+  const getRuns = useTextRuns(view, sizes)
+  const [pickedInfo, setPickedInfo] = useState<PickedStyle | null>(null)
+
+  /** Applies a picked style to the selected text box, or makes it the style of the next new text box. */
+  const applyPicked = (p: PickedStyle) => {
+    setPickedInfo(p)
+    const msg = announcePicked(p)
+    if (p.source === 'pixel') {
+      if (sel?.kind === 'text') {
+        upd(sel.id, { color: p.color }, `match:${sel.id}`)
+        dispatch({ type: 'endGesture' })
+      } else
+        setStyle({
+          ...style,
+          color: p.color,
+          text: style.text && { ...style.text, color: p.color },
+        })
+      setTool('select')
+      return say(msg)
+    }
+    if (sel?.kind === 'text') {
+      upd(
+        sel.id,
+        { font: p.font, size: p.size, color: p.color, matchedFrom: p.original || undefined },
+        `match:${sel.id}`,
+      )
+      dispatch({ type: 'endGesture' })
+      setTool('select')
+      return say(`${msg} Applied to the selected text.`)
+    }
+    setStyle({
+      ...style,
+      text: { font: p.font, size: p.size, color: p.color, matchedFrom: p.original || undefined },
+    })
+    setTool('text')
+    say(`${msg} Click the page, or use Place text, to add text in this style.`)
+  }
+  const pickRun = async (run: TextRun, pageIndex: number) => {
+    const s = pageSizeOf(pageIndex)
+    if (!view || !s) return
+    say('Reading the colour...')
+    try {
+      const pg = await view.doc.getPage(pageIndex + 1)
+      applyPicked(
+        pickedFromRun(run, await sampleRunColour(pg, run.rect, s.geom.dispW, s.geom.dispH)),
+      )
+    } catch {
+      setNotice('The colour could not be read from this page. The font and size were not changed.')
+    }
+  }
+  const pickPoint = async (x: number, y: number, pageIndex: number) => {
+    const s = pageSizeOf(pageIndex)
+    if (!view || !s) return
+    try {
+      const pg = await view.doc.getPage(pageIndex + 1)
+      applyPicked(pickedFromPixel(await samplePointColour(pg, x, y, s.geom.dispW, s.geom.dispH)))
+    } catch {
+      setNotice('The colour could not be read from this page.')
+    }
+  }
+  /** Keyboard route: jump to the first text run on the target page; arrows move between runs, Enter picks, Escape cancels. */
+  const pickFromText = async () => {
+    setTool('match')
+    say(
+      `Match style. Use the arrow keys to move between text on page ${page + 1}, Enter to pick, Escape to cancel.`,
+    )
+    for (let i = 0; i < 40; i++) {
+      document.querySelector(`[data-run-page="${page}"]`)?.scrollIntoView({ block: 'start' })
+      const b = document.querySelector<HTMLButtonElement>(
+        `[data-run-page="${page}"] button[data-run]`,
+      )
+      if (b) return b.focus()
+      await new Promise((r) => setTimeout(r, 100))
+    }
+    say(
+      `No text found on page ${page + 1}. It may be a scan: click the page to pick a colour instead.`,
+    )
   }
 
   const addAtCentre = () => {
@@ -485,7 +576,12 @@ export default function EditorShell(props: {
             }
           />
         </div>
-        {tool !== 'select' && (
+        {(tool === 'text' || tool === 'match') && (
+          <button type="button" className={btnSecondary} onClick={() => void pickFromText()}>
+            Pick from page text
+          </button>
+        )}
+        {tool !== 'select' && tool !== 'match' && (
           <button type="button" className={btnPrimary} onClick={addAtCentre}>
             {tool === 'image'
               ? 'Choose a picture'
@@ -616,30 +712,46 @@ export default function EditorShell(props: {
               mode="all"
               onNear={setPage}
               renderOverlay={(i, s) => (
-                <ObjectLayer
-                  pageIndex={i}
-                  width={s.geom.dispW}
-                  height={s.geom.dispH}
-                  zoom={z.zoom}
-                  objects={objs.filter((o) => o.page === i)}
-                  layouts={layouts}
-                  imageUrls={imageUrls}
-                  tool={tool}
-                  style={style}
-                  selectedId={selected}
-                  snap={snap}
-                  dispatch={dispatch}
-                  onSelect={setSelected}
-                  onTool={setTool}
-                  onAnnounce={say}
-                  onObjectKey={onObjectKey}
-                  onCreated={(_id, kind) => {
-                    setSelected(`o${state.nextId}`)
-                    say(`${kind} added on page ${i + 1}`)
-                    if (kind === 'text') setTimeout(() => textRef.current?.focus(), 50)
-                    if (kind !== 'ink') setTool('select')
-                  }}
-                />
+                <>
+                  <ObjectLayer
+                    pageIndex={i}
+                    width={s.geom.dispW}
+                    height={s.geom.dispH}
+                    zoom={z.zoom}
+                    objects={objs.filter((o) => o.page === i)}
+                    layouts={layouts}
+                    imageUrls={imageUrls}
+                    tool={tool}
+                    style={style}
+                    selectedId={selected}
+                    snap={snap}
+                    dispatch={dispatch}
+                    onSelect={setSelected}
+                    onTool={setTool}
+                    onAnnounce={say}
+                    onObjectKey={onObjectKey}
+                    onCreated={(_id, kind) => {
+                      setSelected(`o${state.nextId}`)
+                      say(`${kind} added on page ${i + 1}`)
+                      if (kind === 'text') setTimeout(() => textRef.current?.focus(), 50)
+                      if (kind !== 'ink') setTool('select')
+                    }}
+                  />
+                  <MatchLayer
+                    pageIndex={i}
+                    width={s.geom.dispW}
+                    height={s.geom.dispH}
+                    zoom={z.zoom}
+                    active={tool === 'match'}
+                    getRuns={getRuns}
+                    onPickRun={(r, pi) => void pickRun(r, pi)}
+                    onPickPoint={(x, y, pi) => void pickPoint(x, y, pi)}
+                    onCancel={() => {
+                      setTool('select')
+                      say('Match style cancelled')
+                    }}
+                  />
+                </>
               )}
             />
           )}
@@ -679,6 +791,42 @@ export default function EditorShell(props: {
               Select an item on the page or in the list to change its text, colour, position, size
               and angle with exact numbers.
             </p>
+          )}
+          <StyleList
+            view={view}
+            pageIndex={page}
+            size={pageSizeOf(page)}
+            getRuns={getRuns}
+            onApply={applyPicked}
+          />
+          {pickedInfo && pickedInfo.source === 'text' && (
+            <section
+              aria-label="Picked style"
+              className="rounded-lg border border-slate-300 p-3 text-sm"
+            >
+              <h3 className="font-medium">Picked style</h3>
+              <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-2">
+                <dt>Original font</dt>
+                <dd className="break-all">{pickedInfo.original || 'unnamed'} (read only)</dd>
+                <dt>Closest match</dt>
+                <dd>{closestLabel(pickedInfo.font)}</dd>
+                <dt>Size</dt>
+                <dd>{fmtSize(pickedInfo.size)} pt</dd>
+                <dt>Colour</dt>
+                <dd>
+                  <span
+                    aria-hidden="true"
+                    className="mr-1 inline-block h-3 w-3 rounded-sm border border-slate-600 align-middle"
+                    style={{ background: pickedInfo.color }}
+                  />
+                  {pickedInfo.color}
+                </dd>
+              </dl>
+              <p className="mt-1 text-slate-800">
+                {pickedInfo.colourNote ?? 'The colour is estimated from the rendered page.'} This is
+                the closest font this tool can embed, not the original font.
+              </p>
+            </section>
           )}
           <section aria-label="Added items">
             <h3 className="font-medium">Added items ({objs.length})</h3>
