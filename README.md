@@ -3,6 +3,8 @@
 A free, privacy-first, open-source collection of practical online utilities for PDFs, images, developer tasks,
 data and everyday business workflows.
 
+Live: <https://opentools.ganeshpreethamchanati.com> · Built by [Ganesh Preetham Chanati](https://ganeshpreethamchanati.com) ([case study](https://ganeshpreethamchanati.com/projects/opentools/))
+
 > **Status: Phases 1-4 implemented, plus the Phase 5 spreadsheet/text/QR/PDF-text increments (awaiting review).** Tool docs:
 > [PDF](docs/TOOLS_PDF.md), [images](docs/TOOLS_IMAGES.md), [developer](docs/TOOLS_DEVELOPER.md), [text](docs/TOOLS_TEXT.md),
 > [spreadsheets and data](docs/TOOLS_DATA.md). This README describes the target product; see
