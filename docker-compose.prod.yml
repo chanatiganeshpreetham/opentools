@@ -25,6 +25,10 @@ services:
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     restart: unless-stopped
+    healthcheck:   # the test itself comes from the Dockerfile
+      interval: 60s
+      start_period: 60s
+      start_interval: 5s
     # A small init as PID 1 reaps finished child processes. Without it, zombies pile up until pids_limit is reached
     # and the health check (and any job that starts a process) fails.
     init: true
@@ -59,6 +63,10 @@ services:
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     restart: unless-stopped
+    healthcheck:   # the test itself comes from the Dockerfile
+      interval: 60s
+      start_period: 60s
+      start_interval: 5s
     # Nginx itself needs little. The memory budget is dominated by request-body buffering: uploads (up to 55 MB) are
     # written to /tmp, a tmpfs counted against this cgroup, so /tmp is capped (3 concurrent maximum-size uploads) and
     # mem_limit covers that cap plus the Nginx processes.
