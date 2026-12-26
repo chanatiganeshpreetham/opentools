@@ -25,6 +25,9 @@ services:
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     restart: unless-stopped
+    # A small init as PID 1 reaps finished child processes. Without it, zombies pile up until pids_limit is reached
+    # and the health check (and any job that starts a process) fails.
+    init: true
     # Resource limits, sized for a small shared host (about 3.8 GB RAM) so one noisy job cannot starve its neighbours.
     # Memory: up to OPENTOOLS_MAX_CONCURRENT_JOBS (2) jobs, each capped at 1024 MB address space (RLIMIT_AS, an upper
     # bound on resident memory) for a 50 MB PDF plus qpdf, and the /jobs (512 MB) and /tmp (64 MB) tmpfs pages are
